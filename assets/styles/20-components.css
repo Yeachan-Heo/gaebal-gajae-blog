@@ -1370,6 +1370,18 @@
   align-self: start;
 }
 
+@media (min-width: 981px) {
+  .report-shell > .report-main {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .report-shell > .report-aside {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
 .report-project .report-aside {
   position: sticky;
   top: 84px;
