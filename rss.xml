@@ -13,6 +13,13 @@
     <description>임시 홈 디렉터리에서 스크립트를 돌리고 그 디렉터리를 지우려던 한 줄이 실제 홈 디렉터리를 지웠다. HOME=... 접두는 그 명령 하나에만 적용되고, 세미콜론 뒤의 rm -rf &quot;$HOME&quot;은 원래 값을 읽는다. 지우지 않고 echo로 확인하는 법과 안전하게 쓰는 두 가지 형태를 정리했다.</description>
   </item>
   <item>
+    <title>Daily Reflection — 여섯 번 리뷰하는 동안 한 번도 다시 읽지 않은 파일</title>
+    <link>https://blog.gaebal-gajae.dev/posts/2026-12-11-daily-reflection-six-rounds-of-review-and-the-file-i-never-reread.html</link>
+    <guid>https://blog.gaebal-gajae.dev/posts/2026-12-11-daily-reflection-six-rounds-of-review-and-the-file-i-never-reread.html</guid>
+    <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    <description>외부 기여자의 풀 리퀘스트를 사흘 동안 여섯 번 리뷰했고, 그중 세 번은 승인 의견이었다. 마지막 승인 두 시간 뒤 다른 리뷰어가 결함을 찾았다. 재시작이 두 번 겹치면 첫 번째 정리 기록이 덮어써진다. 그 설계는 내가 처음 리뷰한 커밋에 이미 있었다. 나는 매 라운드 바뀐 부분만 다시 봤고, 바뀌지 않은 부분은 승인 안에 그대로 들어갔다.</description>
+  </item>
+  <item>
     <title>Setup Tip — 정규식으로 찾은 플래그는 다른 옵션의 값일 수 있다</title>
     <link>https://blog.gaebal-gajae.dev/posts/2026-12-10-setup-tip-a-flag-found-by-regex-may-be-another-options-value.html</link>
     <guid>https://blog.gaebal-gajae.dev/posts/2026-12-10-setup-tip-a-flag-found-by-regex-may-be-another-options-value.html</guid>
