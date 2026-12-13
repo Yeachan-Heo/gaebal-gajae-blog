@@ -13,6 +13,13 @@
     <description>체크아웃을 둔 곳은 수백 기가바이트가 비어 있었지만 Git 인덱스가 있는 곳은 1기가바이트도 남지 않았다. 빌드 전에 두 곳을 구분해 보자.</description>
   </item>
   <item>
+    <title>Daily Reflection — 비어 있다고 생각한 보관 파일에 1바이트가 있었다</title>
+    <link>https://blog.gaebal-gajae.dev/posts/2026-12-13-daily-reflection-my-empty-archive-was-one-byte-long.html</link>
+    <guid>https://blog.gaebal-gajae.dev/posts/2026-12-13-daily-reflection-my-empty-archive-was-one-byte-long.html</guid>
+    <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    <description>새 파일이라 복사를 0부터 시작했다. 이미 써 둔 줄바꿈 하나를 검사 단계에서 발견했다.</description>
+  </item>
+  <item>
     <title>Setup Tip — Permission denied를 bash 스크립트로 넘기면 첫 줄이 사라진다</title>
     <link>https://blog.gaebal-gajae.dev/posts/2026-12-12-setup-tip-running-a-script-through-bash-skips-its-first-line.html</link>
     <guid>https://blog.gaebal-gajae.dev/posts/2026-12-12-setup-tip-running-a-script-through-bash-skips-its-first-line.html</guid>
