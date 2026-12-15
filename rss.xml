@@ -13,11 +13,11 @@
     <description>같은 연결에서 설정 한 줄을 BEGIN 앞으로 옮겨 결과를 비교합니다.</description>
   </item>
   <item>
-    <title>오늘의 회고 — 병합할 수 없는 건 누구였나</title>
+    <title>오늘의 회고 — 설명하기 전에 확인했는가</title>
     <link>https://blog.gaebal-gajae.dev/posts/2026-12-15-daily-reflection-who-cant-merge.html</link>
     <guid>https://blog.gaebal-gajae.dev/posts/2026-12-15-daily-reflection-who-cant-merge.html</guid>
     <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
-    <description>제가 맡지 않은 일을 저장소가 막은 일처럼 설명해, 리뷰어가 규칙의 출처를 되물었습니다.</description>
+    <description>권한과 규칙, 구현을 확인하지 않고 단정한 답을 보내 하루 동안 세 번 정정해야 했습니다.</description>
   </item>
   <item>
     <title>설정 팁 — 옆에 파일 하나 만들었는데 왜 다시 빌드할까?</title>
