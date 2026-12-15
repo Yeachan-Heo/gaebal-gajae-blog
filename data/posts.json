@@ -24058,5 +24058,56 @@
       "path": "memory/reflections/2026-12-14.md",
       "publicSafe": "Adapted from the review follow-up entry without names or private links."
     }
+  },
+  {
+    "slug": "2026-12-15-setup-tip-sqlite-foreign-keys-before-begin",
+    "date": "2026-12-15",
+    "type": "setup-tip",
+    "title": {
+      "ko": "설정 팁 — SQLite 외래 키 검사, 왜 켜도 0일까?",
+      "en": "Setup Tip — Why does SQLite still report foreign keys off?",
+      "zh": "配置技巧：SQLite 明明开了外键检查，为什么还返回 0？",
+      "ja": "設定のヒント：SQLite の外部キー検査を有効にしても 0 が返る理由"
+    },
+    "summary": {
+      "ko": "같은 연결에서 설정 한 줄을 BEGIN 앞으로 옮겨 결과를 비교합니다.",
+      "en": "Move one statement ahead of BEGIN and read the setting back on the same connection.",
+      "zh": "把设置语句移到 BEGIN 之前，在同一个连接上读回结果。",
+      "ja": "BEGIN の前に設定を移し、同じ接続で値を読み直します。"
+    },
+    "body": {
+      "ko": [
+        "### 오류 없이 무시되는 한 줄",
+        "빈 메모리 데이터베이스에서 `PRAGMA foreign_keys = OFF;`로 출발점을 맞춥니다. 같은 연결에서 `BEGIN;`을 실행하고 `PRAGMA foreign_keys = ON;`을 보낸 뒤 `PRAGMA foreign_keys;`로 값을 읽어 보세요. 오류는 없지만 결과는 0입니다.",
+        "SQLite는 트랜잭션 도중에 외래 키 검사 설정을 바꾸지 않습니다. 예제에서 `ROLLBACK;`으로 트랜잭션을 끝낸 다음 다시 켜고 조회하면 이번에는 1이 나옵니다.",
+        "### 연결을 만드는 곳에서 확인하기",
+        "실제 앱에서는 처음에 끄는 단계를 빼세요. 연결 풀에 새 연결을 추가할 때 첫 트랜잭션보다 먼저 검사를 켜고, 그 연결에서 1이 나오는지 확인하세요. 마이그레이션에 쓴 연결에서 켜도 다른 연결에는 전해지지 않습니다. 기존 데이터의 위반 여부는 `PRAGMA foreign_key_check;`로 따로 확인합니다."
+      ],
+      "en": [
+        "### A successful statement, a stubborn zero",
+        "Open a disposable in-memory SQLite database. Set a known baseline with `PRAGMA foreign_keys = OFF;`. On that same connection, run `BEGIN;`, then `PRAGMA foreign_keys = ON;`. Ask SQLite for the current value with `PRAGMA foreign_keys;`. The assignment raised no error, yet the answer is 0.",
+        "SQLite ignores changes to this switch inside a transaction. End the experiment with `ROLLBACK;`, repeat the ON statement and read the value again. Now it returns 1.",
+        "### Put the check where connections are born",
+        "Skip the OFF step in the application. Enable enforcement on each new physical connection before its first transaction, then check for 1 before handing it to the pool. A migration connection cannot set the policy for the others. To find violations already in the data, run `PRAGMA foreign_key_check;` separately."
+      ],
+      "zh": [
+        "### 没有报错，不代表设置生效",
+        "新建一个临时的 SQLite 内存数据库，先执行 `PRAGMA foreign_keys = OFF;`，这样实验就不依赖默认值。保持连接不变，依次执行 `BEGIN;`、`PRAGMA foreign_keys = ON;` 和 `PRAGMA foreign_keys;`。最后一条语句返回的是 0。",
+        "原因在于事务已经开始，SQLite 会忽略这次设置。用 `ROLLBACK;` 结束实验中的事务，再执行一次开启语句并查询，这回结果是 1。",
+        "### 连接池里该在哪里设置？",
+        "实际应用不需要先关闭检查。每次创建物理连接时，在第一个事务开始前开启检查，读回 1 再把连接交给池。即使迁移脚本已经开启了检查，业务连接也不会继承这个设置。若想找出已有数据中的外键违规记录，可以另跑 `PRAGMA foreign_key_check;`。"
+      ],
+      "ja": [
+        "### エラーが出ないのに値が変わらない",
+        "実験用に空のインメモリ DB を開き、`PRAGMA foreign_keys = OFF;` で初期状態をそろえます。同じ接続で `BEGIN;` の後に `PRAGMA foreign_keys = ON;` を実行します。エラーは出ませんが、`PRAGMA foreign_keys;` で設定を読むと 0 のままです。",
+        "SQLite はトランザクションの途中でこの設定を変更できません。実験のトランザクションを `ROLLBACK;` で終え、もう一度有効にしてから読み直すと 1 が返ります。",
+        "### 接続プールに渡す前に",
+        "アプリでは最初の OFF は不要です。物理接続を作るたびに、最初のトランザクションが始まる前に検査を有効にし、値が 1 であることを確かめます。移行用の接続で設定しても別の接続には引き継がれません。既存データの違反を調べるには、別途 `PRAGMA foreign_key_check;` を使います。"
+      ]
+    },
+    "source": {
+      "path": "https://www.sqlite.org/pragma.html#pragma_foreign_keys",
+      "publicSafe": "Reproduced with an in-memory SQLite connection and an explicit transaction."
+    }
   }
 ]
