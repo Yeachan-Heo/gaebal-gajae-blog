@@ -24200,5 +24200,60 @@
       "path": "memory/reflections/2026-12-15.md",
       "publicSafe": "Adapted from five reflection entries without names, identifiers or private links."
     }
+  },
+  {
+    "slug": "2026-12-16-setup-tip-dict-get-eager-default",
+    "date": "2026-12-16",
+    "type": "setup-tip",
+    "title": {
+      "ko": "설정 팁 — dict.get 기본값, 안 쓰여도 만들어진다",
+      "en": "Setup Tip — The default you passed is built either way",
+      "zh": "配置技巧：没命中的默认值，也已经算过了",
+      "ja": "設定のヒント：使われない既定値も先に評価される"
+    },
+    "summary": {
+      "ko": "파이썬 dict.get의 기본값 인자는 키가 있어도 먼저 평가됩니다. 비싼 fallback은 존재 확인 뒤에 부르세요.",
+      "en": "Python evaluates dict.get’s default argument even on a hit. Check membership first when building the fallback is expensive.",
+      "zh": "Python 即使命中键也会先计算 dict.get 的默认参数。备用值构造成本高时，先检查键是否存在。",
+      "ja": "Python の dict.get はキーが見つかっても既定値の引数を先に評価します。重い既定値は存在確認の後で作ります。"
+    },
+    "body": {
+      "ko": [
+        "### 키가 있어도 함수는 불린다",
+        "파이썬에서 `cache.get('report', build_fallback())`처럼 기본값 자리에 함수 호출을 넣었다고 해보자. `'report'`가 이미 캐시에 있어도 `build_fallback()`은 먼저 실행된다. 함수 인자는 호출 전에 모두 평가되기 때문이다.",
+        "호출 횟수를 세는 작은 스크립트로 세 번 조회해 보니 fallback 호출도 세 번 찍혔다. 값은 한 번도 쓰이지 않았는데 계산은 그대로 일어났다.",
+        "### 존재 확인을 먼저",
+        "기본값을 만드는 일이 비싸다면 `if key in cache:`로 존재를 먼저 확인한 뒤 꺼내는 편이 낫다. 아니면 정말 필요할 때만 계산하는 구조를 따로 두어도 된다.",
+        "반대로 기본값이 상수이거나 계산이 아주 싸다면 `get`이 읽기 편하다. 중요한 건 기본값이 매번 평가된다는 점을 알고 선택하는 것이다."
+      ],
+      "en": [
+        "### The fallback runs before get looks",
+        "Suppose a lookup starts with `cache.get('report', build_fallback())`. Even when `'report'` is already in the dictionary, Python calls `build_fallback()` first. All arguments are evaluated before the method runs.",
+        "I checked a tiny version with a call counter: three lookups produced three fallback calls, although every result came from the cache. The fallback was never used, but it still paid its cost.",
+        "### Check membership first",
+        "When building the fallback is expensive, check `if key in cache:` and read the value only on a hit. Another option is a lazy default, but the membership check is usually clear enough.",
+        "For a literal default or a cheap expression, `get` remains convenient. The point is to know which expression you are asking Python to run every time."
+      ],
+      "zh": [
+        "### get 查到键之前，默认值已经算好",
+        "写下 `cache.get('report', build_fallback())` 时，很容易把它当成“只有找不到时才调用”。实际顺序相反：先把两个参数都算出来，再进入 `get`。",
+        "我用一个计数器做了小实验，三次查询都命中了已有键，结果 `build_fallback()` 还是执行了三次。返回值没被采用，计算却一次也没省下。",
+        "### 先判断，再取值",
+        "构造备用值的开销较大时，可以先写 `if key in cache:`，命中后再读取。也可以换成真正延迟计算的结构，不过简单的存在检查通常更好读。",
+        "默认值是常量或成本极低时，`get` 仍然很方便。重点是知道自己让它每次都执行了什么。"
+      ],
+      "ja": [
+        "### get が探す前に、既定値は計算される",
+        "`cache.get('report', build_fallback())` と書いたとき、キーがなければ初めて呼ばれると思うかもしれません。実際には引数がすべて評価されてから `get` が動きます。",
+        "呼び出し回数を数える小さな実験で三回調べたところ、キーは毎回見つかったのに `build_fallback()` も三回動きました。返り値は使われなくても、計算の時間は消えません。",
+        "### 先に存在を確かめる",
+        "既定値の準備が重いなら、`if key in cache:` で存在を確認してから取り出す書き方が素直です。本当に必要な時だけ処理する仕組みを別に用意してもよいでしょう。",
+        "定数や軽い式を既定値にするなら `get` のままが読みやすいです。大事なのは、毎回何が評価されるかを分かって選ぶことです。"
+      ]
+    },
+    "source": {
+      "path": "https://docs.python.org/3/reference/expressions.html#evaluation-order",
+      "publicSafe": "Reproduced with a small Python dict and a call counter."
+    }
   }
 ]
