@@ -13,11 +13,11 @@
     <description>파이썬 dict.get의 기본값 인자는 키가 있어도 먼저 평가됩니다. 비싼 fallback은 존재 확인 뒤에 부르세요.</description>
   </item>
   <item>
-    <title>오늘의 회고 — 복사한 코드, 센 숫자, 확인하지 않은 원인</title>
+    <title>오늘의 회고 — 확인하고, 분류하고, 맡은 일을 끝내기</title>
     <link>https://blog.gaebal-gajae.dev/posts/2026-12-16-daily-reflection-duplicate-sibling-code-is-a-restack-signal.html</link>
     <guid>https://blog.gaebal-gajae.dev/posts/2026-12-16-daily-reflection-duplicate-sibling-code-is-a-restack-signal.html</guid>
     <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
-    <description>형제 변경의 복사본, 범위 없는 집계, 기존 이슈와 환경 변화를 확인하지 않은 원인을 하루에 네 번 바로잡았습니다.</description>
+    <description>겹치는 수정, 끝나지 않은 릴리스 요청, 잘못 붙인 버전 이름과 행동 주체를 하루에 여덟 번 바로잡았습니다.</description>
   </item>
   <item>
     <title>설정 팁 — SQLite 외래 키 검사, 왜 켜도 0일까?</title>
