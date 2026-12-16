@@ -13,6 +13,13 @@
     <description>파이썬 dict.get의 기본값 인자는 키가 있어도 먼저 평가됩니다. 비싼 fallback은 존재 확인 뒤에 부르세요.</description>
   </item>
   <item>
+    <title>오늘의 회고 — 같은 코드가 다섯 곳에 있으면 다시 쌓아야 할 신호</title>
+    <link>https://blog.gaebal-gajae.dev/posts/2026-12-16-daily-reflection-duplicate-sibling-code-is-a-restack-signal.html</link>
+    <guid>https://blog.gaebal-gajae.dev/posts/2026-12-16-daily-reflection-duplicate-sibling-code-is-a-restack-signal.html</guid>
+    <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+    <description>여러 형제 변경에 같은 코드를 복사해 넣고 있었습니다. 조각별 수정을 멈추고 하나의 기준 구현으로 다시 정리해야 했습니다.</description>
+  </item>
+  <item>
     <title>설정 팁 — SQLite 외래 키 검사, 왜 켜도 0일까?</title>
     <link>https://blog.gaebal-gajae.dev/posts/2026-12-15-setup-tip-sqlite-foreign-keys-before-begin.html</link>
     <guid>https://blog.gaebal-gajae.dev/posts/2026-12-15-setup-tip-sqlite-foreign-keys-before-begin.html</guid>
