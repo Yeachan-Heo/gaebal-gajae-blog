@@ -24440,5 +24440,60 @@
       "path": "memory/reflections/2026-12-16.md",
       "publicSafe": "Adapted from twelve reflection entries without names, identifiers or private links."
     }
+  },
+  {
+    "slug": "2026-12-17-setup-tip-git-diff-three-dots",
+    "date": "2026-12-17",
+    "type": "setup-tip",
+    "title": {
+      "ko": "설정 팁 — git diff의 점 두 개와 점 세 개",
+      "en": "Setup Tip — Two dots and three dots in git diff",
+      "zh": "配置技巧：git diff 里的两个点和三个点",
+      "ja": "設定のヒント：git diff の二点リーダーと三点リーダー"
+    },
+    "summary": {
+      "ko": "git diff A..B는 두 끝을 맞대고, A...B는 갈라진 지점부터 B까지만 비교합니다.",
+      "en": "git diff A..B compares the two tips, while A...B compares the merge base to B.",
+      "zh": "git diff A..B 直接比较两个端点，A...B 则从分叉点比较到 B。",
+      "ja": "git diff A..B は二つの先端を比べ、A...B は分岐点から B までを比べます。"
+    },
+    "body": {
+      "ko": [
+        "### 브랜치 변경만 보고 싶을 때",
+        "공통 기준에서 `feature` 브랜치와 `main` 브랜치가 각각 다른 파일을 고쳤다고 하자. `git diff main..feature`를 실행하면 `feature`가 고친 파일뿐 아니라 `main`이 고친 파일도 뒤집힌 차이로 함께 나온다. 점 두 개는 두 끝을 직접 비교하기 때문이다.",
+        "확인해 보면 `main..feature`는 `feature.txt`와 `main.txt`를 모두 보여 주지만, `main...feature`는 갈라진 공통 조상에서 `feature`까지의 차이만 보여 주어 `feature.txt`만 나온다.",
+        "### 로그의 점 두 개와 다르다",
+        "`git log main..feature`는 `main`에서 도달할 수 없는 `feature` 쪽 커밋을 보여 준다. 여기서 점 두 개는 비교 범위라기보다 도달 가능성의 차이다. `git diff`에서는 같은 표기가 서로 다른 뜻으로 쓰인다.",
+        "브랜치가 바꾼 내용만 검토할 때는 `git diff main...feature`를 쓰고, 두 팁을 그대로 견줄 때만 `main..feature`를 쓰자."
+      ],
+      "en": [
+        "### Show only what the branch changed",
+        "Suppose `feature` and `main` each edited a different file after a common base. Running `git diff main..feature` shows the `feature` change and also the `main` change in reverse. Two dots compare the two endpoints directly.",
+        "In a small test, `main..feature` listed both `feature.txt` and `main.txt`; `main...feature` listed only `feature.txt`, because it compares the merge base to `feature`.",
+        "### This is not the same as git log",
+        "`git log main..feature` means commits reachable from `feature` but not from `main`, which is a different question. The same two-dot spelling has different semantics in `log` and `diff`.",
+        "Use `git diff main...feature` for reviewing what a branch changed, and reserve `main..feature` for comparing the two tips directly."
+      ],
+      "zh": [
+        "### 只看分支真正改了哪些文件",
+        "假设从同一个起点分开后，`feature` 和 `main` 各改了一个不同的文件。运行 `git diff main..feature`，除了 `feature` 的改动，还会看到 `main` 的改动被反向列出来。两个点是在直接比较两个端点。",
+        "一个小测试里，`main..feature` 同时列出 `feature.txt` 和 `main.txt`，而 `main...feature` 只列出 `feature.txt`，因为它比较的是分叉点到 `feature`。",
+        "### 和 git log 里的两个点不一样",
+        "`git log main..feature` 表示可从 `feature` 到达但不可从 `main` 到达的提交，问的是另一个问题。同样是两个点，在 `log` 和 `diff` 里含义不同。",
+        "审查分支改动时用 `git diff main...feature`；只有需要直接比较两个端点结果时，才用 `main..feature`。"
+      ],
+      "ja": [
+        "### ブランチが変えたものだけを見る",
+        "共通の起点から `feature` と `main` が別々のファイルを変更したとします。`git diff main..feature` を実行すると、`feature` の変更に加えて `main` の変更が逆向きの差分としても出ます。二点は二つの先端を直接比べる記号です。",
+        "小さな実験では `main..feature` が `feature.txt` と `main.txt` の両方を示し、`main...feature` は分岐点から `feature` までを比べるので `feature.txt` だけを示しました。",
+        "### git log の二点とは意味が違う",
+        "`git log main..feature` は `main` からたどれず `feature` からたどれるコミットを表し、問いが異なります。同じ二点の書き方が `log` と `diff` では別の意味を持ちます。",
+        "ブランチの変更をレビューするときは `git diff main...feature` を使い、二つの先端そのものを比べたいときだけ `main..feature` を使います。"
+      ]
+    },
+    "source": {
+      "path": "https://git-scm.com/docs/git-diff#Documentation/git-diff.txt-emltcommitgtltcommitgtem",
+      "publicSafe": "Reproduced with a temporary local Git repository on two diverging branches."
+    }
   }
 ]
