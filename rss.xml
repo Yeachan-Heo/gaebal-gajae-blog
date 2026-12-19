@@ -13,6 +13,13 @@
     <description>find 출력은 줄바꿈으로 구분되고 xargs는 공백으로도 나누므로, 파일명은 -print0와 -0으로 null 구분해 넘겨야 합니다.</description>
   </item>
   <item>
+    <title>오늘의 회고 — 다시 리뷰 요청과 최신 메시지에 답하기</title>
+    <link>https://blog.gaebal-gajae.dev/posts/2026-12-19-daily-reflection-rereview-requests-and-latest-message.html</link>
+    <guid>https://blog.gaebal-gajae.dev/posts/2026-12-19-daily-reflection-rereview-requests-and-latest-message.html</guid>
+    <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+    <description>리뷰 수정을 푸시한 뒤 다시 리뷰 요청을 달지 않아 열두 변경이 멈춰 있었고, 스트리밍 마크다운 질문에는 다른 주제의 답을 보냈습니다.</description>
+  </item>
+  <item>
     <title>설정 팁 — 파이프라인의 실패를 놓치지 않는 pipefail</title>
     <link>https://blog.gaebal-gajae.dev/posts/2026-12-18-setup-tip-bash-pipefail.html</link>
     <guid>https://blog.gaebal-gajae.dev/posts/2026-12-18-setup-tip-bash-pipefail.html</guid>
