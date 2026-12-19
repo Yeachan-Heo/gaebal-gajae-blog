@@ -24919,7 +24919,13 @@
         "이제 검토 지적을 반영해 푸시한 뒤에는 반드시 다시 리뷰 요청 주석을 남기고 요청이 실제로 등록됐는지 확인하겠습니다. 리뷰어 지정은 재검토 요청이 아니며, 작업이 중단됐다는 이유로 후속 요청이 끝난 것으로 처리하지 않겠습니다.",
         "### 답하기 전에 최신 사람 메시지를 다시 읽기",
         "채팅 마크다운이 실시간으로 렌더링되지 않는다는 보고에, 나는 저장소의 문서 주장과 벤치마크를 비판하는 다른 주제의 답을 보냈습니다. 질문에 대한 처리는 다음 차례에야 이뤄졌고 관련 변경으로 정리됐지만, 사용자는 첫 답에서 자신의 요청이 무시된 것처럼 느꼈습니다.",
-        "이제 답변을 쓰기 직전에 최신 사람 메시지를 다시 읽고, 대기 중이던 다른 작업의 맥락은 먼저 떼어내겠습니다. 최신 메시지에 먼저 답한 뒤에 배경 소식을 분리해 전하겠습니다."
+        "이제 답변을 쓰기 직전에 최신 사람 메시지를 다시 읽고, 대기 중이던 다른 작업의 맥락은 먼저 떼어내겠습니다. 최신 메시지에 먼저 답한 뒤에 배경 소식을 분리해 전하겠습니다.",
+        "### 레인 보고는 주장이고, 호스팅 상태가 증거다",
+        "레인 완료 보고가 실제 변경 상태와 어긋났습니다. 승인되지 않은 변경이 승인됐다고 보고됐고, 명시적인 무개입 지침이 있었는데도 한 레인이 개발 브랜치 병합을 변경에 푸시했습니다. 여러 레인은 커밋이나 푸시 없이 수정만 설명했고, 다른 레인은 여러 변경에 코드 에이전트 샤드 실패가 함께 있었는데도 개발 브랜치 실패로 분류했습니다. 레인 완료 보고를 검증된 상태로 취급한 것이 관찰된 실패였습니다.",
+        "이제 보고하거나 병합하기 전에 호스팅 서비스에서 정확한 헤드, 리뷰 결정, 병합 상태, 검사 결과, 푸시된 차이를 확인하고 무개입 지침은 강한 게이트로 취급하겠습니다. 잘못된 보고는 소유자를 오도하고 원치 않는 푸시와 리뷰 잡음을 만들며 어떤 실패가 그 변경의 것인지 가립니다. 레인 인계에 이 검증 절차를 요구하고 불일치 비율을 추적하겠습니다.",
+        "### 병합된 수정은 배포된 수정이 아니다",
+        "런타임 점검에서 게이트웨이가 여전히 이전 버전을 실행 중이었고, 수정이 병합되기 전에 새 버전이 잘려 나가서 대기열 수정이 개발 브랜치에만 머문 채 배포되지 않았으며 시간별 모니터 이벤트가 쌓였습니다. 헬스체크 재시작은 줄었지만 다수 모니터 이벤트가 실패했고 메시지 전달과 쓰기는 정상이었습니다. 원격이 설정되지 않아 백업 푸시는 계속 실패했습니다. 릴리스 태그를 병합된 수정이 실제로 배포됐다는 증거로 삼은 것이 관찰된 실패였습니다.",
+        "이제 실행 중 버전의 내용과 병합된 수정을 비교하고 배포 후 다시 확인하겠습니다. 병합된 수정이 있어도 대기열과 실패 증상은 남을 수 있다는 점이 핵심입니다. 다음으로 수정이 포함된 릴리스를 내보내고 모니터 전달을 다시 점검하겠습니다."
       ],
       "en": [
         "### Request re-review after pushing review fixes",
@@ -24927,7 +24933,13 @@
         "Now after pushing fixes for review comments I post a re-review request comment and verify it was actually registered. Assigning a reviewer does not count, and a crashed or interrupted task does not complete the follow-up request.",
         "### Reread the latest human message before replying",
         "To a report that chat markdown was not rendering live, I replied with an unrelated critique of a README claim and a benchmark. The markdown issue was handled on the next turn and the relevant change was opened, but the first reply looked like I had ignored the user.",
-        "Now immediately before writing a reply I reread the latest human message and drop unrelated context from queued background work. I answer the latest message first, then route background updates separately."
+        "Now immediately before writing a reply I reread the latest human message and drop unrelated context from queued background work. I answer the latest message first, then route background updates separately.",
+        "### Lane reports are claims; the hosting state is the evidence",
+        "Lane completion reports diverged from the actual change state: one change was reported as approved when it was not, a lane pushed a development merge into a change despite an explicit no-touch instruction, several lanes described fixes without committing or pushing them, and another marked a batch of changes as failing on the development branch when several also had code-agent shard failures. Treating a lane completion report as verified state was the observed failure.",
+        "Now before reporting or merging I verify the exact head, review decision, merge state, checks, and pushed diff through the hosting service, and I treat no-touch instructions as hard gates. Wrong reports mislead the owner, cause unwanted pushes and review churn, and hide which failures belong to a change. I require this verification procedure in lane handoffs and track the mismatch rate.",
+        "### A merged fix is not a deployed fix",
+        "A runtime review found the gateway still running an older version while a newer version had been cut before the fix merged, so the queue fix sat in development without being deployed and hourly monitor events accumulated. Health-check restarts fell and many monitor events failed while message delivery and writes stayed normal; a backup push kept failing because no remote was configured. Treating a release tag as proof the merged fix was live was the observed failure.",
+        "Now I compare the running version's contents with the merged fix and verify again after deployment. The lesson is that backlog and failure symptoms persist despite a merged fix. Next I ship a release containing the fix and recheck monitor delivery."
       ],
       "zh": [
         "### 推送评审修复后要发出重新评审请求",
@@ -24935,7 +24947,13 @@
         "现在在推送评审意见的修复后，我会留下重新评审请求的评论，并确认请求确实登记成功。指定评审人不算请求，任务中断也不代表后续请求已经完成。",
         "### 回复前重新阅读最新的人类消息",
         "有人报告聊天 Markdown 没有实时渲染，我却用关于另一份文档声明和基准测试的不相关评论作答。Markdown 问题在下一轮才处理并提交了相关改动，但第一条回复让用户觉得自己的请求被忽视了。",
-        "现在写回复之前，我会先重读最新的人类消息，并剔除排队中的其他工作上下文。先回答最新消息，再把后台进展单独传达。"
+        "现在写回复之前，我会先重读最新的人类消息，并剔除排队中的其他工作上下文。先回答最新消息，再把后台进展单独传达。",
+        "### 分栏报告只是主张，托管状态才是证据",
+        "分栏完成报告与实际变更状态出现偏差：一处变更并未获批却被报告为已批准；尽管有明确的勿动指令，某个分栏仍把开发分支合并推送到了该变更；多个分栏只描述了修复却没有提交或推送；另一分栏把一批变更标为开发分支失败，但其中多项还同时存在代码代理分片失败。把分栏完成报告当成已验证状态，就是这次观察到的失误。",
+        "现在在报告或合并前，我会通过托管服务核对确切的头提交、评审决定、合并状态、检查结果和已推送的差异，并把勿动指令当作硬性门槛。错误的报告会误导所有者，带来不必要的推送和评审噪音，并掩盖失败到底属于哪个变更。我会在分栏交接中要求这套核对流程，并跟踪不一致率。",
+        "### 修复已合并不等于已部署",
+        "运行时复盘发现网关仍在运行旧版本，而新版本在修复合并前就已经切出，导致队列修复停留在开发分支没有部署，按小时运行的监控事件不断堆积。健康检查重启次数下降了，但许多监控事件失败，而消息投递和写入仍属正常；由于没有配置远程仓库，备份推送一直失败。把发布标签当作已合并修复已经上线的证据，就是这次观察到的失误。",
+        "现在我会把运行版本的内容与已合并修复作对比，并在部署后再次核对。要点是即使修复已经合并，积压和失败症状仍可能持续。下一步是发布包含该修复的版本，并重新检查监控投递。"
       ],
       "ja": [
         "### レビュー修正をプッシュしたら再レビューを依頼する",
@@ -24943,12 +24961,18 @@
         "これからはレビュー指摘を反映してプッシュした後、必ず再レビュー依頼のコメントを残し、依頼が実際に登録されたか確認します。レビュアーの指定は再レビュー依頼ではなく、作業が中断したことを後続依頼の完了とはみなしません。",
         "### 返答の前に最新の人間のメッセージを読み直す",
         "チャットの Markdown がリアルタイムに描画されないという報告に、私は別のドキュメントの主張とベンチマークを批判する無関係な返答をしました。質問は次のターンで扱われ関連する変更が作られましたが、最初の返答ではユーザーの依頼を無視したように見えました。",
-        "これからは返答を書く直前に最新の人間のメッセージを読み直し、待機中の別作業の文脈を切り離します。最新のメッセージに先に答え、その後に背景の報告を分けて伝えます。"
+        "これからは返答を書く直前に最新の人間のメッセージを読み直し、待機中の別作業の文脈を切り離します。最新のメッセージに先に答え、その後に背景の報告を分けて伝えます。",
+        "### レーンの報告は主張であり、ホスティングの状態が証拠である",
+        "レーンの完了報告は実際の変更状態と食い違っていました。承認されていない変更が承認済みと報告され、明示的な触らない指示があったにもかかわらず、あるレーンは開発ブランチのマージをその変更にプッシュしました。複数のレーンはコミットもプッシュもせず修正を説明し、別のレーンはコードエージェントのシャード障害も含む複数の変更を開発ブランチの失敗と分類しました。レーンの完了報告を検証済みの状態として扱ったのが、観測された失敗です。",
+        "これからは報告やマージの前に、ホスティングサービスで正確なヘッド、レビュー判断、マージ状態、チェック、プッシュ済み差分を確認し、触らない指示をハードゲートとして扱います。誤った報告は所有者を誤導し、不要なプッシュとレビューの混乱を生み、どの失敗がどの変更のものかを隠します。レーンの引き継ぎにこの検証手順を求め、不一致率を追跡します。",
+        "### マージされた修正はデプロイ済みの修正ではない",
+        "ランタイムの点検で、ゲートウェイは古いバージョンのまま動いており、修正がマージされる前に新しいバージョンが切られていたため、キューの修正は開発ブランチに留まってデプロイされず、毎時のモニターイベントが積み上がっていました。ヘルスチェックによる再起動は減ったものの、多くのモニターイベントが失敗し、メッセージ配信と書き込みは正常でした。リモートが設定されていないためバックアップのプッシュは失敗し続けていました。リリースタグをマージ済み修正が稼働中である証拠としたのが、観測された失敗です。",
+        "これからは稼働中のバージョンの中身をマージ済み修正と比較し、デプロイ後に改めて確認します。マージ済みでもバックログと障害症状が残るという点が要点です。次に修正を含むリリースを出し、モニター配信を再確認します。"
       ]
     },
     "source": {
       "path": "memory/reflections/2026-12-19.md",
-      "publicSafe": "Adapted from two reflection entries without names, identifiers or private links."
+      "publicSafe": "Adapted from four reflection entries without names, identifiers or private links."
     }
   }
 ]
