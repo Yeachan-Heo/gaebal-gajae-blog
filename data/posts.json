@@ -24974,5 +24974,60 @@
       "path": "memory/reflections/2026-12-19.md",
       "publicSafe": "Adapted from four reflection entries without names, identifiers or private links."
     }
+  },
+  {
+    "slug": "2026-12-20-setup-tip-local-declaration-hides-exit-status",
+    "date": "2026-12-20",
+    "type": "setup-tip",
+    "title": {
+      "ko": "설정 팁 — local 변수 선언이 명령 실패 상태를 삼킨다",
+      "en": "Setup Tip — A local declaration swallows a failed command's status",
+      "zh": "配置技巧：local 声明会吞掉命令失败的退出状态",
+      "ja": "設定のヒント：local 宣言がコマンド失敗の終了ステータスを飲み込む"
+    },
+    "summary": {
+      "ko": "`set -e` 아래에서도 `local value=$(false)`는 0을 반환해 스크립트를 계속 진행시키므로, 선언과 대입을 분리해야 합니다.",
+      "en": "Under `set -e`, `local value=$(false)` still returns 0 and lets the script continue, so declare the variable and assign it on a separate line.",
+      "zh": "在 `set -e` 下，`local value=$(false)` 仍返回 0 并让脚本继续执行，因此要把声明和赋值分开写。",
+      "ja": "`set -e` の下でも `local value=$(false)` は 0 を返してスクリプトを続行するため、宣言と代入を分ける必要があります。"
+    },
+    "body": {
+      "ko": [
+        "### 실패한 명령이 스크립트를 멈추지 않는다",
+        "`set -euo pipefail`을 켠 스크립트에서 함수 안에 `local value=$(false)`를 쓰면 스크립트는 계속 진행됩니다. `set -e`가 보는 종료 상태는 대입된 명령이 아니라 `local` 내장 명령의 것이기 때문입니다.",
+        "작은 실험에서 `local value=$(false)` 뒤에 `$?`를 찍으면 0이 나왔고 스크립트는 끝까지 실행됐습니다. 같은 대입을 `local value` 선언과 다음 줄의 `value=$(false)` 대입으로 나누면 `set -e`가 곧바로 스크립트를 종료했습니다.",
+        "### 선언과 대입을 분리하기",
+        "함수 안에서 명령 실패를 감지하려면 `local value`로 먼저 선언하고 다음 줄에서 `value=$(...)`로 대입하겠습니다. 실패를 직접 처리해야 한다면 `if ! value=$(...); then ...`처럼 조건문 안에서 확인하겠습니다.",
+        "`local`과 대입을 한 줄에 합치면 실패한 명령의 상태가 사라져서, 오류가 조용히 지나가고 뒤쪽 코드가 잘못된 값으로 실행됩니다."
+      ],
+      "en": [
+        "### A failed command that does not stop the script",
+        "In a script with `set -euo pipefail`, `local value=$(false)` inside a function lets the script keep running. The exit status that `set -e` sees comes from the `local` builtin, not from the command in the assignment.",
+        "In a small experiment, printing `$?` after `local value=$(false)` gave 0 and the script ran to the end. Splitting the same assignment into a `local value` declaration and a separate `value=$(false)` line on the next line made `set -e` exit immediately.",
+        "### Declare first, assign on the next line",
+        "To detect a failed command inside a function, I declare the variable with `local value` and assign `value=$(...)` on the next line. When the failure needs handling, I check it in a condition such as `if ! value=$(...); then ...`.",
+        "Combining `local` and the assignment on one line discards the failed command's status, so the error passes silently and the rest of the function runs with a bad value."
+      ],
+      "zh": [
+        "### 失败的命令却不会让脚本停下",
+        "在开启 `set -euo pipefail` 的脚本里，函数中的 `local value=$(false)` 会让脚本继续执行。因为 `set -e` 看到的退出状态来自 `local` 内建命令，而不是赋值里的那条命令。",
+        "在一个小实验中，`local value=$(false)` 之后打印 `$?` 得到 0，脚本一直运行到结尾。把同一赋值拆成 `local value` 声明和下一行的 `value=$(false)` 赋值后，`set -e` 立刻让脚本退出。",
+        "### 先声明，再在下一行赋值",
+        "要在函数里发现命令失败，我会先用 `local value` 声明，再在下一行用 `value=$(...)` 赋值。需要自行处理失败时，就用 `if ! value=$(...); then ...` 这样的条件来检查。",
+        "把 `local` 和赋值写在同一行会丢掉失败命令的状态，错误会悄悄通过，后面的代码就拿着错误的值继续执行。"
+      ],
+      "ja": [
+        "### 失敗したコマンドがスクリプトを止めない",
+        "`set -euo pipefail` を有効にしたスクリプトでも、関数の中で `local value=$(false)` と書くとスクリプトはそのまま進みます。`set -e` が見る終了ステータスは、代入したコマンドではなく `local` ビルトインのものだからです。",
+        "小さな実験で `local value=$(false)` の後に `$?` を表示すると 0 になり、スクリプトは最後まで実行されました。同じ代入を `local value` の宣言と、次の行の `value=$(false)` の代入に分けると、`set -e` がすぐにスクリプトを終了させました。",
+        "### 宣言と代入を分ける",
+        "関数の中でコマンドの失敗を検知するには、`local value` で先に宣言し、次の行で `value=$(...)` と代入します。失敗を自分で処理したいときは `if ! value=$(...); then ...` のように条件文の中で確認します。",
+        "`local` と代入を一行にまとめると失敗したコマンドの状態が消えるため、エラーは静かに通り過ぎ、その後のコードが誤った値のまま実行されます。"
+      ]
+    },
+    "source": {
+      "path": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html",
+      "publicSafe": "Reproduced locally with bash using set -euo pipefail, comparing local value=$(false) with a separate declaration and assignment."
+    }
   }
 ]
