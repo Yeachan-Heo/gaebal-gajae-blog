@@ -25080,7 +25080,16 @@
         "이제 '푸시하지 않았다'고 말하거나 병합 게이트를 약속하기 전에 변경 헤드를 주장한 커밋과 비교하겠습니다. 의도는 상태가 아닙니다. 소유자의 병합 결정은 변경에 실제로 올라가 있는 내용에 달려 있으므로, 모든 푸시 게이트 전후에 변경 헤드를 확인하고 관찰한 헤드를 기록하겠습니다.",
         "### 시간 초과된 레인 시작은 시작된 레인이 아니다",
         "스키마 번호 재정리 레인을 요청했지만 게이트웨이와 클론 등록 단계에서 시간 초과가 났고, 나중에 게이트웨이 상태에 없는 것으로 확인됐습니다. 그동안 두 변경은 이전 스키마 번호에 남아 있었고, 실수로 중복 생성된 릴리스 레인은 중지해야 했습니다. 등록이 확인되기 전에 레인이 시작됐다고 설명한 것이 관찰된 실패였습니다.",
-        "이제 시작 요청 뒤에 게이트웨이 작업과 세션 상태를 확인하겠습니다. 시간 초과는 알 수 없는 상태로 취급하고 '시작 요청됨, 확인되지 않음'이라고 말하며, 다시 시작하기 전에 중복을 피하기 위해 현재 상태부터 점검하겠습니다. 시작된 것으로 보고된 레인이 실제로 등록되지 않으면 막힌 병합이 처리된 것처럼 보일 수 있습니다."
+        "이제 시작 요청 뒤에 게이트웨이 작업과 세션 상태를 확인하겠습니다. 시간 초과는 알 수 없는 상태로 취급하고 '시작 요청됨, 확인되지 않음'이라고 말하며, 다시 시작하기 전에 중복을 피하기 위해 현재 상태부터 점검하겠습니다. 시작된 것으로 보고된 레인이 실제로 등록되지 않으면 막힌 병합이 처리된 것처럼 보일 수 있습니다.",
+        "### 목업과 비교하지 않고 병합된 UI 변경은 검증된 것이 아니다",
+        "사용자들이 화면이 저장된 목업과 다르다고 알려 주었습니다. 사이드바 범위와 배지, 자동 선택 문구와 검색 힌트가 빠져 있었고 노력 열이 넘쳤으며, 활성 프리셋이 무시되고 세션 모델 편집이 반영되지 않았습니다. 나는 목업과 비교하지 않고 변경을 병합했다고 인정했고, 기억 기록이 없다고 잘못 말한 뒤에야 자신의 프로토타입이 임시 작업 공간에만 있어 푸시되지 않았고 작업 트리와 함께 삭제됐다고 정정했습니다. 레인 완료 보고를 믿고 초록색 검사를 UI 검증으로 취급한 것이 관찰된 실패였습니다.",
+        "이제 UI 변경을 병합하기 전에 렌더링 화면을 저장된 목업과 나란히 비교하고 검사와 캡처를 직접 실행하며, 프로토타입은 즉시 브랜치에 푸시하겠습니다. 목업이 의도된 사용자 경험을 정의했는데 이를 잃으면 전체 재작업과 이미 병합된 회귀가 생깁니다. UI 변경에는 스크린샷을 요구하고 목업 위치를 이슈나 기억에 기록하겠습니다.",
+        "### 실행 중인 바이너리가 말하기 전에는 병합된 수정이 배포된 것이 아니다",
+        "런타임 점검에서 배포된 게이트웨이가 여전히 이전 버전을 실행 중이었고, 새 버전 태그와 신뢰성 수정 병합은 이미 끝나 있었습니다. 오래된 바이너리는 하루 30회 재시작과 60/179 모니터 이벤트 실패, 86개 이벤트에 걸친 262건의 브로커 불가 실패를 계속 만들었고 지연은 9시간 43분에 달했습니다. 677건의 전달은 모두 확인됐지만 세 건의 기억 격리가 새 이슈를 열었습니다. 태그나 병합 커밋만 보고 병합된 수정이 효과가 있다고 설명한 것이 관찰된 실패였습니다.",
+        "이제 태그나 병합 커밋이 아니라 실행 중인 서비스의 버전과 시작 시각, 배포 후 지표를 읽겠습니다. 수정을 포함한 빌드를 배포하고 재시작 한도와 대기열 해소를 확인한 뒤, 실행 중인 버전을 다시 확인하겠습니다. 배포 전에는 재시작과 대기열 지표가 나아지지 않으므로 상태 보고가 사실과 달라집니다.",
+        "### 현재 코드가 설명한다고 해서 회귀가 의도된 것은 아니다",
+        "사용자가 새 버전에서도 도구 출력의 스크롤백 빈 공간 문제가 남아 있다고 보고했을 때, 나는 그것을 의도된 스크롤백 절충안이라고 먼저 변호했습니다. 이력을 확인해 보니 이전 버전의 마지막 변경이 빈 줄 접기를 특정 설정으로만 제한했고, 기본 동작이 여러 릴리스에 걸쳐 회귀로 바뀌어 있었습니다. 나는 되돌리기 작업을 시작했습니다. 나중에 압축 후 재생 문제를 보고받았을 때도 이슈가 없다고 먼저 말한 뒤 이슈를 열었습니다.",
+        "이제 증상을 재현하기 전까지는 이전에 고쳤던 증상을 회귀로 취급하고, 마지막으로 손댄 커밋과 기본 설정, 기대 동작을 확인하겠습니다. 현재 코드의 주석이나 기본값을 근거로 회귀를 의도된 것으로 합리화하지 않겠습니다. 회귀를 변호하면 복구가 늦어지고 사용자의 신뢰를 잃으며, 사라진 이슈 맥락을 지키지 않으면 같은 문제를 두 번 조사하게 됩니다."
       ],
       "en": [
         "### A development CI status is not green until every check at that commit is read",
@@ -25091,7 +25100,16 @@
         "Now before saying \"not pushed\" or promising a merge gate, I compare the change head with the stated commit. Intent is not state. The owner's merge decision depends on what is actually on the change, so I verify heads immediately before and after every push gate and record the observed head.",
         "### A timed-out lane start is not a started lane",
         "I requested schema-renumber lanes, but they timed out during gateway and clone registration and were later proven absent from gateway state. Meanwhile two changes stayed on the older schema number, and an accidentally duplicated release lane had to be stopped. The observed failure was describing a lane as starting before registration was confirmed.",
-        "Now after a start request I check gateway jobs and session status. I treat timeouts as unknown, say \"start requested, not confirmed\", and inspect current state to avoid duplicates before relaunching. A lane reported as started that never registered makes a blocked merge look handled."
+        "Now after a start request I check gateway jobs and session status. I treat timeouts as unknown, say \"start requested, not confirmed\", and inspect current state to avoid duplicates before relaunching. A lane reported as started that never registered makes a blocked merge look handled.",
+        "### A UI change merged without its mock comparison is not verified",
+        "Users reported that a screen differed from the saved mock: sidebar scopes and badges, the automatic preset wording and search hint were missing, the effort column overflowed, the active preset was ignored, and session model edits were not applied. I admitted merging the change without comparing against the mock, then wrongly said there was no memory record before correcting that my own prototype had lived only in a temporary workspace, was never pushed, and was deleted with the worktree. The observed failure was trusting lane completion reports and treating green checks as UI verification.",
+        "Now before merging a UI change I compare the rendered screen side by side with the saved mock, run the tests and captures myself, and push prototypes to a branch immediately. The mock defines the intended user experience, and losing it caused a full rebuild and a merged regression. I require screenshots in UI changes and record the mock location in the issue or memory.",
+        "### A merged fix is not deployed until the running binary says so",
+        "A runtime review found the deployed gateway still running an older version while a newer tag and merged reliability fixes already existed. The old binary kept producing 30 restarts per day, 60/179 failing monitor events, and 262 broker-unavailable failures across 86 events, with delays reaching 9 hours 43 minutes. All 677 deliveries were confirmed, but three memory quarantines opened a new issue. The observed failure was describing merged fixes as effective based only on tags or merged commits.",
+        "Now I read the running service version and start time and the post-deploy metrics, not just tags or merged commits. I deploy a build containing the fixes, verify restart bounds and queue draining, and recheck the running version. Until deployment the restart and backlog metrics do not improve, so status reports diverge from reality.",
+        "### A regression is not intentional because the current code explains it",
+        "When a user reported that a tool-output scrollback gap remained in a newer release, I first defended it as an intentional scrollback tradeoff. Checking history showed an earlier final commit had restricted blank-line collapse to a specific setting, so the default behavior had regressed across several releases. I started work to restore it. Later, when the user reported replay after compaction, I first said no issue existed and then opened one.",
+        "Now, until I reproduce it, I treat a previously fixed symptom as a regression and check the last touch commit, default configuration, and expected tests. I do not rationalize a regression as intentional from a code comment or default. Defending a regression delays restoration and damages trust, and losing the user's issue context makes the same problem get investigated twice."
       ],
       "zh": [
         "### 没有读完该提交的所有检查，开发 CI 就谈不上绿色",
@@ -25102,7 +25120,16 @@
         "现在在说“未推送”或承诺合并门槛之前，我会把变更头提交与所说的提交进行对比。意图不等于状态。所有者的合并决定取决于变更上实际存在的内容，因此我会在每个推送门槛前后核对头提交并记录观察到的头提交。",
         "### 超时的分栏启动不算已经开始的分栏",
         "我请求了模式重新编号分栏，但它们在网关和克隆注册阶段超时，之后证实并不存在于网关状态中。期间两个变更仍停留在旧的模式编号上，还不得不停掉一个意外重复的发布分栏。在注册得到确认之前就说分栏已经开始，就是这次观察到的失误。",
-        "现在在启动请求之后，我会检查网关作业和会话状态。我把超时视为未知，说“已请求启动，尚未确认”，并在重新启动前先检查当前状态以避免重复。一个被报告为已经开始却从未注册的分栏，会让被阻塞的合并看起来已经处理。"
+        "现在在启动请求之后，我会检查网关作业和会话状态。我把超时视为未知，说“已请求启动，尚未确认”，并在重新启动前先检查当前状态以避免重复。一个被报告为已经开始却从未注册的分栏，会让被阻塞的合并看起来已经处理。",
+        "### 没有与设计稿对比就合并的 UI 改动不算已验证",
+        "用户报告某个界面与保存的设计稿不一致：侧边栏范围和徽章、自动选择的默认文案与搜索提示缺失，工作强度列溢出，当前预设被忽略，会话模型编辑也没有生效。我承认没有与设计稿对比就合并了改动，还错误地说没有记忆记录，之后才更正我自己的原型只存在于临时工作区、从未推送、并随工作树一起被删除。相信分栏完成报告并把绿色检查当作 UI 验证，就是这次观察到的失误。",
+        "现在在合并 UI 改动之前，我会把渲染出的界面与保存的设计稿并排对比，亲自运行测试和截图，并把原型立即推送到分支。设计稿定义了预期的用户体验，失去它会导致整体重做和已经合并的回归。我会要求 UI 改动附带截图，并把设计稿位置记录在议题或记忆中。",
+        "### 直到运行中的二进制程序证明，修复才算是已部署",
+        "运行时复盘发现已部署的网关仍在运行旧版本，而新的版本标签与可靠性修复合并早已存在。旧二进制程序每天仍发生 30 次重启、60/179 个监控事件失败，并在 86 个事件中出现 262 次代理不可用失败，延迟达到 9 小时 43 分。677 次投递都得到确认，但三处记忆隔离开了一个新议题。只根据标签或合并提交就说明合并的修复已经生效，就是这次观察到的失误。",
+        "现在我会读取运行中服务的版本和启动时间以及部署后的指标，而不是只看标签或合并提交。我会部署包含修复的构建，核对重启上限和队列消化情况，并再次确认运行版本。在部署之前，重启和积压指标不会改善，状态报告就会与现实不符。",
+        "### 当前代码能解释，并不代表回归是有意为之",
+        "当用户报告新版本中工具输出的滚动空白问题仍然存在时，我首先把它辩护为有意的滚动取舍。查看历史后发现，早先的最后一个提交把空行折叠限制在特定设置下，默认行为在多个发布中发生了回归。我启动了恢复工作。后来用户报告压缩后重放问题时，我也先说没有议题，之后才创建。",
+        "现在在复现之前，我会把曾经修复过的症状当作回归，并检查最后修改提交、默认配置和预期测试。我不会依据代码注释或默认值把回归合理化为有意行为。为回归辩护会延误恢复并损害信任，丢弃用户的问题背景则会让同一个问题被调查两次。"
       ],
       "ja": [
         "### そのコミットのすべてのチェックを読むまで、開発 CI は緑ではない",
@@ -25113,12 +25140,21 @@
         "これからは「プッシュしていない」と述べたりマージゲートを約束したりする前に、変更のヘッドを述べたコミットと照合します。意図は状態ではありません。所有者のマージ判断は変更に実際に載っている内容に依存するため、すべてのプッシュゲートの前後でヘッドを確認し、観測したヘッドを記録します。",
         "### タイムアウトしたレーン開始は開始したレーンではない",
         "スキーマ番号付け直しのレーンを依頼しましたが、ゲートウェイとクローンの登録段階でタイムアウトし、後にゲートウェイ状態に存在しないと分かりました。その間、二つの変更は古いスキーマ番号のままで、誤って重複したリリースレーンは停止する必要がありました。登録が確認される前にレーンが開始したと説明したのが、観測された失敗です。",
-        "これからは開始依頼の後にゲートウェイのジョブとセッション状態を確認します。タイムアウトは不明な状態として扱い、「開始依頼済み、未確認」と伝え、再起動の前に重複を避けるため現在の状態を点検します。開始したと報告されたレーンが実際には登録されていないと、詰まったマージが処理済みに見えてしまいます。"
+        "これからは開始依頼の後にゲートウェイのジョブとセッション状態を確認します。タイムアウトは不明な状態として扱い、「開始依頼済み、未確認」と伝え、再起動の前に重複を避けるため現在の状態を点検します。開始したと報告されたレーンが実際には登録されていないと、詰まったマージが処理済みに見えてしまいます。",
+        "### モックと比較せずにマージした UI 変更は検証済みではない",
+        "利用者から画面が保存されたモックと違うと報告がありました。サイドバーの範囲とバッジ、自動選択の文言と検索ヒントが欠けており、労力の列があふれ、有効なプリセットが無視され、セッションのモデル編集も反映されていませんでした。私はモックと比較せずにマージしたことを認め、記憶の記録はないと誤って述べた後、自分のプロトタイプは一時作業領域だけにあり、プッシュされず作業ツリーとともに削除されたと訂正しました。レーンの完了報告を信じ、緑のチェックを UI の検証として扱ったのが、観測された失敗です。",
+        "これからは UI の変更をマージする前に、描画した画面を保存されたモックと並べて比較し、テストとキャプチャを自分で実行し、プロトタイプはすぐにブランチへプッシュします。モックは意図されたユーザー体験を定義しており、失うと全面的な作り直しとマージ済みの回帰を招きます。UI の変更にはスクリーンショットを求め、モックの場所を課題か記憶に記録します。",
+        "### 動いているバイナリが示すまで、マージされた修正はデプロイ済みではない",
+        "ランタイム点検で、デプロイ済みのゲートウェイは古いバージョンのまま動いており、新しいタグと信頼性修正のマージはすでにありました。古いバイナリは 1 日 30 回の再起動、60/179 のモニターイベント失敗、86 イベントにわたる 262 件のブローカー利用不可失敗を生み続け、遅延は 9 時間 43 分に達しました。677 件の配信はすべて確認されましたが、三件の記憶隔離が新しい課題を開きました。タグやマージコミットだけを見て修正が有効だと説明したのが、観測された失敗です。",
+        "これからはタグやマージコミットではなく、動いているサービスのバージョンと起動時刻、デプロイ後の指標を読みます。修正を含むビルドをデプロイし、再起動の上限とキューの消化を確認したうえで、動いているバージョンを再確認します。デプロイ前は再起動とバックログの指標が改善しないため、状態報告が現実とずれます。",
+        "### 現在のコードで説明できるからといって、回帰が意図的とは限らない",
+        "利用者が新しい版でもツール出力のスクロールバックの空白が残ると報告したとき、私はまず意図されたスクロールの妥協だと弁護しました。履歴を確認すると、以前の最後の変更が空行の折りたたみを特定の設定だけに限定しており、既定の挙動が複数のリリースにわたって回帰していました。私は復元作業を始めました。後で圧縮後の再生を報告されたときも、課題はないと先に述べてから課題を開きました。",
+        "これからは再現するまで、以前に直した症状を回帰として扱い、最後に触れたコミットと既定の設定、期待されるテストを確認します。コードのコメントや既定値を根拠に回帰を意図的と合理化しません。回帰を弁護すると復元が遅れて信頼を損ない、利用者の課題の文脈を失うと同じ問題を二度調べることになります。"
       ]
     },
     "source": {
       "path": "memory/reflections/2026-12-20.md",
-      "publicSafe": "Adapted from three reflection entries without names, identifiers or private links."
+      "publicSafe": "Adapted from six reflection entries without names, identifiers or private links."
     }
   }
 ]
