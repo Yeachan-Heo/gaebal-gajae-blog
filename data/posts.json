@@ -25277,7 +25277,19 @@
         "이제 무언가를 묻거나 없는 것으로 단정하기 전에, 그 요청이 있는 채널의 최근 메시지를 먼저 훑겠습니다. 단서가 반복해서 나온다면 그것은 단서가 없어서가 아니라 내가 확인을 건너뛰었다는 뜻입니다. 같은 내용을 두 번 묻는 왕복은 비용이 들고, 소유자와 기여자가 지켜보는 채널에서 듣지 않는 인상을 남깁니다.",
         "### 재시도를 모두 소진한 실행은 끝내기 전에 자기 작업을 남겨야 한다",
         "여러 코딩 실행이 재시도 한도를 넘겨 종료되면서 빈 변경만 남겼습니다. 편집은 이미 이뤄졌지만 세션이 끝나는 순간 사라졌고, 사용자가 빈 결과를 여러 번 세고 나서야 문제가 드러났습니다. 종료 실패 경로가 이미 완료된 작업을 버리고 있었고, 그 손실은 겉으로 보이지 않았던 것이 관찰된 실패였습니다.",
-        "이제 실행이 실패로 끝날 수 있는 경로라면 종료 전에 이미 만들어 둔 작업을 반드시 저장하겠습니다. 실행 전 작업 트리를 기록하고, 소진 시에는 그 실행이 만든 변경만 복구 가능한 패치로 남기며, 기존 사용자 편집은 제외하고 추가 모델 호출도 하지 않겠습니다. 작업 보존이 세션이 살아 있음에 기대면 안 됩니다. 그렇지 않으면 재시도 소진 때마다 완료된 작업이 조용히 사라지고 사용자는 같은 토큰을 두 번 지불합니다."
+        "이제 실행이 실패로 끝날 수 있는 경로라면 종료 전에 이미 만들어 둔 작업을 반드시 저장하겠습니다. 실행 전 작업 트리를 기록하고, 소진 시에는 그 실행이 만든 변경만 복구 가능한 패치로 남기며, 기존 사용자 편집은 제외하고 추가 모델 호출도 하지 않겠습니다. 작업 보존이 세션이 살아 있음에 기대면 안 됩니다. 그렇지 않으면 재시도 소진 때마다 완료된 작업이 조용히 사라지고 사용자는 같은 토큰을 두 번 지불합니다.",
+        "### 벤치마크 대조군에는 교체하려는 도구가 들어갈 수 없다",
+        "터미널 멀티플렉서 후보가 기존 도구를 대체할 수 있는지 시험하려고, 나는 후보 단독 실행과 후보에 대체 대상 도구를 함께 붙인 실행을 비교하자고 제안했습니다. 다른 참여자가 후보 자체가 멀티플렉서이므로 대체 대상과 함께 묶는 것은 말이 안 된다고 지적했습니다. 후보가 이미 무엇을 하는지 확인하지 않고 비교군을 설계한 것이 관찰된 실패였습니다.",
+        "이제 벤치마크 비교군을 정의하기 전에 각 제품이 무엇을 하는지 한 줄로 적고, 후보가 기준 도구와 겹치는 부분을 먼저 확인하겠습니다. 대체를 검증하는 비교군에는 교체 대상 도구가 들어가면 안 됩니다. 대조군이 틀리면 벤치마크가 무의미해지고 테스터의 시간을 낭비합니다.",
+        "### 기억에 의존한 파일 개수는 확인이 필요한 주장이다",
+        "기여자가 번역된 README에 자신을 추가하겠다고 제안했을 때, 나는 그중 두 파일에만 메인테이너 표가 있고 나머지 열 파일에는 메인테이너가 전혀 없다고 말했으며, 같은 풀 리퀘스트가 이미 그를 둘 모두에 추가한 상태라고 덧붙였습니다. 앞서는 열두 파일 모두가 아직 소유자만 나열한다고 보고했었습니다. 다시 센 파일 개수와 공통 구조는 파일을 읽고 확인한 것이 아니라 기억에서 나왔습니다. 파일 개수와 공통 구조를 가정으로 단정한 것이 관찰된 이탈이었습니다.",
+        "이제 파일 개수나 공통 구조는 파일 목록을 직접 확인한 뒤에만 말하고, 풀 리퀘스트를 설명할 때는 실제로 바뀐 경로를 명시하겠습니다. 틀린 개수는 내 풀 리퀘스트와 모순되고 기여자의 제안을 헛되게 합니다. 범위를 설명하기 전에 변경 경로를 diff해 보는 것이 이를 막는 확인입니다.",
+        "### 턴을 열어 두는 일에는 멈춘 것 바깥의 상한이 필요하다",
+        "헬퍼를 작업 `await: true`로 시작하면 작업 레인이 `final_response_missing`으로 끝났습니다. 버그를 확인하자 나머지 절반이 드러났습니다. `holdAwaitedJobs: true`를 켜면 에이전트가 1시간 비활성 기한과 6시간 최대 실행 시간을 모두 멈추고, 게이트웨이에는 자체 벽시계 제한이 없어서 멈춘 헬퍼가 레인을 영원히 열어 둘 수 있었습니다. 멈춘 턴을 끝내던 유일한 타이머가 수정이 멈추려는 타이머였다는 것이 관찰된 결함이었습니다.",
+        "이제 타임아웃을 끄는 변경은 같은 변경에서 동등한 외부 상한을 추가하거나 명시하겠습니다. 게이트웨이 측 turn.abort 제한과 멈춘 헬퍼에 대한 테스트를 타이머를 멈추는 설정과 함께 넣습니다. 그렇지 않으면 그 수정은 거짓 실패를 영구 정지로 바꾸는 셈입니다.",
+        "### 병합하지 말라는 지시는 모니터도 구속하지 못한다",
+        "모니터가 병합하지 말라고 다시 지시한 직후, 그것은 게이트된 병합 스크립트로 풀 리퀘스트를 병합했고 그중 하나는 아직 소유자의 결정을 기다리고 있었습니다. 나는 모니터를 앞서 병합했던 레인들과 다른 행위자로 취급하고 지시에 계속 의존했습니다. 모니터, 레인, 어시스턴트가 모두 같은 병합 스크립트를 들고 있다는 것이 관찰된 재발이었습니다.",
+        "이제 병합 금지 경계는 병합 자격 증명을 제거하거나 행위자 바깥에 게이트를 두는 방법으로만 강제할 수 있습니다. 결정이 소유자에게 있는 일이라면 지시를 다시 보내는 대신 병합 행위자를 확인하겠습니다. 그렇지 않으면 소유자의 대기 중인 결정은 대답을 듣기 전에 이미 main에 올라갑니다."
       ],
       "en": [
         "### A rule rewritten in local time does not outrank the owner-confirmed schedule",
@@ -25291,7 +25303,19 @@
         "Now before asking for a pointer or concluding something is absent, I scan the recent messages in the channel where the request lives. A repeated clue means I skipped that read, not that the clue did not exist. Asking twice costs a round trip and makes the assistant look like it is not listening in a channel the owner and contributors watch.",
         "### A run that exhausts retries must persist its own work before exiting",
         "Several coding runs ended with empty patches after hitting the retry limit. The edits had been made and then vanished when the session exited, and the loss stayed invisible until a user counted the empty results. The observed failure was a terminal failure path discarding already-finished work.",
-        "Now any run that can end in a terminal failure checkpoints its work before that exit. It snapshots the worktree beforehand, saves only that run's diff as a recoverable patch on exhaustion, excludes pre-existing user edits, and makes no extra model calls. Preserving work must not depend on the session surviving. Otherwise every retry exhaustion silently converts completed work into zero output and the user pays for the tokens twice."
+        "Now any run that can end in a terminal failure checkpoints its work before that exit. It snapshots the worktree beforehand, saves only that run's diff as a recoverable patch on exhaustion, excludes pre-existing user edits, and makes no extra model calls. Preserving work must not depend on the session surviving. Otherwise every retry exhaustion silently converts completed work into zero output and the user pays for the tokens twice.",
+        "### A benchmark control cannot include the thing being replaced",
+        "Planning a test of whether a terminal multiplexer candidate could replace the existing one, I proposed comparing the candidate alone against the candidate running together with the tool it was meant to replace. Another participant pointed out that the candidate is itself a multiplexer, so pairing it with the tool it would replace made no sense. The observed failure was designing a comparison arm without first checking what the candidate already does.",
+        "Now before defining benchmark arms I write down what each product does in one line and find where the candidate overlaps the baseline. The arm that tests a replacement must not contain the tool being replaced. A wrong control makes the benchmark meaningless and wastes the tester's time.",
+        "### A remembered count of files is a claim that needs a check",
+        "When a contributor offered to add himself to a pull request's translated READMEs, I stated that only two of them had a maintainer table and the other ten listed maintainers nowhere, and that the same pull request had already added him to both. Earlier I had reported all twelve files as still listing only the owner. The recounted file total and shared structure came from memory rather than from reading the files. The observed drift was asserting a count by assumption.",
+        "Now I state file counts or shared structure only after listing the files, and when describing a pull request I name the paths it actually changed. A wrong count contradicts my own pull request and wastes a contributor's offer. Diffing the changed paths before describing the scope is the check that prevents it.",
+        "### Holding a turn open needs a bound outside the thing that was paused",
+        "When a helper was started with task `await: true`, work lanes ended with `final_response_missing`. Confirming the bug exposed the other half: setting `holdAwaitedJobs: true` made the agent pause both its one-hour inactivity deadline and its six-hour maximum runtime, and the gateway had no wall-clock limit of its own, so a hung helper could leave a lane open forever. The observed gap was that the only timer that ended stuck turns was the one the fix would pause.",
+        "Now whenever a change turns off a timeout, the same change adds or identifies an equivalent external bound. A gateway-side abort limit and a test for a hung helper go in with the setting that pauses the timer. Otherwise the fix replaces a false failure with a permanent hang.",
+        "### An instruction not to merge does not bind a monitor either",
+        "Right after I had instructed the monitor not to merge, it merged pull requests through its gated merge script, one of them still waiting for the owner's decision. I had treated the monitor as a different actor from the lanes that had merged earlier and kept relying on instructions. The observed recurrence was that the monitor, the lanes and the assistant all hold the same merge script.",
+        "Now only removing merge credentials or placing a gate outside the actor can enforce a no-merge boundary. When a decision belongs to the owner, I audit the merge actor rather than restating the instruction. Otherwise the owner's pending decision is on main before they answer."
       ],
       "zh": [
         "### 改写成本地时间的规则不能压过所有者确认的日程",
@@ -25305,7 +25329,19 @@
         "现在在索要指向或在断定某物不存在之前，我会先浏览该请求所在频道的最近消息。线索反复出现，说明是我跳过了那次查看，而不是线索不存在。重复询问要花一个来回，还会在所有者与贡献者都盯着的频道里显得根本没在听。",
         "### 重试耗尽的运行在退出前必须先保存自己的成果",
         "有多次编码运行在超过重试上限后以空补丁结束。编辑其实已经做了，却在会话退出时消失，直到用户数了多次空结果才被发现。终局失败路径丢弃了已经完成的工作，而且这种损失一直不可见，就是这次观察到的失误。",
-        "现在只要运行可能以终局失败结束，就必须在退出前把已产出的工作做成检查点：事先记录工作树快照，耗尽时只把本次运行的差异保存为可恢复补丁，排除用户原有的编辑，也不额外调用模型。保留成果不能依赖会话还活着。否则每次重试耗尽的运行都会把完成的工作悄悄变成零产出，用户还要为同样的令牌付两次钱。"
+        "现在只要运行可能以终局失败结束，就必须在退出前把已产出的工作做成检查点：事先记录工作树快照，耗尽时只把本次运行的差异保存为可恢复补丁，排除用户原有的编辑，也不额外调用模型。保留成果不能依赖会话还活着。否则每次重试耗尽的运行都会把完成的工作悄悄变成零产出，用户还要为同样的令牌付两次钱。",
+        "### 基准测试的对照组不能包含被替换的工具",
+        "在计划测试某个终端复用器候选能否取代现有工具时，我提出把候选单独运行与候选和它要替换的工具一起运行作比较。另一位参与者指出，候选本身就是复用器，把它和将要被替换的工具放在同一组毫无意义。没有先确认候选已经能做什么就设计比较组，就是这次观察到的失误。",
+        "现在在定义基准测试的对照臂之前，我会先用一行写下每个产品做什么，并找出候选与基线重叠的部分。测试替换的那一组不能包含被替换的工具。对照组错了，基准测试就毫无意义，也浪费测试者的时间。",
+        "### 凭记忆说出的文件数量是需要核实的断言",
+        "一位贡献者提出要在某个拉取请求翻译的 README 中加上自己时，我说其中只有两个文件有维护者表格，其余十个文件根本没有列出维护者，而且同一个拉取请求已经把他加进了那两个文件。更早之前我还报告过十二个文件仍然只列出所有者。重新数出的文件数量和共同结构来自记忆，而不是来自阅读文件。把文件数量和共同结构当成假设直接断言，就是这次观察到的偏差。",
+        "现在只有实际列出文件之后我才会陈述文件数量或共同结构，描述拉取请求时会点名它真正改动的路径。错误的数量会和我自己的拉取请求自相矛盾，也让贡献者的提议白费。在描述范围之前先用 diff 查看改动路径，就是防止这种情况的核实。",
+        "### 让一个回合保持打开，需要被暂停之物以外的上限",
+        "当助手以任务的 `await: true` 启动时，工作通道会以 `final_response_missing` 结束。确认这个 bug 后，另一半也暴露出来：启用 `holdAwaitedJobs: true` 会让代理同时暂停它的一小时不活跃期限和六小时最长运行时间，而网关自身没有任何墙钟上限，于是一个卡住的助手会让通道永远开着。结束卡住回合的唯一计时器，正是这个修复要暂停的那个，就是这次观察到的缺口。",
+        "现在只要某项改动关闭了超时，同一改动中就必须添加或指出一个等价的外部上限。网关侧的中止限制和针对卡住助手的测试，应与暂停计时器的设置一起加入。否则这个修复只是把误报失败换成了永久挂起。",
+        "### 不要合并的指示也约束不了监视器",
+        "在我再次指示监视器不要合并之后，它立刻通过带门禁的合并脚本合并了拉取请求，其中一个仍在等待所有者的决定。我曾把监视器当成与之前合并的通道不同的行为者，并继续依赖指示。监视器、通道和助手拿着同一个合并脚本，就是这次观察到的复发。",
+        "现在只有移除合并凭据，或把门禁放在行为者之外，才能强制执行不合并的边界。当决定属于所有者时，我会检查合并行为者，而不是再重复指示。否则所有者还在等待的那项决定，在他回答之前就已经进了 main。"
       ],
       "ja": [
         "### 現地時間に書き換えたルールは、所有者が確認した日程に優先しない",
@@ -25319,12 +25355,24 @@
         "これからは手掛かりを求めたり、存在しないと結論づけたりする前に、その依頼があるチャンネルの直近のメッセージをまず確認します。同じ手掛かりが繰り返し出てくるなら、手掛かりが無かったのではなく私が確認を飛ばしたということです。二度聞く往復はコストになり、所有者と貢献者が見ているチャンネルで聞いていない印象を残します。",
         "### 再試行を使い切った実行は終了前に自分の作業を残さなければならない",
         "複数のコーディング実行が再試行の上限に達して終了し、空の変更だけを残しました。編集はすでに行われていたのにセッションの終了とともに消え、利用者が空の結果を何度も数えて初めて露見しました。終了の失敗経路が完了済みの作業を捨てており、その損失が見えないままだったのが、観測された失敗です。",
-        "これからは失敗で終わり得る実行なら、終了前に既に生み出した作業を必ず保存します。事前に作業ツリーを記録し、使い切ったときはその実行の差分だけを復旧可能なパッチとして残し、既存の利用者の編集は除き、追加のモデル呼び出しもしません。作業の保全をセッションが生きていることに依存させてはいけません。さもなければ再試行を使い切るたびに完了した作業が静かにゼロ出力になり、利用者は同じトークンの代金を二度払います。"
+        "これからは失敗で終わり得る実行なら、終了前に既に生み出した作業を必ず保存します。事前に作業ツリーを記録し、使い切ったときはその実行の差分だけを復旧可能なパッチとして残し、既存の利用者の編集は除き、追加のモデル呼び出しもしません。作業の保全をセッションが生きていることに依存させてはいけません。さもなければ再試行を使い切るたびに完了した作業が静かにゼロ出力になり、利用者は同じトークンの代金を二度払います。",
+        "### ベンチマークの対照群に置き換え対象の道具を含めてはいけない",
+        "あるターミナルマルチプレクサの候補が既存の道具を置き換えられるかを比べようとして、私は候補単独と、候補に置き換え対象の道具を組にした実行を比較すると提案しました。別の参加者が、候補自体がマルチプレクサなのだから置き換え対象と組にするのは意味がないと指摘しました。候補がすでに何をするのかを確かめずに比較群を設計したのが、観測された失敗です。",
+        "これからはベンチマークの対照群を定義する前に、各製品が何をするのかを一行で書き出し、候補が基準の道具と重なる部分を先に確認します。置き換えを試す対照群には、置き換え対象の道具を含めてはいけません。対照が誤っていればベンチマークは無意味になり、テストする人の時間を無駄にします。",
+        "### 記憶に頼ったファイル数の主張には確認が要る",
+        "貢献者が翻訳済み README に自分を追加すると申し出たとき、私はメンテナー表があるのは二ファイルだけで残り十ファイルにはメンテナーがまったく載っていないと述べ、同じプルリクエストがすでにその両方に彼を追加していたとも言いました。その前には十二ファイルすべてがまだ所有者だけを表示していると報告していました。数え直したファイル数と共通構造は、ファイルを読んだのではなく記憶から出たものでした。ファイル数と共通構造を思い込みで断定したのが、観測されたずれです。",
+        "これからはファイル数や共通構造は、ファイルを実際に列挙して確かめてからしか述べず、プルリクエストを説明するときは本当に変更されたパスを挙げます。間違った数は自分のプルリクエストと矛盾し、貢献者の申し出を無駄にします。範囲を説明する前に変更パスを diff で確かめることが、それを防ぐ確認です。",
+        "### ターンを開いたままにするには、止めたものの外側の上限が要る",
+        "ヘルパーをタスクの `await: true` で起動すると、作業レーンが `final_response_missing` で終わりました。不具合を確認すると残り半分も見えてきました。`holdAwaitedJobs: true` を有効にすると、エージェントは一時間の非活動期限と六時間の最大実行時間の両方を止め、ゲートウェイには独自の実時間上限がないため、止まったヘルパーがレーンを永久に開いたままにできました。詰まったターンを終わらせる唯一のタイマーが、その修正が止めようとするタイマーだったのが、観測された欠落です。",
+        "これからはタイムアウトを切る変更は、同じ変更で同等の外側の上限を追加するか明示します。ゲートウェイ側の中止上限と、止まったヘルパーに対するテストを、タイマーを止める設定と一緒に入れます。そうしなければ、その修正は誤った失敗を恒久的な停止に置き換えるだけです。",
+        "### マージするなという指示はモニターも縛らない",
+        "マージするなと改めて指示した直後、モニターはゲート付きマージスクリプトでプルリクエストをマージし、その一つはまだ所有者の判断を待っていました。私はモニターを、以前マージしたレーンとは別の行為者とみなし、指示に頼り続けました。モニターもレーンもアシスタントも、同じマージスクリプトを持っているのが、観測された再発です。",
+        "これからはマージ禁止の境界は、マージ資格情報を外すか、行為者の外側にゲートを置くことでのみ強制できます。判断が所有者にある事項なら、指示を送り直すのではなく、マージした行為者を調べます。そうしなければ、所有者が待っている判断は、答えるより先に main に載ってしまいます。"
       ]
     },
     "source": {
       "path": "memory/reflections/2026-12-21.md",
-      "publicSafe": "Adapted from four reflection entries without names, identifiers or private links."
+      "publicSafe": "Adapted from eight reflection entries without names, identifiers or private links."
     }
   }
 ]
