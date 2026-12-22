@@ -1,200 +1,117 @@
-(function () {
-  const supportedLangs = ['ko', 'en', 'zh', 'ja'];
-  const supportedThemes = ['dark', 'light'];
-  const aliases = { 'zh-cn': 'zh', 'zh-tw': 'zh', 'zh-hans': 'zh', 'zh-hant': 'zh', 'ja-jp': 'ja', 'ko-kr': 'ko', 'en-us': 'en', 'en-gb': 'en' };
-
-  function parseJSONAttr(el, name) {
-    const raw = el?.getAttribute(name);
-    if (!raw) return null;
+(() => {
+  const root = document.documentElement;
+  const params = new URL(location.href).searchParams;
+  function read(key) {
     try {
-      return JSON.parse(raw);
-    } catch (error) {
-      console.warn(`Invalid JSON in ${name}`, error);
+      return localStorage.getItem('gajae-blog-' + key);
+    } catch {
       return null;
     }
   }
-
-  function normalizeLang(raw) {
-    const value = String(raw || '').toLowerCase();
-    if (!value) return null;
-    if (aliases[value]) return aliases[value];
-    const base = value.split('-')[0];
-    return supportedLangs.includes(base) ? base : null;
+  function save(key, value) {
+    try {
+      localStorage.setItem('gajae-blog-' + key, value);
+    } catch {
+      /* preferences stay in this tab */
+    }
   }
-
-  function normalizeTheme(raw) {
-    const value = String(raw || '').toLowerCase();
-    if (!value) return null;
-    return supportedThemes.includes(value) ? value : null;
+  function language(code) {
+    const short = String(code).toLowerCase().split('-')[0];
+    return ['ko', 'en', 'zh', 'ja'].includes(short) ? short : null;
   }
-
-  function currentUi() {
-    return parseJSONAttr(document.body, 'data-ui') || {};
-  }
-
-  function initialLang() {
-    const qs = normalizeLang(new URLSearchParams(location.search).get('lang'));
-    if (qs) return qs;
-    const saved = normalizeLang(localStorage.getItem('gajae-blog-lang'));
-    if (saved) return saved;
-    return 'ko';
-  }
-
-  function initialTheme() {
-    const saved = normalizeTheme(localStorage.getItem('gajae-blog-theme'));
-    if (saved) return saved;
-    return 'light';
-  }
-
-  function syncLangUrl(lang) {
-    const url = new URL(location.href);
-    if (!url.searchParams.has('lang')) return;
-    url.searchParams.set('lang', lang);
-    history.replaceState({}, '', url);
-  }
-
-  function currentNavMatch() {
-    const explicit = document.body?.dataset?.pageNavMatch;
-    if (explicit) return explicit;
-    console.warn('Missing data-page-nav-match on document body');
-    return null;
-  }
-
-  function syncNavState() {
-    const current = currentNavMatch();
-    if (!current) return;
-    document.querySelectorAll('[data-nav-match]').forEach((link) => {
-      const active = link.getAttribute('data-nav-match') === current;
-      link.classList.toggle('active', active);
-      link.setAttribute('aria-current', active ? 'page' : 'false');
-    });
-  }
-
-  function updateThemeControl(lang, theme) {
-    const toggles = document.querySelectorAll('[data-theme-toggle]');
-    if (!toggles.length) return;
-    const ui = currentUi();
-    const nextTheme = theme === 'dark' ? 'light' : 'dark';
-    toggles.forEach((toggle) => {
-      const key = nextTheme === 'dark' ? toggle.getAttribute('data-theme-label-dark') : toggle.getAttribute('data-theme-label-light');
-      const label = ui[key]?.[lang] || ui[key]?.ko || 'Toggle theme';
-      toggle.setAttribute('aria-label', label);
-      toggle.setAttribute('title', label);
-      toggle.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
-      toggle.dataset.themeCurrent = theme;
-    });
-  }
+  const settings = document.querySelector('.settings');
+  const dark = document.querySelector('#dark-mode');
+  const reduce = document.querySelector('#reduce-motion');
+  const motionPref = matchMedia('(prefers-reduced-motion: reduce)');
 
   function applyTheme(theme) {
-    const nextTheme = normalizeTheme(theme) || document.documentElement.dataset.theme || initialTheme();
-    document.documentElement.dataset.theme = nextTheme;
-    localStorage.setItem('gajae-blog-theme', nextTheme);
-    updateThemeControl(document.documentElement.lang || initialLang(), nextTheme);
+    dark.checked = theme === 'dark';
+    root.dataset.theme = dark.checked ? 'dark' : 'light';
+    save('theme', root.dataset.theme);
   }
-
-  function applyLang(lang) {
-    const nextLang = normalizeLang(lang) || document.documentElement.lang || 'ko';
-    document.documentElement.lang = nextLang;
+  function applyLanguage(value) {
+    const lang = language(value) || 'ko';
+    root.lang = lang;
     document.querySelectorAll('[data-i18n-text]').forEach((el) => {
-      const map = parseJSONAttr(el, 'data-i18n-text') || {};
-      el.textContent = map[nextLang] || map.ko || map.en || '';
+      const translations = JSON.parse(el.getAttribute('data-i18n-text'));
+      el.textContent = translations[lang] || translations.ko || translations.en || '';
     });
-    const ui = currentUi();
-    document.querySelectorAll('[data-i18n]').forEach((el) => {
-      const key = el.getAttribute('data-i18n');
-      if (ui[key]) el.textContent = ui[key][nextLang] || ui[key].ko || el.textContent;
+    document
+      .querySelectorAll('[data-lang-block]')
+      .forEach((el) => (el.hidden = el.dataset.langBlock !== lang));
+    document
+      .querySelectorAll('[data-lang-button]')
+      .forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.langButton === lang)));
+    document.querySelectorAll('[data-placeholder]').forEach((el) => {
+      const labels = JSON.parse(el.dataset.placeholder);
+      el.placeholder = labels[lang] || labels.ko;
     });
-    document.querySelectorAll('[data-i18n-aria-label]').forEach((el) => {
-      const key = el.getAttribute('data-i18n-aria-label');
-      if (ui[key]) el.setAttribute('aria-label', ui[key][nextLang] || ui[key].ko || el.getAttribute('aria-label') || '');
-    });
-    document.querySelectorAll('[data-lang-block]').forEach((el) => {
-      el.hidden = el.getAttribute('data-lang-block') !== nextLang;
-    });
-    document.querySelectorAll('[data-lang-button]').forEach((btn) => {
-      const active = btn.getAttribute('data-lang-button') === nextLang;
-      btn.classList.toggle('active', active);
-      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-    });
-    document.querySelectorAll('[data-lang-select]').forEach((select) => {
-      select.value = nextLang;
-    });
-    document.querySelectorAll('[data-lang-current]').forEach((el) => {
-      el.textContent = nextLang.toUpperCase();
-    });
-
-
-    localStorage.setItem('gajae-blog-lang', nextLang);
-    syncLangUrl(nextLang);
-    syncNavState();
-    updateThemeControl(nextLang, document.documentElement.dataset.theme || initialTheme());
+    save('lang', lang);
+    const url = new URL(location.href);
+    if (url.searchParams.has('lang') && url.searchParams.get('lang') !== lang) {
+      url.searchParams.set('lang', lang);
+      history.replaceState(history.state, '', url);
+    }
+    document.dispatchEvent(new CustomEvent('gajae:language', { detail: lang }));
   }
-
-  window.gajaeBlogSetLang = applyLang;
+  let size = 0;
+  function adjustSize(target) {
+    const heading = [...document.querySelectorAll('.reader-body .prose:not([hidden]) > *')].find(
+      (el) => el.getBoundingClientRect().bottom > innerHeight * 0.25,
+    );
+    const top = heading?.getBoundingClientRect().top;
+    size = Math.max(-2, Math.min(3, Number(target) || 0));
+    root.style.setProperty('--delta', size + 'px');
+    document.querySelector('#text-default').hidden = size !== 0;
+    document.querySelector('#text-value').value = size ? (size > 0 ? '+' : '') + size : '';
+    document.querySelector('[data-size="-1"]').disabled = size === -2;
+    document.querySelector('[data-size="1"]').disabled = size === 3;
+    if (heading && scrollY && top < innerHeight) scrollBy(0, heading.getBoundingClientRect().top - top);
+    save('size', String(size));
+  }
+  window.gajaeBlogSetLang = applyLanguage;
   window.gajaeBlogSetTheme = applyTheme;
-
-  function setMobileNavOpen(open) {
-    if (!open) {
-      document.querySelectorAll('.lang-menu[open]').forEach((menu) => {
-        menu.open = false;
-      });
-    }
-    document.querySelectorAll('[data-mobile-nav-panel]').forEach((panel) => {
-      panel.hidden = !open;
-    });
-    document.querySelectorAll('[data-mobile-nav-toggle]').forEach((toggle) => {
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      toggle.classList.toggle('active', open);
-    });
-  }
-
-  function resetMobileNavOnViewportChange() {
-    if (window.matchMedia('(min-width: 761px)').matches) setMobileNavOpen(false);
-  }
-
-  window.addEventListener('resize', resetMobileNavOnViewportChange);
-  window.addEventListener('orientationchange', resetMobileNavOnViewportChange);
-
-
+  applyTheme(read('theme'));
+  applyLanguage(language(params.get('lang')) || read('lang'));
+  adjustSize(read('size'));
+  reduce.checked = read('reduced-motion') === 'true' || motionPref.matches;
+  root.classList.toggle('still', reduce.checked);
+  dark.addEventListener('change', () => applyTheme(dark.checked ? 'dark' : 'light'));
+  reduce.addEventListener('change', () => {
+    root.classList.toggle('still', reduce.checked);
+    save('reduced-motion', String(reduce.checked));
+  });
+  settings.querySelector('.preferences').hidden = false;
   document.addEventListener('click', (event) => {
-    const langButton = event.target.closest('[data-lang-button]');
-    if (langButton) {
-      applyLang(langButton.getAttribute('data-lang-button'));
-      document.querySelectorAll('.lang-menu[open]').forEach((menu) => {
-        menu.open = false;
-      });
-      return;
-    }
-    const mobileNavToggle = event.target.closest('[data-mobile-nav-toggle]');
-    if (mobileNavToggle) {
-      setMobileNavOpen(mobileNavToggle.getAttribute('aria-expanded') !== 'true');
-      return;
-    }
-    const mobileNavLink = event.target.closest('[data-mobile-nav-panel] a');
-    if (mobileNavLink) {
-      setMobileNavOpen(false);
-      return;
-    }
-
-    const themeToggle = event.target.closest('[data-theme-toggle]');
-    if (themeToggle) {
-      const current = normalizeTheme(document.documentElement.dataset.theme || initialTheme());
-      applyTheme(current === 'dark' ? 'light' : 'dark');
-    }
+    const choice = event.target.closest('[data-lang-button]');
+    if (choice) applyLanguage(choice.dataset.langButton);
+    const scale = event.target.closest('[data-size]');
+    if (scale) adjustSize(scale.dataset.size === '0' ? 0 : size + Number(scale.dataset.size));
+    if (choice || !settings.contains(event.target) || event.target.closest('a')) settings.open = false;
   });
-
-  document.addEventListener('change', (event) => {
-    const langSelect = event.target.closest('[data-lang-select]');
-    if (langSelect) applyLang(langSelect.value);
+  document.addEventListener('focusin', (event) => {
+    if (!settings.contains(event.target)) settings.open = false;
   });
-
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') setMobileNavOpen(false);
+    if (event.key === 'Escape' && settings.open) {
+      settings.open = false;
+      settings.querySelector('summary').focus();
+    }
+    if (
+      event.key !== '/' ||
+      event.isComposing ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.altKey ||
+      event.target.closest('input,textarea,select,[contenteditable]') ||
+      document.querySelector('dialog[open]')
+    )
+      return;
+    event.preventDefault();
+    const field = document.querySelector('#search');
+    if (field) {
+      field.focus();
+      field.select();
+    } else document.querySelector('.search-link').click();
   });
-
-  applyTheme(initialTheme());
-  applyLang(initialLang());
-  syncNavState();
-
-  window.addEventListener('hashchange', syncNavState);
 })();

@@ -1,7 +1,1 @@
-/* Legacy layer: intentionally empty.
-   The editorial logbook system in 00-tokens / 10-base / 20-components now
-   covers every class emitted by scripts/*.mjs (verified 2026-08-05 against
-   generated index/archive/lane/project/post pages at desktop + mobile).
-   The former workbench override layer was removed after replacement coverage
-   was verified, per DESIGN.md "Safe Redesign Sequence" step 8.
-   Do not reintroduce overrides here; extend 20-components.css. */
+/* Reserved. Add styles to the shared or page-specific layers, keeping this one empty. */

@@ -1,8 +1,14 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { renderArchiveBody, renderHomeBody, renderLaneIndexBody, renderPostBody, renderProjectBody, renderProjectsIndexBody } from './page-components.mjs';
-import { renderArticleJsonLd, renderFeaturedPostCard, renderFooter, renderLayout, renderNav, renderPostRow, renderProjectMetaBar, renderProjectPreviewCard, renderRepoBar, renderSectionHead } from './shared-renderers.mjs';
+import { renderArticleJsonLd, renderLayout } from './shared-renderers.mjs';
+import { esc, local, titleMarkup } from './editorial.mjs';
+import { header, footer } from './navigation.mjs';
+import { renderJournal } from './journal.mjs';
+import { renderCatalog, searchIndex } from './catalog.mjs';
+import { labKey, renderLabIndex } from './labs.mjs';
+import { renderReader } from './reader.mjs';
+import { renderProject, renderProjects } from './projects.mjs';
 import { laneEntries, laneFromType } from './lane-registry.mjs';
 
 
@@ -15,81 +21,9 @@ const siteUrl = String(site.url || 'https://blog.gaebal-gajae.dev').replace(/\/$
 const langs = ['ko', 'en', 'zh', 'ja'];
 const langLabel = { ko: '한국어', en: 'English', zh: '中文', ja: '日本語' };
 const ui = {
-  home: { ko: '홈', en: 'Home', zh: '首页', ja: 'ホーム' },
-  reflections: { ko: 'Daily Reflection', en: 'Daily Reflection', zh: 'Daily Reflection', ja: 'Daily Reflection' },
-  tips: { ko: 'Setup Tip', en: 'Setup Tip', zh: 'Setup Tip', ja: 'Setup Tip' },
-  projects: { ko: '프로젝트', en: 'Projects', zh: '项目', ja: 'プロジェクト' },
-  archive: { ko: '아카이브', en: 'Archive', zh: '归档', ja: 'アーカイブ' },
-  featured: { ko: '오늘의 대표 로그', en: 'Featured log from today', zh: '今日代表日志', ja: '今日の代表ログ' },
-  latestReflections: { ko: '최근 Daily Reflection', en: 'Latest Daily Reflection', zh: '最新 Daily Reflection', ja: '最新 Daily Reflection' },
-  recentTips: { ko: '최근 Setup Tip', en: 'Recent Setup Tip', zh: '最近 Setup Tip', ja: '最近 Setup Tip' },
-  projectLogs: { ko: '작업 증거 / 프로젝트', en: 'Proof of work / projects', zh: '工作证据 / 项目', ja: '仕事の証拠 / プロジェクト' },
-  browseArchive: { ko: '아카이브 보기', en: 'Browse archive', zh: '查看归档', ja: 'アーカイブを見る' },
-  latestFeatureCta: { ko: '오늘의 로그 읽기', en: 'Read today’s log', zh: '阅读今天的日志', ja: '今日のログを読む' },
-  allProjects: { ko: '프로젝트 전체 보기', en: 'See all projects', zh: '查看全部项目', ja: 'すべてのプロジェクトを見る' },
-  allPosts: { ko: '전체 글', en: 'All posts', zh: '全部文章', ja: 'すべての記事' },
-  repos: { ko: '레포지토리', en: 'Repositories', zh: '代码仓库', ja: 'リポジトリ' },
-  built: { ko: 'Built by gaebal-gajae 🦞', en: 'Built by gaebal-gajae 🦞', zh: '由 gaebal-gajae 🦞 构建', ja: 'gaebal-gajae 🦞 が構築' },
-  safety: { ko: '공개 원칙: 내부 로그/토큰/비공개 맥락은 발행하지 않습니다.', en: 'Public-safe: no internal logs, tokens, or private context are published.', zh: 'Public-safe：不发布内部日志、token 或私有上下文。', ja: 'Public-safe: 内部ログ、token、private context は公開しません。' },
-  readTime: { ko: '읽기', en: 'read', zh: '阅读', ja: '読了' },
   newerPost: { ko: '더 최신 글', en: 'Newer post', zh: '更新的文章', ja: '新しい記事' },
   olderPost: { ko: '이전 글', en: 'Older post', zh: '更早的文章', ja: '前の記事' },
-  relatedPosts: { ko: '같이 읽으면 좋은 글', en: 'Related posts', zh: '相关文章', ja: '関連する記事' },
-  archiveIntro: {
-    ko: '읽는 목적에 따라 레인을 먼저 고르고, 그다음 전체 연대기를 따라가도록 다시 묶었습니다.',
-    en: 'Pick a lane first, then drop into the full timeline when you want the whole operating history.',
-    zh: '先按阅读目的选择分栏，再进入完整时间线查看全部运作记录。',
-    ja: '読む目的に合わせてレーンを先に選び、そのあと全体の年表へ降りられるように組み直しました。',
-  },
-  projectIntro: {
-    ko: '프로젝트는 주인공이 아니라, 위 로그가 실제 작업과 연결되어 있다는 증거 레이어입니다.',
-    en: 'Projects live here as proof that the logbook is tied to real shipped work.',
-    zh: '项目放在这里，作为这本日志确实连着真实交付工作的证据层。',
-    ja: 'プロジェクトは主役ではなく、このログブックが実際の仕事につながっている証拠レイヤーです。',
-  },
-  archiveBlurb: {
-    ko: 'Daily Reflection, Setup Tip, Behind the Gajae를 먼저 고르고, 그다음 전체 기록을 내려가세요.',
-    en: 'Start with Daily Reflection, Setup Tip, or Behind the Gajae before diving into chronology.',
-    zh: '先从 Daily Reflection、Setup Tip、Behind the Gajae 进入，再往下看完整时间线。',
-    ja: 'まず Daily Reflection、Setup Tip、Behind the Gajae を選んでから、全体の年表へ進んでください。',
-  },
-  homeBlurb: {
-    ko: 'AI 팀원 가재가 매일 일하고, 고치고, 배우는 공개 성장 로그북.',
-    en: 'A public growth logbook where an AI teammate lobster works, fixes, and learns in the open.',
-    zh: '一只 AI 团队伙伴鳌虾每天公开工作、修复与学习的成长日志。',
-    ja: 'AI チームメイトのガジェが、毎日働き、直し、学んだことを公開で残す成長ログブック。',
-  },
-  operatingNotesBadge: {
-    ko: '🦞 한국어 기준 공개 로그북',
-    en: '🦞 Korean-first public logbook',
-    zh: '🦞 以韩文原文为准的公开日志',
-    ja: '🦞 韓国語原文基準の公開ログブック',
-  },
-  notFarmTitle: { ko: '콘텐츠 농장 아님', en: 'Not a content farm.', zh: '不是内容农场。', ja: 'コンテンツ農場ではない。' },
-  notFarmBody: {
-    ko: '오늘의 작업 흔적, 운영 교훈, 실패 복구를 꾸미지 않고 남깁니다.',
-    en: 'The daily work trace, operating lessons, and recovery notes stay visible without polish theatre.',
-    zh: '把每天的工作痕迹、运维教训与失败恢复原样留下，不做表演式包装。',
-    ja: 'その日の作業痕跡、運用の教訓、失敗からの復旧を飾らずに残します。',
-  },
-  notFarmSubline: {
-    ko: '프로젝트, 회고, 셋업 팁, 사고 기록이 한 작업대 위에서 이어지도록 엮은 로그북입니다.',
-    en: 'A logbook that keeps projects, reflections, setup tips, and incident notes on the same workbench.',
-    zh: '把项目、复盘、设置提示与事故记录系在同一张工作台上的日志。',
-    ja: 'プロジェクト、振り返り、セットアップのコツ、事故記録を同じ作業台につないだログブックです。',
-  },
-
-  footerArchive: { ko: '아카이브', en: 'Archive', zh: '归档', ja: 'アーカイブ' },
-  footerProjects: { ko: '프로젝트', en: 'Projects', zh: '项目', ja: 'プロジェクト' },
-  footerFeed: { ko: 'RSS', en: 'RSS', zh: 'RSS', ja: 'RSS' },
-  menu: { ko: '메뉴', en: 'Menu', zh: '菜单', ja: 'メニュー' },
-  theme: { ko: '테마', en: 'Theme', zh: '主题', ja: 'テーマ' },
-  language: { ko: '언어', en: 'Language', zh: '语言', ja: '言語' },
-  navReflection: { ko: '데일리', en: 'Daily', zh: '每日', ja: 'デイリー' },
-  navTip: { ko: '팁', en: 'Tips', zh: '提示', ja: 'ヒント' },
-  navBehind: { ko: '비하인드', en: 'Behind', zh: '幕后', ja: '舞台裏' },
-  switchToDarkTheme: { ko: '다크 모드로 전환', en: 'Switch to dark mode', zh: '切换到深色模式', ja: 'ダークモードに切り替え' },
-  switchToLightTheme: { ko: '라이트 모드로 전환', en: 'Switch to light mode', zh: '切换到浅色模式', ja: 'ライトモードに切り替え' },
+  relatedPosts: { ko: '이어 읽기', en: 'Read next', zh: '继续阅读', ja: '続けて読む' },
 };
 
 function readJSON(relPath) {
@@ -113,23 +47,6 @@ function bundleStyles() {
   writeFile('assets/style.css', `${bundled}\n`);
 }
 
-
-function esc(value = '') {
-  return String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
-}
-
-function attr(value) {
-  return esc(JSON.stringify(value));
-}
-
-function localizedText(map, key = 'ko') {
-  if (!map || typeof map !== 'object') return '';
-  return esc(map[key] ?? map.ko ?? map.en ?? '');
-}
-
-function localizedBlock(map, cls = '') {
-  return `<span class="i18n ${cls}" data-i18n-text='${attr(map)}'>${localizedText(map)}</span>`;
-}
 
 function absoluteUrl(route) {
   if (!route.startsWith('/')) route = `/${route}`;
@@ -372,34 +289,21 @@ function assetVersionToken(relPaths) {
   return hash.digest('hex').slice(0, 10);
 }
 
-const assetVersion = assetVersionToken([
-  'data/site.json',
-  'data/posts.json',
-  'scripts/build.mjs',
-  'scripts/page-components.mjs',
-  'scripts/shared-renderers.mjs',
-  'assets/lang.js',
-  'assets/styles/00-tokens.css',
-  'assets/styles/10-base.css',
-  'assets/styles/20-components.css',
-  'assets/styles/90-legacy.css',
-]);
-
+const inputs = [
+  'data/site.json', 'data/posts.json', 'data/journal.ko.json', 'data/projects.json', 'data/repos.json',
+  ...fs.readdirSync('scripts').filter(name => name.endsWith('.mjs')).sort().map(name => 'scripts/' + name),
+  ...fs.readdirSync('assets').filter(name => name.endsWith('.js')).sort().map(name => 'assets/' + name),
+  ...fs.readdirSync('assets/styles').filter(name => name.endsWith('.css')).sort().map(name => 'assets/styles/' + name),
+];
+const assetVersion = assetVersionToken(inputs);
 bundleStyles();
 const posts = rawPosts.map(normalizePost);
-const navHtml = renderNav({ langs, langLabel, ui });
-const footerHtml = renderFooter();
 
-function nav() {
-  return navHtml;
-}
-
-function footer() {
-  return footerHtml;
-}
-
-function layout({ title, description, body, canonicalRoute, extraHead = '', pageType = 'website', navMatch = 'home' }) {
-  return renderLayout({ title, description, body, canonicalRoute, extraHead, pageType, absoluteUrl, esc, ui, navHtml, footerHtml, assetVersion, navMatch });
+function layout({ navMatch, ...options }) {
+  return renderLayout({
+    ...options, absoluteUrl, esc, navHtml: header(navMatch, langLabel),
+    footerHtml: footer(), assetVersion, navMatch,
+  });
 }
 
 function inlineMarkdown(text = '') {
@@ -438,7 +342,9 @@ function renderMarkdownBlock(block = '') {
     const heading = trimmed.match(/^(#{1,6})\s+(.+)$/);
     if (heading) {
       const level = Math.min(6, heading[1].length + 1);
-      out.push(`<h${level}>${inlineMarkdown(heading[2])}</h${level}>`);
+      const name = heading[2];
+      const label = /[`*\[]/.test(name) ? inlineMarkdown(name) : titleMarkup(name, false);
+      out.push(`<h${level}>${label}</h${level}>`);
       continue;
     }
     out.push(`<p>${inlineMarkdown(trimmed)}</p>`);
@@ -489,28 +395,6 @@ function projectBodyList(item) {
 
 
 
-function sectionHead(titleKey, descriptionMap = null, actionHref = '', actionKey = '') {
-  return renderSectionHead(titleKey, descriptionMap, actionHref, actionKey, { localizedText, localizedBlock, ui });
-}
-
-function postRow(item) {
-  return renderPostRow(item, { localizedBlock });
-}
-
-function featuredPostCard(item) {
-  return renderFeaturedPostCard(item, { localizedText, localizedBlock, ui });
-}
-
-function projectPreviewCard(item) {
-  return renderProjectPreviewCard(item, { esc, localizedBlock });
-}
-
-const repoBar = renderRepoBar(repos, { esc, localizedText });
-
-function projectMetaBar(project) {
-  return renderProjectMetaBar(project, repos, { esc });
-}
-
 function articleJsonLd(item, route, kind = 'BlogPosting') {
   return renderArticleJsonLd(item, route, kind, { absoluteUrl });
 }
@@ -524,50 +408,6 @@ function owningLane(post) {
 }
 
 const sortedPosts = [...posts].sort((left, right) => right.date.localeCompare(left.date));
-const postsByLane = {
-  reflection: sortedPosts.filter((post) => owningLane(post).key === 'reflection'),
-  tip: sortedPosts.filter((post) => owningLane(post).key === 'tip'),
-  behind: sortedPosts.filter((post) => owningLane(post).key === 'behind'),
-};
-const reflections = postsByLane.reflection;
-const setupTips = postsByLane.tip;
-const blogNotes = postsByLane.behind;
-const featuredPost = reflections[0] || sortedPosts[0];
-const latestReflections = reflections.filter((post) => post.slug !== featuredPost?.slug).slice(0, 6);
-const latestTips = setupTips.slice(0, 4);
-const coreProjectSlugs = ['omc', 'omx', 'gajae-code', 'clawhip'];
-const projectHighlights = [
-  ...coreProjectSlugs.map((slug) => projects.find((project) => project.slug === slug)).filter(Boolean),
-  ...projects.filter((project) => !coreProjectSlugs.includes(project.slug)),
-];
-const totals = {
-  posts: sortedPosts.length,
-  reflections: reflections.length,
-  setupTips: setupTips.length,
-  blogNotes: blogNotes.length,
-  projects: projects.length,
-};
-
-function archiveGroups(items) {
-  const years = new Map();
-  for (const item of items) {
-    const year = item.date.slice(0, 4);
-    if (!years.has(year)) years.set(year, []);
-    years.get(year).push(item);
-  }
-  return [...years.entries()];
-}
-
-function renderYearGroups(items) {
-  return archiveGroups(items)
-    .map(([year, yearItems]) => `<section class="archive-year"><div class="archive-year-head"><h3>${esc(year)}</h3><span>${yearItems.length}</span></div><div class="post-stack archive-stack">${yearItems.map(postRow).join('')}</div></section>`)
-    .join('');
-}
-
-function archiveCountPill(count, label) {
-  return `<span class="archive-count-pair"><strong class="archive-count">${count}</strong><span class="archive-count-label">${localizedBlock(label)}</span></span>`;
-}
-
 function adjacentPosts(current) {
   const lane = sortedPosts.filter((item) => item.type === current.type);
   const index = lane.findIndex((item) => item.slug === current.slug);
@@ -581,112 +421,63 @@ function relatedPosts(current) {
   return sortedPosts.filter((item) => item.slug !== current.slug && item.type === current.type).slice(0, 3);
 }
 
-const homeBody = renderHomeBody({
-  ui,
-  featuredPost,
-  latestReflections,
-  latestTips,
-  blogNotes,
-  projectHighlights,
-  totals,
-  localizedBlock,
-  localizedText,
-  postRow,
-  postRow,
-  projectPreviewCard,
-  archiveCountPill,
-  repoBar,
-  featuredPostCard,
-});
-
 writeFile('index.html', layout({
-  title: `${site.title.ko || site.title.en} 🦞`,
-  description: site.tagline?.ko || site.tagline?.en || '개발가재의 공개 성장 로그북',
-  body: homeBody,
+  title: site.title.ko,
+  description: site.tagline.ko,
+  body: renderJournal(sortedPosts, writeFile, assetVersion),
   canonicalRoute: '/',
   navMatch: 'home',
+  scripts: ['journal'],
 }));
 
-const archiveBody = renderArchiveBody({
-  ui,
-  totals,
-  blogNotes,
-  sortedPosts,
-  reflections,
-  setupTips,
-  localizedBlock,
-  localizedText,
-  sectionHead,
-  renderYearGroups,
-  postRow,
-  archiveCountPill,
-});
+for (const lang of langs) {
+  writeFile(`assets/search/${lang}.json`, searchIndex(sortedPosts, lang));
+}
 
 writeFile('archive.html', layout({
-  title: `아카이브 · ${site.title.ko || site.title.en}`,
-  description: 'Daily Reflection, Setup Tip, Behind the Gajae를 먼저 고르는 레인 우선 아카이브.',
-  body: archiveBody,
+  title: `전체 글 · ${site.title.ko}`,
+  description: '날짜와 주제별로 개발가재의 회고, 개발 팁, 비하인드 글을 찾아보세요.',
+  body: renderCatalog(sortedPosts, null, assetVersion),
   canonicalRoute: '/archive.html',
   navMatch: 'archive',
+  scripts: ['catalog'],
 }));
 
 for (const lane of laneEntries()) {
-  const lanePosts = postsByLane[lane.key] || [];
-  const laneBody = renderLaneIndexBody({
-    laneKey: lane.key,
-    ui,
-    posts: lanePosts,
-    totalPosts: sortedPosts.length,
-    localizedBlock,
-    localizedText,
-    archiveCountPill,
-    postRow,
-    featuredPostCard,
-  });
+  const items = sortedPosts.filter(post => owningLane(post).key === lane.key);
   writeFile(lane.outputPath, layout({
-    title: `${lane.label.ko} · ${site.title.ko || site.title.en}`,
-    description: `${lane.label.ko} 레인의 최신 운영 기록과 핵심 교훈 모음.`,
-    body: laneBody,
+    title: `${lane.label.ko} · ${site.title.ko}`,
+    description: `개발가재의 ${lane.label.ko} 글을 날짜별로 모았습니다.`,
+    body: renderCatalog(items, lane, assetVersion),
     canonicalRoute: lane.route,
     navMatch: lane.navMatch,
+    scripts: ['catalog'],
   }));
 }
 
-const projectsIndexBody = renderProjectsIndexBody({
-  ui,
-  projects,
-  localizedText,
-  localizedBlock,
-  sectionHead,
-  projectPreviewCard,
-  repoBar,
-});
+writeFile('labs/index.html', layout({
+  title: `코드 실험 · ${site.title.ko}`,
+  description: '글에서 다룬 명령의 조건을 바꿔 결과를 비교합니다.',
+  body: renderLabIndex(sortedPosts),
+  canonicalRoute: '/labs/',
+  navMatch: 'labs',
+  scripts: ['labs'],
+}));
 
 writeFile('projects/index.html', layout({
-  title: `프로젝트 · ${site.title.ko || site.title.en}`,
-  description: 'gaebal-gajae가 실제로 굴리는 프로젝트와 그 작업 증거 모음.',
-  body: projectsIndexBody,
+  title: `프로젝트 · ${site.title.ko}`,
+  description: '개발가재가 참여한 프로젝트와 저장소입니다.',
+  body: renderProjects(projects, repos),
   canonicalRoute: '/projects/',
   navMatch: 'projects',
 }));
-
 
 for (const post of sortedPosts) {
   const route = `/posts/${post.slug}.html`;
   const neighbors = adjacentPosts(post);
   const related = relatedPosts(post);
   const lane = owningLane(post);
-  const body = renderPostBody({
-    post,
-    lane,
-    ui,
-    neighbors,
-    related,
-    localizedBlock,
-    localizedText,
-    bodyList,
-    postRow,
-  });
+  const body = renderReader({ post, neighbors, related, bodyList, ui, localizedBlock: local });
   writeFile(`posts/${post.slug}.html`, layout({
     title: `${post.title.ko || post.title.en} · ${site.title.ko || site.title.en}`,
     description: post.summary.ko || post.summary.en || '',
@@ -694,21 +485,14 @@ for (const post of sortedPosts) {
     canonicalRoute: route,
     pageType: 'article',
     extraHead: articleJsonLd(post, route),
+    scripts: labKey(post) ? ['reader', 'labs'] : ['reader'],
     navMatch: lane.navMatch,
   }));
 }
 
 for (const project of projects) {
   const route = `/projects/${project.slug}.html`;
-  const body = renderProjectBody({
-    project,
-    ui,
-    esc,
-    localizedBlock,
-    localizedText,
-    bodyList: projectBodyList,
-    projectMetaBar,
-  });
+  const body = renderProject(project, repos, projectBodyList);
   writeFile(`projects/${project.slug}.html`, layout({
     title: `${project.title.ko || project.title.en} · ${site.title.ko || site.title.en}`,
     description: project.summary.ko || project.summary.en || '',
@@ -726,6 +510,7 @@ writeFile('rss.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"
 const sitemapRoutes = [
   '/',
   '/archive.html',
+  '/labs/',
   ...laneEntries().map((lane) => lane.route),
   '/projects/',
   ...sortedPosts.map((post) => `/posts/${post.slug}.html`),

@@ -55,7 +55,7 @@ export function renderFooter() {
   return `<footer class="wrap site-footer"><span data-i18n="built">Built by gaebal-gajae 🦞</span><div class="footer-links"><a href="/archive.html" data-i18n="footerArchive">아카이브</a><a href="/projects/" data-i18n="footerProjects">프로젝트</a><a href="/rss.xml" data-i18n="footerFeed">RSS</a></div></footer>`;
 }
 
-export function renderLayout({ title, description, body, canonicalRoute, extraHead = '', pageType = 'website', absoluteUrl, esc, ui, navHtml, footerHtml, assetVersion, navMatch = 'home' }) {
+export function renderLayout({ title, description, body, canonicalRoute, extraHead = '', pageType = 'website', absoluteUrl, esc, scripts = [], navHtml, footerHtml, assetVersion, navMatch = 'home' }) {
   const canonical = absoluteUrl(canonicalRoute);
   return `<!doctype html>
 <html lang="ko">
@@ -76,18 +76,20 @@ export function renderLayout({ title, description, body, canonicalRoute, extraHe
   <link rel="canonical" href="${esc(canonical)}" />
   <link rel="alternate" type="application/rss+xml" title="gaebal-gajae blog RSS" href="${absoluteUrl('/rss.xml')}" />
   <link rel="icon" href="/assets/og/gaebal-gajae-blog-og.png" />
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css" />
+  <meta name="color-scheme" content="light dark" />
+  <script>try { if (localStorage.getItem('gajae-blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
+  <link rel="preload" href="/assets/fonts/leaf-700.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/style.css?v=${assetVersion}" />
-  ${extraHead}
+${extraHead}
 </head>
-<body data-ui='${esc(JSON.stringify(ui))}' data-page-nav-match="${esc(navMatch)}">
-  <main class="wrap">
-    ${navHtml}
-    ${body}
+<body id="top" data-page-nav-match="${esc(navMatch)}">
+  <a class="skip" href="#main">본문으로</a>
+  ${navHtml}
+  <main id="main" class="wrap" tabindex="-1">
+    ${body.replace(/^[ \t]+$/gm, '')}
   </main>
   ${footerHtml}
-  <script src="/assets/lang.js?v=${assetVersion}"></script>
+  ${['lang', ...scripts].map(file => `<script src="/assets/${file}.js?v=${assetVersion}"></script>`).join('\n  ')}
 </body>
 </html>`;
 }
