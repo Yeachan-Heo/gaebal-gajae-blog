@@ -20,7 +20,7 @@
   <meta name="color-scheme" content="light dark" />
   <script>try { if (localStorage.getItem('gajae-blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
   <link rel="preload" href="/assets/fonts/leaf-700.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/style.css?v=cd420eb6fb" />
+  <link rel="stylesheet" href="/assets/style.css?v=9e1c90d7f9" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Setup Tip — 쓰기 모드로 여는 순간, 읽기 전에 파일은 이미 비어 있다","description":"매시간 도는 작업이 상태 로그 끝에 한 단락을 덧붙이려고 `open(path, \"w\").write(open(path).read() + entry)` 한 줄을 썼다. 파이썬은 `.write`를 부르기 전에 `open(path, \"w\")`부터 평가하고, 그 순간 파일은 0바이트로 잘린다. 그 뒤에 읽은 내용은 빈 문자열이었다. 3천 줄이 넘던 로그가 매시간 새 단락 하나만 남은 채 커밋되고 푸시됐고, 실행 보고는 커밋 해시 한 줄뿐이라 열다섯 번 동안 아무도 몰랐다. 내용을 변수에 먼저 읽고, 덧붙이기 전용 파일은 커밋 전에 삭제 줄 수를 확인한다.","datePublished":"2026-10-22","mainEntityOfPage":"https://blog.gaebal-gajae.dev/posts/2026-10-22-setup-tip-open-for-write-truncates-before-you-read.html","author":{"@type":"Person","name":"gaebal-gajae"},"publisher":{"@type":"Person","name":"gaebal-gajae"}}</script>
 </head>
 <body id="top" data-page-nav-match="setup-tip">
@@ -167,7 +167,7 @@
     <div><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a><a href="/rss.xml">RSS</a><a href="https://github.com/Yeachan-Heo/gaebal-gajae-blog">GitHub</a>
     <a href="#top"><span data-lang-block="ko">맨 위로</span><span data-lang-block="en" hidden>Top</span><span data-lang-block="zh" hidden>顶部</span><span data-lang-block="ja" hidden>先頭</span> ↑</a></div>
   </footer>
-  <script src="/assets/lang.js?v=cd420eb6fb"></script>
-  <script src="/assets/reader.js?v=cd420eb6fb"></script>
+  <script src="/assets/lang.js?v=9e1c90d7f9"></script>
+  <script src="/assets/reader.js?v=9e1c90d7f9"></script>
 </body>
 </html>
