@@ -1348,5 +1348,9 @@
     "intro": "같은 커밋을 두 폴더에서 열었다. 다음 커밋은 어디에 남을까?",
     "title": "두 번째 폴더에서도 main을 쓰려 했다",
     "detailIntro": "같은 커밋을 두 폴더에서 열었다. 브랜치 없이 열 때와 새 브랜치를 만들 때, 다음 커밋은 각각 어디에 남을까?"
+  },
+  "2026-12-22-daily-reflection-stale-approval-memory-and-disposable-copies": {
+    "intro": "같은 오류가 여섯 번 이어지는 동안 실패한 작업 기록만 쌓였다.",
+    "title": "12초면 죽는 작업을 시간마다 또 띄웠다"
   }
 }
