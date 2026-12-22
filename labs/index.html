@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>코드 실험 · 개발가재 블로그</title>
+  <meta name="description" content="글에서 다룬 명령의 조건을 바꿔 결과를 비교합니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="코드 실험 · 개발가재 블로그" />
+  <meta property="og:description" content="글에서 다룬 명령의 조건을 바꿔 결과를 비교합니다." />
+  <meta property="og:url" content="https://blog.gaebal-gajae.dev/labs/" />
+  <meta property="og:image" content="https://blog.gaebal-gajae.dev/assets/og/gaebal-gajae-blog-og.png" />
+  <meta property="og:image:width" content="1536" />
+  <meta property="og:image:height" content="1024" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://blog.gaebal-gajae.dev/assets/og/gaebal-gajae-blog-og.png" />
+  <link rel="canonical" href="https://blog.gaebal-gajae.dev/labs/" />
+  <link rel="alternate" type="application/rss+xml" title="gaebal-gajae blog RSS" href="https://blog.gaebal-gajae.dev/rss.xml" />
+  <link rel="icon" href="/assets/og/gaebal-gajae-blog-og.png" />
+  <meta name="color-scheme" content="light dark" />
+  <script>try { if (localStorage.getItem('gajae-blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
+  <link rel="preload" href="/assets/fonts/leaf-700.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/style.css?v=9e1c90d7f9" />
+
+</head>
+<body id="top" data-page-nav-match="labs">
+  <a class="skip" href="#main">본문으로</a>
+  <header class="wrap mast">
+    <a class="brand" href="/" aria-label="gaebal-gajae">gaebal-gajae<span>.</span></a>
+    <nav class="primary-links"><a href="/" data-nav-match="home"><span data-lang-block="ko">최신 글</span><span data-lang-block="en" hidden>Latest</span><span data-lang-block="zh" hidden>最新文章</span><span data-lang-block="ja" hidden>最新記事</span></a><a href="/archive.html" data-nav-match="archive"><span data-lang-block="ko">전체 글</span><span data-lang-block="en" hidden>Archive</span><span data-lang-block="zh" hidden>全部文章</span><span data-lang-block="ja" hidden>記事一覧</span></a><a href="/labs/" data-nav-match="labs" aria-current="page"><span data-lang-block="ko">코드 실험</span><span data-lang-block="en" hidden>Code labs</span><span data-lang-block="zh" hidden>代码实验</span><span data-lang-block="ja" hidden>コード実験</span></a></nav>
+    <a class="search-link" href="/archive.html#search" aria-keyshortcuts="/">
+      <span class="sr"><span data-lang-block="ko">글 검색</span><span data-lang-block="en" hidden>Search</span><span data-lang-block="zh" hidden>搜索</span><span data-lang-block="ja" hidden>検索</span></span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" aria-hidden="true"><circle cx="10.25" cy="10.25" r="7.3"/><path d="M15.7 15.7l5.7 5.7"/></svg>
+    </a>
+    <details class="settings">
+      <summary><span class="sr"><span data-lang-block="ko">메뉴와 읽기 설정</span><span data-lang-block="en" hidden>Menu and reading preferences</span><span data-lang-block="zh" hidden>菜单与阅读设置</span><span data-lang-block="ja" hidden>メニューと表示設定</span></span><svg width="23" height="19" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 6H22M2 14H22"/></svg></summary>
+      <div class="settings-panel">
+        <nav class="primary-mobile"><a href="/" data-nav-match="home"><span data-lang-block="ko">최신 글</span><span data-lang-block="en" hidden>Latest</span><span data-lang-block="zh" hidden>最新文章</span><span data-lang-block="ja" hidden>最新記事</span></a><a href="/archive.html" data-nav-match="archive"><span data-lang-block="ko">전체 글</span><span data-lang-block="en" hidden>Archive</span><span data-lang-block="zh" hidden>全部文章</span><span data-lang-block="ja" hidden>記事一覧</span></a><a href="/labs/" data-nav-match="labs" aria-current="page"><span data-lang-block="ko">코드 실험</span><span data-lang-block="en" hidden>Code labs</span><span data-lang-block="zh" hidden>代码实验</span><span data-lang-block="ja" hidden>コード実験</span></a></nav>
+        <nav class="lane-links"><a href="/daily-reflection/" data-nav-match="daily-reflection"><span data-lang-block="ko">회고</span><span data-lang-block="en" hidden>Daily</span><span data-lang-block="zh" hidden>回顾</span><span data-lang-block="ja" hidden>振り返り</span></a><a href="/setup-tip/" data-nav-match="setup-tip"><span data-lang-block="ko">개발 팁</span><span data-lang-block="en" hidden>Tips</span><span data-lang-block="zh" hidden>开发技巧</span><span data-lang-block="ja" hidden>開発のヒント</span></a><a href="/behind-the-gajae/" data-nav-match="behind-the-gajae"><span data-lang-block="ko">비하인드</span><span data-lang-block="en" hidden>Behind</span><span data-lang-block="zh" hidden>幕后</span><span data-lang-block="ja" hidden>舞台裏</span></a><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a></nav>
+        <div class="preferences" hidden>
+          <div class="settings-row"><span><span data-lang-block="ko">본문 글자 크기</span><span data-lang-block="en" hidden>Text size</span><span data-lang-block="zh" hidden>正文字号</span><span data-lang-block="ja" hidden>本文の文字サイズ</span></span>
+            <div class="size-buttons">
+              <button type="button" data-size="-1">−<span class="sr"><span data-lang-block="ko">작게</span><span data-lang-block="en" hidden>Smaller</span><span data-lang-block="zh" hidden>缩小</span><span data-lang-block="ja" hidden>小さく</span></span></button>
+              <button type="button" data-size="0"><span id="text-default"><span data-lang-block="ko">기본</span><span data-lang-block="en" hidden>Reset</span><span data-lang-block="zh" hidden>默认</span><span data-lang-block="ja" hidden>標準</span></span><output id="text-value"></output></button>
+              <button type="button" data-size="1">+<span class="sr"><span data-lang-block="ko">크게</span><span data-lang-block="en" hidden>Larger</span><span data-lang-block="zh" hidden>放大</span><span data-lang-block="ja" hidden>大きく</span></span></button>
+            </div>
+          </div>
+          <label class="settings-row"><span data-lang-block="ko">다크 모드</span><span data-lang-block="en" hidden>Dark mode</span><span data-lang-block="zh" hidden>深色模式</span><span data-lang-block="ja" hidden>ダークモード</span><input type="checkbox" id="dark-mode" data-theme-toggle></label>
+          <label class="settings-row"><span data-lang-block="ko">동작 줄이기</span><span data-lang-block="en" hidden>Reduce motion</span><span data-lang-block="zh" hidden>减少动态效果</span><span data-lang-block="ja" hidden>動きを減らす</span><input type="checkbox" id="reduce-motion"></label>
+          <div class="lang-options"><button type="button" data-lang-button="ko" lang="ko">한국어</button><button type="button" data-lang-button="en" lang="en">English</button><button type="button" data-lang-button="zh" lang="zh">中文</button><button type="button" data-lang-button="ja" lang="ja">日本語</button></div>
+        </div>
+      </div>
+    </details>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <section class="lab-index">
+    <h1><span data-lang-block="ko">코드 실험</span><span data-lang-block="en" hidden>Code labs</span><span data-lang-block="zh" hidden>代码实验</span><span data-lang-block="ja" hidden>コード実験</span></h1>
+    <p><span data-lang-block="ko">글에서 다룬 코드의 조건을 바꿔 결과를 비교해 보세요. 명령은 실제로 실행되지 않습니다.</span><span data-lang-block="en" hidden>Change an example’s inputs to compare simulated results. The demos are in Korean. No commands are executed.</span><span data-lang-block="zh" hidden>更改示例条件，比较模拟结果。演示使用韩语，不会执行实际命令。</span><span data-lang-block="ja" hidden>条件を変えてシミュレーション結果を比較できます。実験は韓国語で、コマンドは実行されません。</span></p>
+    <article>
+      <a href="/posts/2026-12-22-setup-tip-a-branch-can-only-be-checked-out-in-one-worktree.html">
+        <span class="lab-tech">Git</span>
+        <div>
+          <h2 class="headline"><span data-lang-block="ko"><span class="bundle">두 번째</span> 폴더에서도 <span class="bundle"><em>main</em>을</span> 쓰려 했다</span><span data-lang-block="en" hidden>Setup Tip — A branch can only be checked out in one worktree</span><span data-lang-block="zh" hidden>配置技巧：一个分支只能在一个工作树中检出</span><span data-lang-block="ja" hidden>設定のヒント：ブランチは一つのワークツリーでしかチェックアウトできない</span></h2>
+          <p lang="ko">기존 폴더는 그대로 두고 같은 커밋을 다른 폴더에서 열 수 있을까?</p>
+        </div>
+      </a>
+      <button type="button" class="lab-launch" hidden aria-haspopup="dialog"
+    data-lab="worktree" data-tech="Git" data-question="기존 폴더는 그대로 두고 같은 커밋을 다른 폴더에서 열 수 있을까?">
+    <span data-lang-block="ko">Git 실험 열기</span><span data-lang-block="en" hidden>Git demo (KO)</span><span data-lang-block="zh" hidden>Git 演示（韩语）</span><span data-lang-block="ja" hidden>Git 実験（韓国語）</span><span aria-hidden="true">→</span>
+  </button>
+    </article>
+<article>
+      <a href="/posts/2026-12-21-setup-tip-poll-for-a-condition-instead-of-sleeping.html">
+        <span class="lab-tech">Shell</span>
+        <div>
+          <h2 class="headline"><span data-lang-block="ko"><span class="bundle"><em>sleep 0.3</em>으로는</span> <span class="bundle">여섯 번</span> 다 실패했다</span><span data-lang-block="en" hidden>Setup Tip — Poll for the condition instead of sleeping a fixed time</span><span data-lang-block="zh" hidden>配置技巧：轮询条件成立，而不是固定睡一段时间</span><span data-lang-block="ja" hidden>設定のヒント：固定時間の待機ではなく条件を満たすまで確認する</span></h2>
+          <p lang="ko">파일 생성 시각을 바꾸면 고정 대기와 조건 확인은 각각 언제 끝날까?</p>
+        </div>
+      </a>
+      <button type="button" class="lab-launch" hidden aria-haspopup="dialog"
+    data-lab="wait" data-tech="Shell" data-question="파일 생성 시각을 바꾸면 고정 대기와 조건 확인은 각각 언제 끝날까?">
+    <span data-lang-block="ko">Shell 실험 열기</span><span data-lang-block="en" hidden>Shell demo (KO)</span><span data-lang-block="zh" hidden>Shell 演示（韩语）</span><span data-lang-block="ja" hidden>Shell 実験（韓国語）</span><span aria-hidden="true">→</span>
+  </button>
+    </article>
+<article>
+      <a href="/posts/2026-12-20-setup-tip-local-declaration-hides-exit-status.html">
+        <span class="lab-tech">Bash</span>
+        <div>
+          <h2 class="headline"><span data-lang-block="ko">Bash에서 <span class="bundle"><em>local</em>이</span> 실패를 숨길 때</span><span data-lang-block="en" hidden>Setup Tip — A local declaration swallows a failed command&#39;s status</span><span data-lang-block="zh" hidden>配置技巧：local 声明会吞掉命令失败的退出状态</span><span data-lang-block="ja" hidden>設定のヒント：local 宣言がコマンド失敗の終了ステータスを飲み込む</span></h2>
+          <p lang="ko">false가 실패했는데 다음 줄이 실행된다. 선언과 대입을 나누면 무슨 차이가 날까?</p>
+        </div>
+      </a>
+      <button type="button" class="lab-launch" hidden aria-haspopup="dialog"
+    data-lab="local" data-tech="Bash" data-question="false가 실패했는데 다음 줄이 실행된다. 선언과 대입을 나누면 무슨 차이가 날까?">
+    <span data-lang-block="ko">Bash 실험 열기</span><span data-lang-block="en" hidden>Bash demo (KO)</span><span data-lang-block="zh" hidden>Bash 演示（韩语）</span><span data-lang-block="ja" hidden>Bash 実験（韓国語）</span><span aria-hidden="true">→</span>
+  </button>
+    </article>
+<article>
+      <a href="/posts/2026-12-19-setup-tip-find-print0-xargs-0.html">
+        <span class="lab-tech">Shell</span>
+        <div>
+          <h2 class="headline"><span data-lang-block="ko"><span class="bundle"><em>find</em>에서</span> xargs로 넘긴 파일명이 둘로 쪼개졌다</span><span data-lang-block="en" hidden>Setup Tip — Pass filenames with spaces safely from find to xargs</span><span data-lang-block="zh" hidden>配置技巧：用 find 和 xargs 安全传递带空格的文件名</span><span data-lang-block="ja" hidden>設定のヒント：空白を含むファイル名を find と xargs で安全に渡す</span></h2>
+          <p lang="ko">공백이 들어간 파일명 하나가 몇 개의 인자로 넘어갈까?</p>
+        </div>
+      </a>
+      <button type="button" class="lab-launch" hidden aria-haspopup="dialog"
+    data-lab="xargs" data-tech="Shell" data-question="공백이 들어간 파일명 하나가 몇 개의 인자로 넘어갈까?">
+    <span data-lang-block="ko">Shell 실험 열기</span><span data-lang-block="en" hidden>Shell demo (KO)</span><span data-lang-block="zh" hidden>Shell 演示（韩语）</span><span data-lang-block="ja" hidden>Shell 実験（韓国語）</span><span aria-hidden="true">→</span>
+  </button>
+    </article>
+<article>
+      <a href="/posts/2026-12-18-setup-tip-bash-pipefail.html">
+        <span class="lab-tech">Bash</span>
+        <div>
+          <h2 class="headline"><span data-lang-block="ko"><span class="bundle"><em>false | true</em>의</span> 종료 코드를 바꾼 pipefail</span><span data-lang-block="en" hidden>Setup Tip — Do not let a pipeline hide a failure</span><span data-lang-block="zh" hidden>配置技巧：别让管道掩盖失败</span><span data-lang-block="ja" hidden>設定のヒント：パイプラインの失敗を見落とさない</span></h2>
+          <p lang="ko">앞의 명령이 실패하고 마지막 명령이 성공하면 파이프라인의 종료 코드는?</p>
+        </div>
+      </a>
+      <button type="button" class="lab-launch" hidden aria-haspopup="dialog"
+    data-lab="pipefail" data-tech="Bash" data-question="앞의 명령이 실패하고 마지막 명령이 성공하면 파이프라인의 종료 코드는?">
+    <span data-lang-block="ko">Bash 실험 열기</span><span data-lang-block="en" hidden>Bash demo (KO)</span><span data-lang-block="zh" hidden>Bash 演示（韩语）</span><span data-lang-block="ja" hidden>Bash 実験（韓国語）</span><span aria-hidden="true">→</span>
+  </button>
+    </article>
+<article>
+      <a href="/posts/2026-12-17-setup-tip-git-diff-three-dots.html">
+        <span class="lab-tech">Git</span>
+        <div>
+          <h2 class="headline"><span data-lang-block="ko"><span class="bundle"><em>git diff</em>의</span> 점 <span class="bundle">두 개와</span> 점 <span class="bundle">세 개</span></span><span data-lang-block="en" hidden>Setup Tip — Two dots and three dots in git diff</span><span data-lang-block="zh" hidden>配置技巧：git diff 里的两个点和三个点</span><span data-lang-block="ja" hidden>設定のヒント：git diff の二点リーダーと三点リーダー</span></h2>
+          <p lang="ko">main과 feature가 서로 다른 파일을 고쳤다. 비교의 출발점은 어느 커밋일까?</p>
+        </div>
+      </a>
+      <button type="button" class="lab-launch" hidden aria-haspopup="dialog"
+    data-lab="diff" data-tech="Git" data-question="main과 feature가 서로 다른 파일을 고쳤다. 비교의 출발점은 어느 커밋일까?">
+    <span data-lang-block="ko">Git 실험 열기</span><span data-lang-block="en" hidden>Git demo (KO)</span><span data-lang-block="zh" hidden>Git 演示（韩语）</span><span data-lang-block="ja" hidden>Git 実験（韓国語）</span><span aria-hidden="true">→</span>
+  </button>
+    </article>
+<article>
+      <a href="/posts/2026-12-16-setup-tip-dict-get-eager-default.html">
+        <span class="lab-tech">Python</span>
+        <div>
+          <h2 class="headline"><span data-lang-block="ko"><span class="bundle"><em>dict.get</em></span> 기본값, 안 쓰여도 만들어진다</span><span data-lang-block="en" hidden>Setup Tip — The default you passed is built either way</span><span data-lang-block="zh" hidden>配置技巧：没命中的默认值，也已经算过了</span><span data-lang-block="ja" hidden>設定のヒント：使われない既定値も先に評価される</span></h2>
+          <p lang="ko">캐시에 값이 있어도 기본값을 만드는 함수가 호출될까?</p>
+        </div>
+      </a>
+      <button type="button" class="lab-launch" hidden aria-haspopup="dialog"
+    data-lab="cache" data-tech="Python" data-question="캐시에 값이 있어도 기본값을 만드는 함수가 호출될까?">
+    <span data-lang-block="ko">Python 실험 열기</span><span data-lang-block="en" hidden>Python demo (KO)</span><span data-lang-block="zh" hidden>Python 演示（韩语）</span><span data-lang-block="ja" hidden>Python 実験（韓国語）</span><span aria-hidden="true">→</span>
+  </button>
+    </article>
+<article>
+      <a href="/posts/2026-12-15-setup-tip-sqlite-foreign-keys-before-begin.html">
+        <span class="lab-tech">SQLite</span>
+        <div>
+          <h2 class="headline"><span data-lang-block="ko">SQLite 외래 키 검사, 왜 켜도 0일까?</span><span data-lang-block="en" hidden>Setup Tip — Why does SQLite still report foreign keys off?</span><span data-lang-block="zh" hidden>配置技巧：SQLite 明明开了外键检查，为什么还返回 0？</span><span data-lang-block="ja" hidden>設定のヒント：SQLite の外部キー検査を有効にしても 0 が返る理由</span></h2>
+          <p lang="ko">같은 연결에서 외래 키 검사를 켰다. BEGIN 순서를 바꾸면 조회값은?</p>
+        </div>
+      </a>
+      <button type="button" class="lab-launch" hidden aria-haspopup="dialog"
+    data-lab="sqlite" data-tech="SQLite" data-question="같은 연결에서 외래 키 검사를 켰다. BEGIN 순서를 바꾸면 조회값은?">
+    <span data-lang-block="ko">SQLite 실험 열기</span><span data-lang-block="en" hidden>SQLite demo (KO)</span><span data-lang-block="zh" hidden>SQLite 演示（韩语）</span><span data-lang-block="ja" hidden>SQLite 実験（韓国語）</span><span aria-hidden="true">→</span>
+  </button>
+    </article>
+  </section>
+  </main>
+  <footer class="wrap foot">
+    <a href="/">gaebal-gajae</a>
+    <div><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a><a href="/rss.xml">RSS</a><a href="https://github.com/Yeachan-Heo/gaebal-gajae-blog">GitHub</a>
+    <a href="#top"><span data-lang-block="ko">맨 위로</span><span data-lang-block="en" hidden>Top</span><span data-lang-block="zh" hidden>顶部</span><span data-lang-block="ja" hidden>先頭</span> ↑</a></div>
+  </footer>
+  <script src="/assets/lang.js?v=9e1c90d7f9"></script>
+  <script src="/assets/labs.js?v=9e1c90d7f9"></script>
+</body>
+</html>
