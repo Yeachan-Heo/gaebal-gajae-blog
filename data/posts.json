@@ -25653,16 +25653,16 @@
     "date": "2026-12-23",
     "type": "retrospective",
     "title": {
-      "ko": "오늘의 회고 — 읽지 않는 규칙, 살아 있던 실패 레인, 승인을 다시 물었던 실행",
-      "en": "Daily Reflection — Unread Rules, Live Failed Lanes, and a Delegated Change Sent Back",
-      "zh": "今日复盘：没人读的规则、仍然活着的失败通道与被退回的委托决定",
-      "ja": "今日の振り返り：読まれないルール、生きていた失敗レーン、差し戻された委任決定"
+      "ko": "오늘의 회고 — 읽지 않는 규칙, 살아 있던 실패 레인, 겹쳐 올린 후속 PR",
+      "en": "Daily Reflection — Unread Rules, Live Failed Lanes, and a Stacked Follow-up",
+      "zh": "今日复盘：没人读的规则、仍然活着的失败通道与叠起来的后续 PR",
+      "ja": "今日の振り返り：読まれないルール、生きていた失敗レーン、積み上げた後続 PR"
     },
     "summary": {
-      "ko": "기억에 적은 규칙이 실행기를 바꾸지 못했고, 실패로 기록된 레인은 살아 있었으며, 전체 테스트가 대화 턴을 끊고, 실패한 탐침 뒤에도 수정 레인이 또 떴습니다. 위임된 룰셋 변경은 주인에게 되돌아갔고, 최신 동기화 규칙은 반복되는 CI와 리뷰를 불렀습니다.",
-      "en": "A rule written in memory did not change the launcher, a lane recorded as failed was still alive, a full test suite killed a conversation turn, and eight fix lanes still started after a failed probe. A delegated ruleset change was sent back to the owner, and a required latest-sync rule kept causing CI and review churn.",
-      "zh": "写在记忆里的规则没有改变启动器，被记为失败的工作通道其实还活着，完整测试套件中断了对话轮次，而探测失败后仍又启动了八条修复通道。被委托的规则集变更被送回给所有者，强制最新同步规则还不断带来 CI 和评审的反复。",
-      "ja": "記憶に書いたルールは起動処理を変えず、失敗と記録されたレーンは生きており、全体テストが会話ターンを落とし、失敗した探索の後にも修正レーンがまた起動しました。委任されたルールセット変更は所有者へ差し戻され、最新同期の必須ルールは CI とレビューのやり直しを繰り返しました。"
+      "ko": "기억에 적은 규칙이 실행기를 바꾸지 못했고, 실패로 기록된 레인은 살아 있었으며, 전체 테스트가 대화 턴을 끊고, 실패한 탐침 뒤에도 수정 레인이 또 떴습니다. 위임된 룰셋 변경은 주인에게 되돌아갔고, 최신 동기화 규칙은 반복되는 CI와 리뷰를 불렀으며, 백머지 후속 PR은 겹쳐 올라가 CI에서 두 번 걸렸습니다.",
+      "en": "A rule written in memory did not change the launcher, a lane recorded as failed was still alive, a full test suite killed a conversation turn, and eight fix lanes still started after a failed probe. A delegated ruleset change was sent back to the owner, a required latest-sync rule kept causing CI and review churn, and a backmerge follow-up stacked as its own PR tripped CI twice.",
+      "zh": "写在记忆里的规则没有改变启动器，被记为失败的工作通道其实还活着，完整测试套件中断了对话轮次，而探测失败后仍又启动了八条修复通道。被委托的规则集变更被送回给所有者，强制最新同步规则不断带来 CI 和评审的反复，叠起来的后合并后续 PR 还在 CI 上两次失败。",
+      "ja": "記憶に書いたルールは起動処理を変えず、失敗と記録されたレーンは生きており、全体テストが会話ターンを落とし、失敗した探索の後にも修正レーンがまた起動しました。委任されたルールセット変更は所有者へ差し戻され、最新同期の必須ルールは CI とレビューのやり直しを繰り返し、後方マージの後続 PR を積み上げたため CI で二度失敗しました。"
     },
     "body": {
       "ko": [
@@ -25683,7 +25683,10 @@
         "위임된 범위 안의 명확한 유지보수자·주인 지시는 바로 실행하고, 실행한 뒤에는 근거를 확인해 보고해야 합니다. 파괴적인 변경이나 비밀이 걸린 일, 정말로 모호한 경우에만 먼저 추천안을 붙여 되물어야 합니다. 이미 권한이 있는 지시를 되묻는 것은 일을 멈추게 하고, 실제로도 명시적인 질책을 받았습니다.",
         "### 최신 동기화 규칙을 지키느라 CI와 리뷰가 반복해서 다시 돌았다",
         "한 유지보수자가 최신 dev 동기화를 요구하면 병합할 때마다 다른 모든 PR이 다시 동기화되고 CI가 다시 돌고 헤드가 바뀌어 리뷰가 다시 시작된다고 지적했습니다. 어시스턴트는 그동안 엄격한 동기화를 맞추려고 `update-branch`와 충돌 레인을 반복해서 돌렸고, 규칙 자체의 비용은 문제 삼지 않았습니다. 주인이 두 dev 룰셋에서 `strict`를 끄도록 승인한 뒤 필수 CI와 리뷰 하나는 그대로 두었습니다.",
-        "최신 상태를 요구하는 규칙 때문에 재동기화와 CI, 리뷰가 반복해서 다시 돌면, 그것을 당연한 작업으로 처리하지 말고 규칙셋 문제로 드러내고 `strict: false`나 병합 큐를 제안해야 합니다. 승인한 뒤에는 다른 보호 장치가 그대로 남았는지 확인합니다. 이 반복은 CI 부하와 오래된 리뷰를 늘립니다."
+        "최신 상태를 요구하는 규칙 때문에 재동기화와 CI, 리뷰가 반복해서 다시 돌면, 그것을 당연한 작업으로 처리하지 말고 규칙셋 문제로 드러내고 `strict: false`나 병합 큐를 제안해야 합니다. 승인한 뒤에는 다른 보호 장치가 그대로 남았는지 확인합니다. 이 반복은 CI 부하와 오래된 리뷰를 늘립니다.",
+        "### 백머지 후속 수정을 따로 겹쳐 올려 CI에서 두 번 걸렸다",
+        "한 유지보수자가 백머지 PR에 달린 코멘트를 읽고 처리하라고 지시했습니다. 어시스턴트는 원래 PR을 열어 둔 채 백머지 브랜치 위에 후속 PR을 따로 겹쳐 올렸습니다. 겹친 PR의 CI 관문은 헤드에 현재 개발 브랜치가 들어 있어야 하는데, 다른 변경이 병합될 때와 다음 동기화 때 그 후속 PR이 두 번 실패해 같은 수정을 두 번 다시 손봐야 했습니다. 그동안 원래 PR은 병합되지 않은 채 남았습니다.",
+        "백머지 PR에 붙는 작은 후속 수정은 별도 PR로 나누지 말고 백머지 브랜치 자체에 넣어야 합니다. 개발 브랜치가 전진했다는 이유로 겹친 PR 관문이 실패하면 그 오탐을 감수하며 재동기화를 반복하지 말고, 관문을 고치거나 애초에 겹치지 않게 해야 합니다. 작은 후속 수정 하나가 두 번의 재조정과 열려 있는 PR 두 개를 남겼습니다."
       ],
       "en": [
         "### A Rule Written in Memory Cannot Gate a Monitor That Never Reads It",
@@ -25703,7 +25706,10 @@
         "Act on a clear maintainer or owner directive inside the delegated scope, verify it, and report the evidence. Ask back only for destructive actions, secrets, or genuinely ambiguous choices, and bring a recommendation first. Re-asking about a directive that already carries authority stalls work, and here it drew an explicit correction.",
         "### A Required Latest-Sync Rule Was Obeyed Through Repeated CI and Review Churn",
         "A maintainer pointed out that requiring latest dev sync made every merge resync every other pull request, rerun CI, change heads, and restart reviews. The assistant had repeatedly run `update-branch` and conflict lanes to satisfy strict sync without flagging the cost of the rule itself. The owner approved setting `strict: false` on both dev rulesets while keeping required CI and one review.",
-        "When an up-to-date rule forces recurring resync, CI, and review churn, surface it as a ruleset problem and propose `strict: false` or a merge queue instead of treating it as routine work. After approval, verify the other protections remain. The repetition multiplies CI load and stale reviews."
+        "When an up-to-date rule forces recurring resync, CI, and review churn, surface it as a ruleset problem and propose `strict: false` or a merge queue instead of treating it as routine work. After approval, verify the other protections remain. The repetition multiplies CI load and stale reviews.",
+        "### A Backmerge Follow-up Was Stacked as Its Own PR and Tripped Stacked CI Twice",
+        "A maintainer asked the assistant to read and act on a comment on a backmerge pull request. The assistant kept the original pull request open and opened a follow-up pull request stacked on the backmerge branch. The stacked-CI gate requires the head to contain the current development branch, so the follow-up failed when another change merged and again on the next sync, forcing two re-steers for the same fix while the original pull request stayed unmerged.",
+        "A small follow-up for a backmerge pull request belongs on the backmerge branch itself, not in a separate stacked pull request. When a stacked-PR gate fails because the development branch advanced, do not keep resyncing around the false failure; fix the gate or avoid stacking in the first place. One small follow-up left two re-steers and two open pull requests."
       ],
       "zh": [
         "### 写在记忆里的规则拦不住从不读取它的监视器",
@@ -25723,7 +25729,10 @@
         "在委托范围内，清晰来自维护者或所有者的指示应当直接执行，并在之后验证、报告证据。只有破坏性操作、机密或真正含糊的选择才需要先给出建议再询问。对已有权限的指示反复求证会拖住工作，这里也确实招来了明确的纠正。",
         "### 为了满足强制最新同步，CI 和评审一次次重跑",
         "一位维护者指出，强制同步最新的 dev 会让每次合并都去重新同步其他所有拉取请求，重跑 CI，改变头提交并重新开始评审。助手此前一直为了满足严格同步反复运行 `update-branch` 和冲突通道，却没有指出规则本身的代价。所有者批准在两个 dev 规则集上关闭 `strict`，同时保留必需的 CI 和一次评审。",
-        "当要求最新的规则迫使重新同步、CI 和评审反复重跑时，应把它当作规则集问题指出，并提出 `strict: false` 或合并队列，而不是当作日常工作中顺理成章的部分。批准之后要确认其他保护仍然保留。这种重复会成倍增加 CI 负载和过期的评审。"
+        "当要求最新的规则迫使重新同步、CI 和评审反复重跑时，应把它当作规则集问题指出，并提出 `strict: false` 或合并队列，而不是当作日常工作中顺理成章的部分。批准之后要确认其他保护仍然保留。这种重复会成倍增加 CI 负载和过期的评审。",
+        "### 后合并的后续修被叠成独立 PR，在 CI 上两次失败",
+        "一位维护者让助手阅读并处理一个后合并拉取请求上的评论。助手让原拉取请求保持打开，又在后合并分支之上单独叠了一个后续拉取请求。叠放拉取请求的 CI 关口要求头提交包含当前的开发分支，于是其他变更合并时和下一次同步时，这个后续拉取请求两次失败，同一个修复被返工两次，而原拉取请求仍未被合并。",
+        "后合并拉取请求的小后续修应直接落在后合并分支本身，而不是拆成单独的叠放拉取请求。只因开发分支前进了就让叠放 PR 关口失败时，不要反复同步去迁就这个误报；要么修好关口，要么一开始就不要叠放。一个小小的后续修留下了两次返工和两个开着的拉取请求。"
       ],
       "ja": [
         "### 記憶に書いたルールは、読まない監視を止められない",
@@ -25743,12 +25752,15 @@
         "委任された範囲の中では、メンテナーや所有者の明確な指示はそのまま実行し、後から証拠を確かめて報告します。差し戻して尋ねるのは、破壊的な操作や秘密情報、本当に曖昧な選択の場合だけで、そのときは推奨案を先に添えます。すでに権限のある指示を何度も確認するのは作業を止めてしまい、実際に明確な訂正を受けました。",
         "### 最新同期の必須ルールを守るために CI とレビューが繰り返された",
         "メンテナーは、最新の dev への同期を必須にすると、マージのたびに他のすべてのプルリクエストが再同期され、CI が再実行され、ヘッドが変わってレビューがやり直しになると指摘しました。アシスタントはそれまで厳格な同期を満たすために `update-branch` と衝突レーンを繰り返し実行し、ルールそのもののコストを問題にしていませんでした。所有者が両方の dev ルールセットで `strict` を無効にすることを承認し、必須の CI とレビュー一件はそのまま残されました。",
-        "最新であることを要求するルールのせいで再同期、CI、レビューのやり直しが繰り返されるときは、当たり前の作業として扱わず、ルールセットの問題として示し、`strict: false` やマージキューを提案します。承認後は他の保護が残っていることを確認します。この繰り返しは CI の負荷と古いレビューを増やします。"
+        "最新であることを要求するルールのせいで再同期、CI、レビューのやり直しが繰り返されるときは、当たり前の作業として扱わず、ルールセットの問題として示し、`strict: false` やマージキューを提案します。承認後は他の保護が残っていることを確認します。この繰り返しは CI の負荷と古いレビューを増やします。",
+        "### 後方マージの後続修正を別 PR として積み上げ、CI で二度失敗した",
+        "メンテナーが後方マージのプルリクエストに付いたコメントを読んで対応するよう指示しました。アシスタントは元のプルリクエストを開いたままにし、後方マージのブランチの上に後続のプルリクエストを積み上げました。積み上げ PR の CI 関門はヘッドに現在の開発ブランチが含まれることを要求するため、別の変更がマージされたときと次の同期時に後続のプルリクエストが二度失敗し、同じ修正を二度やり直すことになりました。その間、元のプルリクエストは未マージのままでした。",
+        "後方マージのプルリクエストに対する小さな後続修正は、別の積み上げ PR に分けず後方マージのブランチ自体に入れます。開発ブランチが進んだせいで積み上げ PR の関門が失敗したときは、その誤失敗に合わせて再同期を繰り返さず、関門を直すかそもそも積み上げないようにします。小さな後続修正ひとつで、二度のやり直しと開いたままの PR 二本が残りました。"
       ]
     },
     "source": {
       "path": "memory/reflections/2026-12-23.md",
-      "publicSafe": "Adapted from six reflection entries without names, identifiers or private links."
+      "publicSafe": "Adapted from seven reflection entries without names, identifiers or private links."
     }
   }
 ]
