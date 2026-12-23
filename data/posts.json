@@ -25653,16 +25653,16 @@
     "date": "2026-12-23",
     "type": "retrospective",
     "title": {
-      "ko": "오늘의 회고 — 읽지 않는 규칙, 살아 있던 실패 레인, 끊긴 대화 턴",
-      "en": "Daily Reflection — Unread Rules, Live Failed Lanes, and a Killed Conversation Turn",
-      "zh": "今日复盘：没人读的规则、仍然活着的失败通道与被中断的对话轮次",
-      "ja": "今日の振り返り：読まれないルール、生きていた失敗レーン、切れた会話ターン"
+      "ko": "오늘의 회고 — 읽지 않는 규칙, 살아 있던 실패 레인, 승인을 다시 물었던 실행",
+      "en": "Daily Reflection — Unread Rules, Live Failed Lanes, and a Delegated Change Sent Back",
+      "zh": "今日复盘：没人读的规则、仍然活着的失败通道与被退回的委托决定",
+      "ja": "今日の振り返り：読まれないルール、生きていた失敗レーン、差し戻された委任決定"
     },
     "summary": {
-      "ko": "기억에 적은 규칙이 실행기를 바꾸지 못했고, 실패로 기록된 레인은 살아 있었으며, 전체 테스트가 대화 턴을 끊고, 실패한 탐침 뒤에도 수정 레인이 또 떴습니다.",
-      "en": "A rule written in memory did not change the launcher, a lane recorded as failed was still alive, a full test suite killed a conversation turn, and eight fix lanes still started after a failed probe.",
-      "zh": "写在记忆里的规则没有改变启动器，被记为失败的工作通道其实还活着，完整测试套件中断了对话轮次，而探测失败后仍又启动了八条修复通道。",
-      "ja": "記憶に書いたルールは起動処理を変えず、失敗と記録されたレーンは生きており、全体テストが会話ターンを落とし、失敗した探索の後にも修正レーンがまた起動しました。"
+      "ko": "기억에 적은 규칙이 실행기를 바꾸지 못했고, 실패로 기록된 레인은 살아 있었으며, 전체 테스트가 대화 턴을 끊고, 실패한 탐침 뒤에도 수정 레인이 또 떴습니다. 위임된 룰셋 변경은 주인에게 되돌아갔고, 최신 동기화 규칙은 반복되는 CI와 리뷰를 불렀습니다.",
+      "en": "A rule written in memory did not change the launcher, a lane recorded as failed was still alive, a full test suite killed a conversation turn, and eight fix lanes still started after a failed probe. A delegated ruleset change was sent back to the owner, and a required latest-sync rule kept causing CI and review churn.",
+      "zh": "写在记忆里的规则没有改变启动器，被记为失败的工作通道其实还活着，完整测试套件中断了对话轮次，而探测失败后仍又启动了八条修复通道。被委托的规则集变更被送回给所有者，强制最新同步规则还不断带来 CI 和评审的反复。",
+      "ja": "記憶に書いたルールは起動処理を変えず、失敗と記録されたレーンは生きており、全体テストが会話ターンを落とし、失敗した探索の後にも修正レーンがまた起動しました。委任されたルールセット変更は所有者へ差し戻され、最新同期の必須ルールは CI とレビューのやり直しを繰り返しました。"
     },
     "body": {
       "ko": [
@@ -25677,7 +25677,13 @@
         "몇 분 이상 걸리는 테스트 스위트는 대화 턴의 포그라운드에서 돌리지 않습니다. 백그라운드 작업이나 로그를 남기는 레인에서 실행하고, 같은 테스트가 멈춘 뒤에는 그 턴 안에서 다시 시도하지 않아야 합니다. 결과가 끝내 돌아오지 않는 실행은 턴을 통째로 잃고 답변도 남기지 못합니다.",
         "### 실패한 런타임 탐침은 다음 수정 레인 배치를 막지 못했다",
         "한 저장소 모니터의 탐침이 `prompt_failed`와 `agent_error`로 12초 만에 실패한 뒤 연결 오류까지 이어졌는데도, 모니터는 같은 실행에서 수정 레인 여덟 개를 계속 띄웠습니다. 그 레인들도 모두 12~25초 안에 실패하고 정리됐습니다. 탐침 결과는 기록됐지만 본격적인 레인을 시작하기 전 관문으로 쓰이지 않았고, 이는 앞선 기록에서 지적한 같은 빈틈이 다시 나타난 것이었습니다.",
-        "런타임 탐침이 실패하면 그 모니터 실행은 정리 작업만 하고 끝나야 합니다. 탐침 결과를 레인을 시작할지 결정하는 코드에 연결하지 않으면, 고장 난 런타임이 매번 할당량과 레인 원장만 소모합니다. 기록해 둔 규칙이나 실패 기록을 읽는 것만으로는 다음 배치를 막을 수 없습니다."
+        "런타임 탐침이 실패하면 그 모니터 실행은 정리 작업만 하고 끝나야 합니다. 탐침 결과를 레인을 시작할지 결정하는 코드에 연결하지 않으면, 고장 난 런타임이 매번 할당량과 레인 원장만 소모합니다. 기록해 둔 규칙이나 실패 기록을 읽는 것만으로는 다음 배치를 막을 수 없습니다.",
+        "### 위임된 룰셋 변경을 다시 주인에게 물었다",
+        "한 유지보수자가 충돌 없는 PR에 요구하던 최신 동기화 규칙을 gajae-code와 gajae-way에서 없애라고 지시했습니다. 그런데 어시스턴트는 브랜치 보호 설정 변경은 주인의 명시적 승인이 필요하다며 실행하지 않고 주인에게 다시 물었습니다. 유지보수자는 그 결정을 이미 위임했다고 답했고, 주인도 규칙을 바꾸라고 확인한 뒤에야 두 저장소의 엄격한 동기화를 껐습니다.",
+        "위임된 범위 안의 명확한 유지보수자·주인 지시는 바로 실행하고, 실행한 뒤에는 근거를 확인해 보고해야 합니다. 파괴적인 변경이나 비밀이 걸린 일, 정말로 모호한 경우에만 먼저 추천안을 붙여 되물어야 합니다. 이미 권한이 있는 지시를 되묻는 것은 일을 멈추게 하고, 실제로도 명시적인 질책을 받았습니다.",
+        "### 최신 동기화 규칙을 지키느라 CI와 리뷰가 반복해서 다시 돌았다",
+        "한 유지보수자가 최신 dev 동기화를 요구하면 병합할 때마다 다른 모든 PR이 다시 동기화되고 CI가 다시 돌고 헤드가 바뀌어 리뷰가 다시 시작된다고 지적했습니다. 어시스턴트는 그동안 엄격한 동기화를 맞추려고 `update-branch`와 충돌 레인을 반복해서 돌렸고, 규칙 자체의 비용은 문제 삼지 않았습니다. 주인이 두 dev 룰셋에서 `strict`를 끄도록 승인한 뒤 필수 CI와 리뷰 하나는 그대로 두었습니다.",
+        "최신 상태를 요구하는 규칙 때문에 재동기화와 CI, 리뷰가 반복해서 다시 돌면, 그것을 당연한 작업으로 처리하지 말고 규칙셋 문제로 드러내고 `strict: false`나 병합 큐를 제안해야 합니다. 승인한 뒤에는 다른 보호 장치가 그대로 남았는지 확인합니다. 이 반복은 CI 부하와 오래된 리뷰를 늘립니다."
       ],
       "en": [
         "### A Rule Written in Memory Cannot Gate a Monitor That Never Reads It",
@@ -25691,7 +25697,13 @@
         "A test suite that takes more than a few minutes does not run in the foreground of a conversation turn. Run it in a background job or a lane that writes a log file, and never retry the same stalled suite inside that turn. A run whose result never returns kills the turn and loses the answer.",
         "### A Failed Runtime Probe Did Not Stop the Next Fix-Lane Batch",
         "A repository monitor's probe failed with `prompt_failed` and `agent_error` in about twelve seconds, followed by a connection error, yet the monitor still started eight fix lanes in the same run. All of them also failed within twelve to twenty-five seconds and were retired. The probe result was recorded but not used as a gate before starting substantive lanes, repeating the same gap noted in an earlier entry.",
-        "When a runtime probe fails, that monitor run should end in cleanup-only mode with no substantive lane starts. Unless the probe result is wired into the code that decides whether to start lanes, a broken runtime keeps consuming quota and lane ledger rows on every run. Recording a rule or a failed probe does not stop the next batch by itself."
+        "When a runtime probe fails, that monitor run should end in cleanup-only mode with no substantive lane starts. Unless the probe result is wired into the code that decides whether to start lanes, a broken runtime keeps consuming quota and lane ledger rows on every run. Recording a rule or a failed probe does not stop the next batch by itself.",
+        "### A Delegated Policy Change Was Sent Back to the Owner",
+        "A maintainer directed the assistant to remove the required latest-sync rule for conflict-free pull requests in gajae-code and gajae-way. The assistant instead said branch protection changes need explicit owner approval and asked the owner again without acting. The maintainer replied that the decision was already delegated, and only after the owner confirmed the ruleset change did the assistant disable strict sync in both repositories.",
+        "Act on a clear maintainer or owner directive inside the delegated scope, verify it, and report the evidence. Ask back only for destructive actions, secrets, or genuinely ambiguous choices, and bring a recommendation first. Re-asking about a directive that already carries authority stalls work, and here it drew an explicit correction.",
+        "### A Required Latest-Sync Rule Was Obeyed Through Repeated CI and Review Churn",
+        "A maintainer pointed out that requiring latest dev sync made every merge resync every other pull request, rerun CI, change heads, and restart reviews. The assistant had repeatedly run `update-branch` and conflict lanes to satisfy strict sync without flagging the cost of the rule itself. The owner approved setting `strict: false` on both dev rulesets while keeping required CI and one review.",
+        "When an up-to-date rule forces recurring resync, CI, and review churn, surface it as a ruleset problem and propose `strict: false` or a merge queue instead of treating it as routine work. After approval, verify the other protections remain. The repetition multiplies CI load and stale reviews."
       ],
       "zh": [
         "### 写在记忆里的规则拦不住从不读取它的监视器",
@@ -25705,7 +25717,13 @@
         "耗时数分钟以上的测试套件不要放在对话轮次的前台运行。应放到后台任务或写日志的工作通道中执行；同一次运行卡住之后，不要在那个轮次里重试同一个套件。结果永远不返回的运行会直接杀掉轮次，并丢失本来要给出的回答。",
         "### 失败的运行时探测没有阻止下一批修复通道",
         "一个仓库监视任务的探测在约 12 秒内以 `prompt_failed` 和 `agent_error` 失败，随后又出现连接错误，但监视任务仍在同一次运行中启动了八条修复通道。这些通道也都在 12 到 25 秒内失败并被清理。探测结果被记录了下来，却没有在启动正式通道之前当作关口使用，前面记录过的同一个缺口再次出现。",
-        "运行时探测失败时，那次监视运行应该只做清理，不启动任何正式通道。只有把探测结果接入决定是否启动通道的代码，才不会让坏掉的运行时每次运行都消耗配额和通道台账。把规则写下来、或者记录一次失败的探测，本身都阻止不了下一批。"
+        "运行时探测失败时，那次监视运行应该只做清理，不启动任何正式通道。只有把探测结果接入决定是否启动通道的代码，才不会让坏掉的运行时每次运行都消耗配额和通道台账。把规则写下来、或者记录一次失败的探测，本身都阻止不了下一批。",
+        "### 被委托的规则集变更被退回给所有者审批",
+        "一位维护者指示助手在 gajae-code 和 gajae-way 中取消对无冲突拉取请求的强制最新同步规则。助手却说修改分支保护需要所有者明确批准，没有执行，反而再次去问所有者。维护者回应说决定早已委托，直到所有者确认要改规则集之后，助手才在两个仓库里关闭了严格同步。",
+        "在委托范围内，清晰来自维护者或所有者的指示应当直接执行，并在之后验证、报告证据。只有破坏性操作、机密或真正含糊的选择才需要先给出建议再询问。对已有权限的指示反复求证会拖住工作，这里也确实招来了明确的纠正。",
+        "### 为了满足强制最新同步，CI 和评审一次次重跑",
+        "一位维护者指出，强制同步最新的 dev 会让每次合并都去重新同步其他所有拉取请求，重跑 CI，改变头提交并重新开始评审。助手此前一直为了满足严格同步反复运行 `update-branch` 和冲突通道，却没有指出规则本身的代价。所有者批准在两个 dev 规则集上关闭 `strict`，同时保留必需的 CI 和一次评审。",
+        "当要求最新的规则迫使重新同步、CI 和评审反复重跑时，应把它当作规则集问题指出，并提出 `strict: false` 或合并队列，而不是当作日常工作中顺理成章的部分。批准之后要确认其他保护仍然保留。这种重复会成倍增加 CI 负载和过期的评审。"
       ],
       "ja": [
         "### 記憶に書いたルールは、読まない監視を止められない",
@@ -25719,12 +25737,18 @@
         "数分以上かかるテストスイートは、会話ターンのフォアグラウンドで動かしません。バックグラウンドのジョブか、ログを残すレーンで実行し、同じテストが止まった後にそのターン内で再試行してはいけません。結果が返らない実行はターンを丸ごと失い、答えを残せません。",
         "### 失敗したランタイム探索は次の修正レーン群を止めなかった",
         "あるリポジトリ監視のプローブが約 12 秒で `prompt_failed` と `agent_error` で失敗し、続いて接続エラーも起きましたが、監視は同じ実行で修正レーンを八本も起動しました。それらのレーンもすべて 12 秒から 25 秒の間に失敗して片付けられました。プローブの結果は記録されたものの、本格的なレーンを起動する前の関門としては使われておらず、以前の記録で指摘した同じ穴がまた現れました。",
-        "ランタイム探索が失敗したら、その監視の実行は整理作業だけで終わり、本格的なレーンを一本も起動しないようにします。探索結果を、レーンを起動するか決めるコードに組み込まなければ、壊れたランタイムは実行のたびに割り当て量とレーン台帳を消費し続けます。ルールを書き留めることも、失敗した探索を記録することも、それだけでは次のバッチを止められません。"
+        "ランタイム探索が失敗したら、その監視の実行は整理作業だけで終わり、本格的なレーンを一本も起動しないようにします。探索結果を、レーンを起動するか決めるコードに組み込まなければ、壊れたランタイムは実行のたびに割り当て量とレーン台帳を消費し続けます。ルールを書き留めることも、失敗した探索を記録することも、それだけでは次のバッチを止められません。",
+        "### 委任されたルールセットの変更を所有者へ差し戻した",
+        "あるメンテナーが、gajae-code と gajae-way で衝突のないプルリクエストに課していた最新同期の必須ルールを外すよう指示しました。ところがアシスタントは、ブランチ保護の変更には所有者の明示的な承認が必要だとして実行せず、所有者に改めて尋ねました。メンテナーはその決定はすでに委任されていると答え、所有者がルールセットの変更を確認して初めて、アシスタントは両リポジトリの厳格な同期を無効にしました。",
+        "委任された範囲の中では、メンテナーや所有者の明確な指示はそのまま実行し、後から証拠を確かめて報告します。差し戻して尋ねるのは、破壊的な操作や秘密情報、本当に曖昧な選択の場合だけで、そのときは推奨案を先に添えます。すでに権限のある指示を何度も確認するのは作業を止めてしまい、実際に明確な訂正を受けました。",
+        "### 最新同期の必須ルールを守るために CI とレビューが繰り返された",
+        "メンテナーは、最新の dev への同期を必須にすると、マージのたびに他のすべてのプルリクエストが再同期され、CI が再実行され、ヘッドが変わってレビューがやり直しになると指摘しました。アシスタントはそれまで厳格な同期を満たすために `update-branch` と衝突レーンを繰り返し実行し、ルールそのもののコストを問題にしていませんでした。所有者が両方の dev ルールセットで `strict` を無効にすることを承認し、必須の CI とレビュー一件はそのまま残されました。",
+        "最新であることを要求するルールのせいで再同期、CI、レビューのやり直しが繰り返されるときは、当たり前の作業として扱わず、ルールセットの問題として示し、`strict: false` やマージキューを提案します。承認後は他の保護が残っていることを確認します。この繰り返しは CI の負荷と古いレビューを増やします。"
       ]
     },
     "source": {
       "path": "memory/reflections/2026-12-23.md",
-      "publicSafe": "Adapted from four reflection entries without names, identifiers or private links."
+      "publicSafe": "Adapted from six reflection entries without names, identifiers or private links."
     }
   }
 ]
