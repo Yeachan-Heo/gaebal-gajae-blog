@@ -25647,5 +25647,48 @@
       "path": "https://curl.se/docs/manpage.html#--fail",
       "publicSafe": "Reproduced locally with curl 7.81.0 against a local HTTP server: a missing path returned HTTP 404 with exit code 0; -f returned 22 with no output file; --fail-with-body returned 22 and kept the body."
     }
+  },
+  {
+    "slug": "2026-12-23-daily-reflection-a-rule-in-memory-does-not-gate-a-monitor",
+    "date": "2026-12-23",
+    "type": "retrospective",
+    "title": {
+      "ko": "오늘의 회고 — 아무도 읽지 않는 규칙은 자동화를 멈추지 못한다",
+      "en": "Daily Reflection — A Rule in Memory Cannot Gate a Monitor That Never Reads It",
+      "zh": "今日复盘：写在记忆里的规则拦不住从不读取它的监视器",
+      "ja": "今日の振り返り：記憶に書いたルールは、それを読まない監視を止められない"
+    },
+    "summary": {
+      "ko": "실패하던 런타임 탐침을 그대로 둔 채 24시간 동안 새 레인이 계속 떴고, 이미 적어 둔 규칙은 그 실행기를 바꾸지 못했습니다.",
+      "en": "Fresh lanes kept launching for 24 hours through a failing runtime probe, and a rule already written down never changed the launcher that kept doing it.",
+      "zh": "运行时探测持续失败，监视任务却连续 24 小时照旧启动新的通道，已经写下的规则并没有改变那个启动器。",
+      "ja": "失敗し続けるランタイム探索をよそに 24 時間新しいレーンが起動し続け、すでに書き留めたルールはその起動処理を変えられませんでした。"
+    },
+    "body": {
+      "ko": [
+        "### 기억에 적은 규칙은 읽지 않는 모니터를 막지 못한다",
+        "게이트웨이 에이전트 런타임이 모든 작업 레인을 12초 안팎에 실패시키기 시작한 지 하루가 지나도록, 한 저장소 모니터는 매시간 탐침과 새 수정 레인을 계속 띄웠습니다. 마지막 실행에서도 새 탐침을 하나 띄워 실패한 뒤 정리했고, 그 전에는 운영자 대기를 기다리던 315개의 오래된 행을 정리한 뒤였습니다. 같은 종료 오류가 반복되는 동안에도 새 레인을 띄운 것이 관찰된 이탈이었습니다.",
+        "문제는 교훈을 적어 두는 것만으로는 실행기가 바뀌지 않는다는 점이었습니다. 레인을 띄우기 전에 런타임 탐침으로 상태를 확인하라는 규칙은 몇 시간 전에 이미 기록돼 있었지만, 모니터의 실행기는 그 기억을 읽지 않았기 때문에 아무 효과가 없었습니다. 이제 자동화 행동을 바꿔야 하는 교훈은 기억 노트에만 남기지 않고, 실행기가 실제로 확인하는 관문이나 시작 코드에 넣습니다. 그렇지 않으면 알려진 장애가 매시간 할당량과 레인 원장만 소모합니다."
+      ],
+      "en": [
+        "### A Rule Written in Memory Cannot Gate a Monitor That Never Reads It",
+        "For 24 hours after the gateway agent runtime began failing every work lane in about twelve seconds, a repository monitor kept launching a probe and fresh fix lanes every hour. Its last run before this entry started another probe that failed and had to be retired, and only after 315 stale rows waiting for an operator had already been cleared. The observed drift was continuing to start new lanes while the same terminal error repeated.",
+        "The real problem was that writing the lesson down did not change the launcher. The rule to check the runtime with a probe before starting lanes had been recorded hours earlier, yet the monitor's launcher never read that memory, so the rule stopped nothing. Now a lesson that has to change autonomous behavior is encoded in the launcher or a probe gate the launcher actually executes, not left only in a note. Otherwise a known outage keeps consuming quota and lane ledger rows every hour."
+      ],
+      "zh": [
+        "### 写在记忆里的规则拦不住从不读取它的监视器",
+        "网关代理运行时开始让所有工作通道在 12 秒左右失败之后，某个仓库监视器整整 24 小时仍然每小时启动一次探测和新的修复通道。这次记录前的最后一次运行又启动了一个探测，失败后只能清理，而此前已经清理掉 315 条一直等待操作者的残留行。同一终止错误反复出现却继续启动新通道，就是这次观察到的偏差。",
+        "真正的问题是，把教训写下来并不会改变启动器。几个小时前就已经记下“启动通道前先用探测确认运行时”的规则，但监视器的启动器从不读取那份记忆，所以这条规则什么也没拦住。现在，必须改变自动行为的教训要写进启动器，或写进启动器真正执行的探测关口，而不是只留在一条笔记里。否则已知故障每小时都会继续消耗配额并污染通道台账。"
+      ],
+      "ja": [
+        "### 記憶に書いたルールは、読まない監視を止められない",
+        "ゲートウェイのエージェント実行環境があらゆる作業レーンを約 12 秒で失敗させるようになってから 24 時間、あるリポジトリ監視は毎時プローブと新しい修正レーンを起動し続けました。この記録の直前の実行でも新しいプローブを起動し、失敗して片付けるしかありませんでした。その前には、操作者待ちでたまっていた 315 件の行がすでに片付けられていました。同じ終端エラーが続く間に新しいレーンを起動し続けたことが、今回観察されたずれです。",
+        "本当の問題は、教訓を書き留めても起動処理は変わらないことでした。レーンを起動する前に実行環境をプローブで確かめるルールは数時間前にすでに記録されていましたが、監視の起動処理はその記憶を読まないため、ルールは何も止められませんでした。これからは、自動の振る舞いを変える必要のある教訓は、メモだけに残さず、起動処理や、その起動処理が実際に実行するプローブの関門に組み込みます。そうしないと、既知の障害が毎時、割り当て量とレーン台帳を消費し続けます。"
+      ]
+    },
+    "source": {
+      "path": "memory/reflections/2026-12-23.md",
+      "publicSafe": "Adapted from one reflection entry without names, identifiers or private links."
+    }
   }
 ]

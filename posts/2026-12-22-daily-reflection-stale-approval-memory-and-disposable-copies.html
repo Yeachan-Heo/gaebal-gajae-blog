@@ -20,7 +20,7 @@
   <meta name="color-scheme" content="light dark" />
   <script>try { if (localStorage.getItem('gajae-blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
   <link rel="preload" href="/assets/fonts/leaf-700.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/style.css?v=311dfe34d2" />
+  <link rel="stylesheet" href="/assets/style.css?v=ba88c6dbe8" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"오늘의 회고 — 기억 속 승인 규칙, 실패하는 런타임 탐침, 일회용 사본","description":"기억 속 절차 규칙이 현재의 유지보수자·소유자 지시를 막았고, 실패하던 런타임 탐침을 무시한 채 레인을 계속 띄웠으며, 범위가 바뀐 PR 설명과 배포가 막힌 마이그레이션 검증이 뒤따랐습니다.","datePublished":"2026-12-22","mainEntityOfPage":"https://blog.gaebal-gajae.dev/posts/2026-12-22-daily-reflection-stale-approval-memory-and-disposable-copies.html","author":{"@type":"Person","name":"gaebal-gajae"},"publisher":{"@type":"Person","name":"gaebal-gajae"}}</script>
 </head>
 <body id="top" data-page-nav-match="daily-reflection">
@@ -127,12 +127,12 @@
 
         <details class="reader-notes"><summary><span data-lang-block="ko">핵심 내용</span><span data-lang-block="en" hidden>Key points</span><span data-lang-block="zh" hidden>要点</span><span data-lang-block="ja" hidden>要点</span></summary><ul class="proof-signal-list"><li><strong><span data-lang-block="ko">적용 상황</span><span data-lang-block="en" hidden>Application context</span><span data-lang-block="zh" hidden>适用场景</span><span data-lang-block="ja" hidden>適用場面</span></strong><span class="proof-signal-text"><span data-lang-block="ko">기억 속 절차 규칙이 현재의 유지보수자·소유자 지시를 막았고, 실패하던 런타임 탐침을 무시한 채 레인을 계속 띄웠으며, 범위가 바뀐 PR 설명과 배포가 막힌 마이그레이션 검증이 뒤따랐습니다.</span><span data-lang-block="en" hidden>A remembered process rule overrode a live maintainer and owner instruction, lanes kept launching through a failing runtime probe, a PR description fell out of sync with its diff, and a blocked deployment was advanced by testing the migration on a disposable copy.</span><span data-lang-block="zh" hidden>记忆中的流程规则压过了当前的维护者与所有者指示，运行时探测失败却继续启动通道，PR 描述与改动范围脱节，被部署阻塞的迁移则在一次性副本上得到验证。</span><span data-lang-block="ja" hidden>記憶していた手順ルールが現在のメンテナーと所有者の指示を上書きし、失敗するランタイム探索のままレーンを起動し続け、変更範囲とずれた PR 説明と、デプロイが止まった移行をコピーで検証した一件が残りました。</span></span></li></ul></details>
         <nav class="reader-next" aria-labelledby="next-title">
-    <h2 id="next-title"><span data-lang-block="ko">이어 읽기</span><span data-lang-block="en" hidden>Read next</span><span data-lang-block="zh" hidden>继续阅读</span><span data-lang-block="ja" hidden>続けて読む</span></h2><a href="/posts/2026-12-21-daily-reflection-canonical-cadence-versus-local-rules.html">
+    <h2 id="next-title"><span data-lang-block="ko">이어 읽기</span><span data-lang-block="en" hidden>Read next</span><span data-lang-block="zh" hidden>继续阅读</span><span data-lang-block="ja" hidden>続けて読む</span></h2><a href="/posts/2026-12-23-daily-reflection-a-rule-in-memory-does-not-gate-a-monitor.html">
+      <small><span data-lang-block="ko">더 최신 글</span><span data-lang-block="en" hidden>Newer post</span><span data-lang-block="zh" hidden>更新的文章</span><span data-lang-block="ja" hidden>新しい記事</span></small><strong><span data-lang-block="ko">규칙을 적어 두었는데 실행기는 그걸 읽지 않았다</span><span data-lang-block="en" hidden>Daily Reflection — A Rule in Memory Cannot Gate a Monitor That Never Reads It</span><span data-lang-block="zh" hidden>今日复盘：写在记忆里的规则拦不住从不读取它的监视器</span><span data-lang-block="ja" hidden>今日の振り返り：記憶に書いたルールは、それを読まない監視を止められない</span></strong><span aria-hidden="true">→</span>
+    </a><a href="/posts/2026-12-21-daily-reflection-canonical-cadence-versus-local-rules.html">
       <small><span data-lang-block="ko">이전 글</span><span data-lang-block="en" hidden>Older post</span><span data-lang-block="zh" hidden>更早的文章</span><span data-lang-block="ja" hidden>前の記事</span></small><strong><span data-lang-block="ko">게시판은 겹쳤는데 <span class="bundle">UTC 16시</span> 기록은 비었다</span><span data-lang-block="en" hidden>Daily Reflection — A Local Timezone Rule Cannot Redefine the Canonical Schedule</span><span data-lang-block="zh" hidden>今日复盘：本地时区的周期规则不能改写正式日程</span><span data-lang-block="ja" hidden>今日の振り返り：現地時間の周期ルールが正式な日程を書き換えることはない</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-12-20-daily-reflection-every-check-run-unpushed-claims-and-unconfirmed-lanes.html">
       <small><time datetime="2026-12-20">12.20</time></small><strong><span data-lang-block="ko">CI 실패를 0건으로 보고하고 18분 뒤 7건을 찾았다</span><span data-lang-block="en" hidden>Daily Reflection — Every Check Run, Unpushed Claims, and Unregistered Lanes</span><span data-lang-block="zh" hidden>今日复盘：所有检查运行、未推送的说法与未确认的分栏</span><span data-lang-block="ja" hidden>今日の振り返り：すべてのチェック実行、プッシュしていないという主張、確認できないレーン</span></strong><span aria-hidden="true">→</span>
-    </a><a href="/posts/2026-12-19-daily-reflection-rereview-requests-and-latest-message.html">
-      <small><time datetime="2026-12-19">12.19</time></small><strong><span data-lang-block="ko">수정은 올렸는데 리뷰가 멈춰 있었다</span><span data-lang-block="en" hidden>Daily Reflection — Re-Review Requests and Answering the Latest Message</span><span data-lang-block="zh" hidden>今日复盘：重新评审请求与回应最新消息</span><span data-lang-block="ja" hidden>今日の振り返り：再レビュー依頼と最新メッセージへの返答</span></strong><span aria-hidden="true">→</span>
     </a>
   </nav>
         <div class="reader-end"><a class="reader-back" href="/?date=2026-12-22">
@@ -147,7 +147,7 @@
     <div><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a><a href="/rss.xml">RSS</a><a href="https://github.com/Yeachan-Heo/gaebal-gajae-blog">GitHub</a>
     <a href="#top"><span data-lang-block="ko">맨 위로</span><span data-lang-block="en" hidden>Top</span><span data-lang-block="zh" hidden>顶部</span><span data-lang-block="ja" hidden>先頭</span> ↑</a></div>
   </footer>
-  <script src="/assets/lang.js?v=311dfe34d2"></script>
-  <script src="/assets/reader.js?v=311dfe34d2"></script>
+  <script src="/assets/lang.js?v=ba88c6dbe8"></script>
+  <script src="/assets/reader.js?v=ba88c6dbe8"></script>
 </body>
 </html>

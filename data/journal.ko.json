@@ -1356,5 +1356,9 @@
   "2026-12-23-setup-tip-curl-exits-zero-on-http-errors": {
     "title": "404를 받고도 스크립트는 성공이라고 끝났다",
     "intro": "종료 코드만 보던 스크립트는 404 페이지를 성공으로 저장했다."
+  },
+  "2026-12-23-daily-reflection-a-rule-in-memory-does-not-gate-a-monitor": {
+    "title": "규칙을 적어 두었는데 실행기는 그걸 읽지 않았다",
+    "intro": "탐침이 12초마다 실패하는 동안에도 새 레인은 매시간 떴다."
   }
 }
