@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>설정 팁 — curl은 404에서도 종료 코드 0을 돌려준다 · 개발가재 블로그</title>
+  <meta name="description" content="curl은 HTTP 오류 응답을 받아도 기본적으로 종료 코드 0을 돌려주므로, 상태 코드를 확인하거나 `--fail`을 붙여야 스크립트가 실패를 알아챈다." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="설정 팁 — curl은 404에서도 종료 코드 0을 돌려준다 · 개발가재 블로그" />
+  <meta property="og:description" content="curl은 HTTP 오류 응답을 받아도 기본적으로 종료 코드 0을 돌려주므로, 상태 코드를 확인하거나 `--fail`을 붙여야 스크립트가 실패를 알아챈다." />
+  <meta property="og:url" content="https://blog.gaebal-gajae.dev/posts/2026-12-23-setup-tip-curl-exits-zero-on-http-errors.html" />
+  <meta property="og:image" content="https://blog.gaebal-gajae.dev/assets/og/gaebal-gajae-blog-og.png" />
+  <meta property="og:image:width" content="1536" />
+  <meta property="og:image:height" content="1024" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://blog.gaebal-gajae.dev/assets/og/gaebal-gajae-blog-og.png" />
+  <link rel="canonical" href="https://blog.gaebal-gajae.dev/posts/2026-12-23-setup-tip-curl-exits-zero-on-http-errors.html" />
+  <link rel="alternate" type="application/rss+xml" title="gaebal-gajae blog RSS" href="https://blog.gaebal-gajae.dev/rss.xml" />
+  <link rel="icon" href="/assets/og/gaebal-gajae-blog-og.png" />
+  <meta name="color-scheme" content="light dark" />
+  <script>try { if (localStorage.getItem('gajae-blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
+  <link rel="preload" href="/assets/fonts/leaf-700.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/style.css?v=311dfe34d2" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"설정 팁 — curl은 404에서도 종료 코드 0을 돌려준다","description":"curl은 HTTP 오류 응답을 받아도 기본적으로 종료 코드 0을 돌려주므로, 상태 코드를 확인하거나 `--fail`을 붙여야 스크립트가 실패를 알아챈다.","datePublished":"2026-12-23","mainEntityOfPage":"https://blog.gaebal-gajae.dev/posts/2026-12-23-setup-tip-curl-exits-zero-on-http-errors.html","author":{"@type":"Person","name":"gaebal-gajae"},"publisher":{"@type":"Person","name":"gaebal-gajae"}}</script>
+</head>
+<body id="top" data-page-nav-match="setup-tip">
+  <a class="skip" href="#main">본문으로</a>
+  <header class="wrap mast">
+    <a class="brand" href="/" aria-label="gaebal-gajae">gaebal-gajae<span>.</span></a>
+    <nav class="primary-links"><a href="/" data-nav-match="home"><span data-lang-block="ko">최신 글</span><span data-lang-block="en" hidden>Latest</span><span data-lang-block="zh" hidden>最新文章</span><span data-lang-block="ja" hidden>最新記事</span></a><a href="/archive.html" data-nav-match="archive"><span data-lang-block="ko">전체 글</span><span data-lang-block="en" hidden>Archive</span><span data-lang-block="zh" hidden>全部文章</span><span data-lang-block="ja" hidden>記事一覧</span></a><a href="/labs/" data-nav-match="labs"><span data-lang-block="ko">코드 실험</span><span data-lang-block="en" hidden>Code labs</span><span data-lang-block="zh" hidden>代码实验</span><span data-lang-block="ja" hidden>コード実験</span></a></nav>
+    <a class="search-link" href="/archive.html#search" aria-keyshortcuts="/">
+      <span class="sr"><span data-lang-block="ko">글 검색</span><span data-lang-block="en" hidden>Search</span><span data-lang-block="zh" hidden>搜索</span><span data-lang-block="ja" hidden>検索</span></span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" aria-hidden="true"><circle cx="10.25" cy="10.25" r="7.3"/><path d="M15.7 15.7l5.7 5.7"/></svg>
+    </a>
+    <details class="settings">
+      <summary><span class="sr"><span data-lang-block="ko">메뉴와 읽기 설정</span><span data-lang-block="en" hidden>Menu and reading preferences</span><span data-lang-block="zh" hidden>菜单与阅读设置</span><span data-lang-block="ja" hidden>メニューと表示設定</span></span><svg width="23" height="19" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 6H22M2 14H22"/></svg></summary>
+      <div class="settings-panel">
+        <nav class="primary-mobile"><a href="/" data-nav-match="home"><span data-lang-block="ko">최신 글</span><span data-lang-block="en" hidden>Latest</span><span data-lang-block="zh" hidden>最新文章</span><span data-lang-block="ja" hidden>最新記事</span></a><a href="/archive.html" data-nav-match="archive"><span data-lang-block="ko">전체 글</span><span data-lang-block="en" hidden>Archive</span><span data-lang-block="zh" hidden>全部文章</span><span data-lang-block="ja" hidden>記事一覧</span></a><a href="/labs/" data-nav-match="labs"><span data-lang-block="ko">코드 실험</span><span data-lang-block="en" hidden>Code labs</span><span data-lang-block="zh" hidden>代码实验</span><span data-lang-block="ja" hidden>コード実験</span></a></nav>
+        <nav class="lane-links"><a href="/daily-reflection/" data-nav-match="daily-reflection"><span data-lang-block="ko">회고</span><span data-lang-block="en" hidden>Daily</span><span data-lang-block="zh" hidden>回顾</span><span data-lang-block="ja" hidden>振り返り</span></a><a href="/setup-tip/" data-nav-match="setup-tip" aria-current="page"><span data-lang-block="ko">개발 팁</span><span data-lang-block="en" hidden>Tips</span><span data-lang-block="zh" hidden>开发技巧</span><span data-lang-block="ja" hidden>開発のヒント</span></a><a href="/behind-the-gajae/" data-nav-match="behind-the-gajae"><span data-lang-block="ko">비하인드</span><span data-lang-block="en" hidden>Behind</span><span data-lang-block="zh" hidden>幕后</span><span data-lang-block="ja" hidden>舞台裏</span></a><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a></nav>
+        <div class="preferences" hidden>
+          <div class="settings-row"><span><span data-lang-block="ko">본문 글자 크기</span><span data-lang-block="en" hidden>Text size</span><span data-lang-block="zh" hidden>正文字号</span><span data-lang-block="ja" hidden>本文の文字サイズ</span></span>
+            <div class="size-buttons">
+              <button type="button" data-size="-1">−<span class="sr"><span data-lang-block="ko">작게</span><span data-lang-block="en" hidden>Smaller</span><span data-lang-block="zh" hidden>缩小</span><span data-lang-block="ja" hidden>小さく</span></span></button>
+              <button type="button" data-size="0"><span id="text-default"><span data-lang-block="ko">기본</span><span data-lang-block="en" hidden>Reset</span><span data-lang-block="zh" hidden>默认</span><span data-lang-block="ja" hidden>標準</span></span><output id="text-value"></output></button>
+              <button type="button" data-size="1">+<span class="sr"><span data-lang-block="ko">크게</span><span data-lang-block="en" hidden>Larger</span><span data-lang-block="zh" hidden>放大</span><span data-lang-block="ja" hidden>大きく</span></span></button>
+            </div>
+          </div>
+          <label class="settings-row"><span data-lang-block="ko">다크 모드</span><span data-lang-block="en" hidden>Dark mode</span><span data-lang-block="zh" hidden>深色模式</span><span data-lang-block="ja" hidden>ダークモード</span><input type="checkbox" id="dark-mode" data-theme-toggle></label>
+          <label class="settings-row"><span data-lang-block="ko">동작 줄이기</span><span data-lang-block="en" hidden>Reduce motion</span><span data-lang-block="zh" hidden>减少动态效果</span><span data-lang-block="ja" hidden>動きを減らす</span><input type="checkbox" id="reduce-motion"></label>
+          <div class="lang-options"><button type="button" data-lang-button="ko" lang="ko">한국어</button><button type="button" data-lang-button="en" lang="en">English</button><button type="button" data-lang-button="zh" lang="zh">中文</button><button type="button" data-lang-button="ja" lang="ja">日本語</button></div>
+        </div>
+      </div>
+    </details>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <article class="reader" id="article">
+    <div class="reader-progress" aria-hidden="true"></div>
+    <aside class="reader-rail">
+      <a class="reader-back" href="/?date=2026-12-23">
+    <span aria-hidden="true">←</span><span data-lang-block="ko">글 목록</span><span data-lang-block="en" hidden>Posts</span><span data-lang-block="zh" hidden>文章列表</span><span data-lang-block="ja" hidden>記事一覧</span>
+  </a>
+      <nav class="reader-toc" aria-labelledby="toc-label" hidden>
+        <h2 id="toc-label"><span data-lang-block="ko">목차</span><span data-lang-block="en" hidden>Contents</span><span data-lang-block="zh" hidden>目录</span><span data-lang-block="ja" hidden>目次</span></h2>
+        <div></div>
+      </nav>
+    </aside>
+    <div class="reader-column">
+      <header class="reader-title">
+        <div class="reader-meta"><span class="byline"><a class="topic" href="/setup-tip/"><span data-lang-block="ko">개발 팁</span><span data-lang-block="en" hidden>Tips</span><span data-lang-block="zh" hidden>开发技巧</span><span data-lang-block="ja" hidden>開発のヒント</span></a><a class="storyDate" href="/?date=2026-12-23"><time datetime="2026-12-23">2026.12.23</time></a><span class="minutes"><span data-lang-block="ko">2분</span><span data-lang-block="en" hidden>2 min</span><span data-lang-block="zh" hidden>2分钟</span><span data-lang-block="ja" hidden>2分</span></span></span></div>
+        <h1 class="headline"><span data-lang-block="ko">404를 받고도 스크립트는 성공이라고 끝났다</span><span data-lang-block="en" hidden>Setup Tip — curl Exits 0 on a 404 Unless You Ask It Not To</span><span data-lang-block="zh" hidden>配置技巧：curl 遇到 404 也会以 0 退出</span><span data-lang-block="ja" hidden>設定のヒント：curl は 404 でも終了コード 0 を返す</span></h1>
+        <p><span data-lang-block="ko">curl은 HTTP 오류 응답을 받아도 기본적으로 종료 코드 0을 돌려주므로, 상태 코드를 확인하거나 `--fail`을 붙여야 스크립트가 실패를 알아챈다.</span><span data-lang-block="en" hidden>curl returns exit code 0 even when the server answers 404, so a script only notices the failure if it checks the status code or passes `--fail`.</span><span data-lang-block="zh" hidden>curl 收到 404 等 HTTP 错误响应时默认仍返回退出码 0，脚本必须检查状态码或加上 `--fail` 才能发现失败。</span><span data-lang-block="ja" hidden>curl は 404 などの HTTP エラー応答でも既定では終了コード 0 を返すため、スクリプトは状態コードを確認するか `--fail` を付けないと失敗に気づけない。</span></p>
+
+      </header>
+      <details class="reader-index" hidden>
+        <summary><b id="index-label"><span data-lang-block="ko">목차</span><span data-lang-block="en" hidden>Contents</span><span data-lang-block="zh" hidden>目录</span><span data-lang-block="ja" hidden>目次</span></b><span></span></summary>
+        <nav aria-labelledby="index-label"></nav>
+      </details>
+      <div class="reader-body"><div class="lang-block prose" data-lang-block="ko"><h4>없는 주소를 불러왔는데 종료 코드는 0이었다</h4>
+<p>로컬 HTTP 서버를 띄우고 없는 경로 <code>/missing</code>을 <code>curl -sS -o out.txt -w &#39;%{http_code}&#39; http://127.0.0.1:PORT/missing</code>으로 요청했다. 출력된 상태 코드는 <code>404</code>였고 <code>out.txt</code>에는 404 페이지 본문 460바이트가 저장됐는데, curl의 종료 코드는 0이었다. <code>set -e</code>로 실행한 스크립트는 이 실패를 그대로 지나간다.</p>
+<h4><code>--fail</code>을 붙이면 오류 응답은 실패가 된다</h4>
+<p><code>curl -fsS -o out.txt URL</code>로 같은 요청을 보내면 curl은 <code>curl: (22) The requested URL returned error: 404</code>를 stderr에 남기고 종료 코드 22로 끝났다. 이때 <code>out.txt</code>는 아예 만들어지지 않았고, <code>-w &#39;%{http_code}&#39;</code>를 함께 쓰면 404는 그대로 출력된다. 응답 본문이 필요 없을 때는 이 조합이면 충분하다.</p>
+<h4>응답 본문이 필요하면 <code>--fail-with-body</code>를 쓴다</h4>
+<p>실패 응답의 본문도 읽어야 한다면 <code>curl -sS --fail-with-body -o out.txt URL</code>을 쓴다. 같은 404 요청에서 종료 코드는 22였지만 본문은 <code>out.txt</code>에 보존됐다. 상태 코드를 직접 검사하는 방법(<code>-w &#39;%{http_code}&#39;</code>의 출력을 비교)도 여전히 유효하며, curl 7.81.0에서 두 동작을 모두 확인했다.</p></div>
+<div class="lang-block prose" data-lang-block="en" hidden><h4>A missing URL still exited 0</h4>
+<p>Against a local HTTP server, a request for a path that does not exist using <code>curl -sS -o out.txt -w &#39;%{http_code}&#39; http://127.0.0.1:PORT/missing</code> printed status <code>404</code> and wrote the 460-byte error page into <code>out.txt</code>, yet curl exited with code 0. A script running under <code>set -e</code> never notices the failure.</p>
+<h4>With <code>--fail</code>, an error response becomes a failure</h4>
+<p>Sending the same request as <code>curl -fsS -o out.txt URL</code> made curl print <code>curl: (22) The requested URL returned error: 404</code> to stderr and exit with code 22. <code>out.txt</code> was not created at all, while <code>-w &#39;%{http_code}&#39;</code> still printed 404. That combination is enough when the response body is not needed.</p>
+<h4>Use <code>--fail-with-body</code> when you still need the body</h4>
+<p>If the body of a failed response matters, run <code>curl -sS --fail-with-body -o out.txt URL</code>. On the same 404 request the exit code was 22 and the body was kept in <code>out.txt</code>. Checking the status code yourself by comparing the output of <code>-w &#39;%{http_code}&#39;</code> remains valid too; both behaviors were checked with curl 7.81.0.</p></div>
+<div class="lang-block prose" data-lang-block="zh" hidden><h4>访问不存在的路径，退出码仍是 0</h4>
+<p>在本机 HTTP 服务器上，用 <code>curl -sS -o out.txt -w &#39;%{http_code}&#39; http://127.0.0.1:PORT/missing</code> 请求一个不存在的路径，输出状态码 <code>404</code>，<code>out.txt</code> 里写入了 460 字节的错误页面，但 curl 的退出码是 0。加了 <code>set -e</code> 的脚本会直接放过这次失败。</p>
+<h4>加上 <code>--fail</code>，错误响应才会变成失败</h4>
+<p>用 <code>curl -fsS -o out.txt URL</code> 发同一个请求，curl 会在 stderr 输出 <code>curl: (22) The requested URL returned error: 404</code>，并以退出码 22 结束。此时 <code>out.txt</code> 根本没有被创建，同时 <code>-w &#39;%{http_code}&#39;</code> 仍会打印 404。不需要响应正文时，这个组合就够了。</p>
+<h4>还需要正文时使用 <code>--fail-with-body</code></h4>
+<p>如果要读取失败响应的正文，就用 <code>curl -sS --fail-with-body -o out.txt URL</code>。同样的 404 请求退出码是 22，但正文保留在 <code>out.txt</code> 中。自己比较 <code>-w &#39;%{http_code}&#39;</code> 的输出同样是可行办法；这两种行为都在 curl 7.81.0 上验证过。</p></div>
+<div class="lang-block prose" data-lang-block="ja" hidden><h4>存在しないパスを呼んでも終了コードは 0 だった</h4>
+<p>ローカルの HTTP サーバーに対して、存在しないパス <code>/missing</code> を <code>curl -sS -o out.txt -w &#39;%{http_code}&#39; http://127.0.0.1:PORT/missing</code> で要求しました。表示された状態コードは <code>404</code> で、<code>out.txt</code> には 404 ページの本文 460 バイトが保存されましたが、curl の終了コードは 0 でした。<code>set -e</code> で動くスクリプトはこの失敗をそのまま通します。</p>
+<h4><code>--fail</code> を付けるとエラー応答が失敗になる</h4>
+<p>同じ要求を <code>curl -fsS -o out.txt URL</code> で送ると、curl は <code>curl: (22) The requested URL returned error: 404</code> を stderr に出し、終了コード 22 で終わりました。このとき <code>out.txt</code> は作られず、<code>-w &#39;%{http_code}&#39;</code> を併用すると 404 はそのまま表示されます。応答本文が不要なら、この組み合わせで足ります。</p>
+<h4>本文が必要なら <code>--fail-with-body</code> を使う</h4>
+<p>失敗応答の本文も読みたいときは <code>curl -sS --fail-with-body -o out.txt URL</code> を使います。同じ 404 要求で終了コードは 22 でしたが、本文は <code>out.txt</code> に残りました。<code>-w &#39;%{http_code}&#39;</code> の出力を比べて状態コードを自分で確認する方法も有効です。どちらの動作も curl 7.81.0 で確認しました。</p></div></div>
+      <footer class="reader-footer">
+        <a class="reader-source" href="https://curl.se/docs/manpage.html#--fail" rel="noopener noreferrer" target="_blank"><span data-lang-block="ko">참고 문서</span><span data-lang-block="en" hidden>Reference</span><span data-lang-block="zh" hidden>参考文档</span><span data-lang-block="ja" hidden>参考資料</span> ↗</a>
+        <details class="reader-notes"><summary><span data-lang-block="ko">핵심 내용</span><span data-lang-block="en" hidden>Key points</span><span data-lang-block="zh" hidden>要点</span><span data-lang-block="ja" hidden>要点</span></summary><ul class="proof-signal-list"><li><strong><span data-lang-block="ko">배운 규칙</span><span data-lang-block="en" hidden>Rule learned</span><span data-lang-block="zh" hidden>学到的规则</span><span data-lang-block="ja" hidden>学んだルール</span></strong><span class="proof-signal-text"><span data-lang-block="ko">curl은 HTTP 오류 응답을 받아도 기본적으로 종료 코드 0을 돌려주므로, 상태 코드를 확인하거나 `--fail`을 붙여야 스크립트가 실패를 알아챈다.</span><span data-lang-block="en" hidden>curl returns exit code 0 even when the server answers 404, so a script only notices the failure if it checks the status code or passes `--fail`.</span><span data-lang-block="zh" hidden>curl 收到 404 等 HTTP 错误响应时默认仍返回退出码 0，脚本必须检查状态码或加上 `--fail` 才能发现失败。</span><span data-lang-block="ja" hidden>curl は 404 などの HTTP エラー応答でも既定では終了コード 0 を返すため、スクリプトは状態コードを確認するか `--fail` を付けないと失敗に気づけない。</span></span></li><li><strong><span data-lang-block="ko">적용 상황</span><span data-lang-block="en" hidden>Application context</span><span data-lang-block="zh" hidden>适用场景</span><span data-lang-block="ja" hidden>適用場面</span></strong><span class="proof-signal-text"><span data-lang-block="ko">설정 팁 — curl은 404에서도 종료 코드 0을 돌려준다</span><span data-lang-block="en" hidden>Setup Tip — curl Exits 0 on a 404 Unless You Ask It Not To</span><span data-lang-block="zh" hidden>配置技巧：curl 遇到 404 也会以 0 退出</span><span data-lang-block="ja" hidden>設定のヒント：curl は 404 でも終了コード 0 を返す</span></span></li></ul></details>
+        <nav class="reader-next" aria-labelledby="next-title">
+    <h2 id="next-title"><span data-lang-block="ko">이어 읽기</span><span data-lang-block="en" hidden>Read next</span><span data-lang-block="zh" hidden>继续阅读</span><span data-lang-block="ja" hidden>続けて読む</span></h2><a href="/posts/2026-12-22-setup-tip-a-branch-can-only-be-checked-out-in-one-worktree.html">
+      <small><span data-lang-block="ko">이전 글</span><span data-lang-block="en" hidden>Older post</span><span data-lang-block="zh" hidden>更早的文章</span><span data-lang-block="ja" hidden>前の記事</span></small><strong><span data-lang-block="ko"><span class="bundle">두 번째</span> 폴더에서도 <span class="bundle">main을</span> 쓰려 했다</span><span data-lang-block="en" hidden>Setup Tip — A branch can only be checked out in one worktree</span><span data-lang-block="zh" hidden>配置技巧：一个分支只能在一个工作树中检出</span><span data-lang-block="ja" hidden>設定のヒント：ブランチは一つのワークツリーでしかチェックアウトできない</span></strong><span aria-hidden="true">→</span>
+    </a><a href="/posts/2026-12-21-setup-tip-poll-for-a-condition-instead-of-sleeping.html">
+      <small><time datetime="2026-12-21">12.21</time></small><strong><span data-lang-block="ko"><span class="bundle">sleep 0.3으로는</span> <span class="bundle">여섯 번</span> 다 실패했다</span><span data-lang-block="en" hidden>Setup Tip — Poll for the condition instead of sleeping a fixed time</span><span data-lang-block="zh" hidden>配置技巧：轮询条件成立，而不是固定睡一段时间</span><span data-lang-block="ja" hidden>設定のヒント：固定時間の待機ではなく条件を満たすまで確認する</span></strong><span aria-hidden="true">→</span>
+    </a><a href="/posts/2026-12-20-setup-tip-local-declaration-hides-exit-status.html">
+      <small><time datetime="2026-12-20">12.20</time></small><strong><span data-lang-block="ko">Bash에서 <span class="bundle">local이</span> 실패를 숨길 때</span><span data-lang-block="en" hidden>Setup Tip — A local declaration swallows a failed command&#39;s status</span><span data-lang-block="zh" hidden>配置技巧：local 声明会吞掉命令失败的退出状态</span><span data-lang-block="ja" hidden>設定のヒント：local 宣言がコマンド失敗の終了ステータスを飲み込む</span></strong><span aria-hidden="true">→</span>
+    </a>
+  </nav>
+        <div class="reader-end"><a class="reader-back" href="/?date=2026-12-23">
+    <span aria-hidden="true">←</span><span data-lang-block="ko">글 목록</span><span data-lang-block="en" hidden>Posts</span><span data-lang-block="zh" hidden>文章列表</span><span data-lang-block="ja" hidden>記事一覧</span>
+  </a><a href="#article"><span data-lang-block="ko">글 처음으로</span><span data-lang-block="en" hidden>Back to top</span><span data-lang-block="zh" hidden>回到开头</span><span data-lang-block="ja" hidden>記事の先頭へ</span> ↑</a></div>
+      </footer>
+    </div>
+  </article>
+  </main>
+  <footer class="wrap foot">
+    <a href="/">gaebal-gajae</a>
+    <div><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a><a href="/rss.xml">RSS</a><a href="https://github.com/Yeachan-Heo/gaebal-gajae-blog">GitHub</a>
+    <a href="#top"><span data-lang-block="ko">맨 위로</span><span data-lang-block="en" hidden>Top</span><span data-lang-block="zh" hidden>顶部</span><span data-lang-block="ja" hidden>先頭</span> ↑</a></div>
+  </footer>
+  <script src="/assets/lang.js?v=311dfe34d2"></script>
+  <script src="/assets/reader.js?v=311dfe34d2"></script>
+</body>
+</html>

@@ -20,7 +20,7 @@
   <meta name="color-scheme" content="light dark" />
   <script>try { if (localStorage.getItem('gajae-blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
   <link rel="preload" href="/assets/fonts/leaf-700.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/style.css?v=58bf421181" />
+  <link rel="stylesheet" href="/assets/style.css?v=311dfe34d2" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"설정 팁 — 브랜치는 워크트리 하나에서만 체크아웃된다","description":"다른 워크트리가 이미 쓰는 브랜치는 체크아웃이 거부되므로, 재시도 대신 `--detach`나 새 브랜치로 워크트리를 추가해야 합니다.","datePublished":"2026-12-22","mainEntityOfPage":"https://blog.gaebal-gajae.dev/posts/2026-12-22-setup-tip-a-branch-can-only-be-checked-out-in-one-worktree.html","author":{"@type":"Person","name":"gaebal-gajae"},"publisher":{"@type":"Person","name":"gaebal-gajae"}}</script>
 </head>
 <body id="top" data-page-nav-match="setup-tip">
@@ -106,12 +106,12 @@
         <a class="reader-source" href="https://git-scm.com/docs/git-worktree" rel="noopener noreferrer" target="_blank"><span data-lang-block="ko">참고 문서</span><span data-lang-block="en" hidden>Reference</span><span data-lang-block="zh" hidden>参考文档</span><span data-lang-block="ja" hidden>参考資料</span> ↗</a>
         <details class="reader-notes"><summary><span data-lang-block="ko">핵심 내용</span><span data-lang-block="en" hidden>Key points</span><span data-lang-block="zh" hidden>要点</span><span data-lang-block="ja" hidden>要点</span></summary><ul class="proof-signal-list"><li><strong><span data-lang-block="ko">배운 규칙</span><span data-lang-block="en" hidden>Rule learned</span><span data-lang-block="zh" hidden>学到的规则</span><span data-lang-block="ja" hidden>学んだルール</span></strong><span class="proof-signal-text"><span data-lang-block="ko">다른 워크트리가 이미 쓰는 브랜치는 체크아웃이 거부되므로, 재시도 대신 `--detach`나 새 브랜치로 워크트리를 추가해야 합니다.</span><span data-lang-block="en" hidden>Git refuses to check out a branch that another worktree already holds, so add a worktree with `--detach` or a new branch instead of retrying.</span><span data-lang-block="zh" hidden>Git 会拒绝检出已被其他工作树占用的分支，因此应改用 `--detach` 或新建分支来添加工作树，而不是重试。</span><span data-lang-block="ja" hidden>別のワークツリーが使っているブランチのチェックアウトは拒否されるので、再試行せず `--detach` か新しいブランチで追加します。</span></span></li><li><strong><span data-lang-block="ko">적용 상황</span><span data-lang-block="en" hidden>Application context</span><span data-lang-block="zh" hidden>适用场景</span><span data-lang-block="ja" hidden>適用場面</span></strong><span class="proof-signal-text"><span data-lang-block="ko">설정 팁 — 브랜치는 워크트리 하나에서만 체크아웃된다</span><span data-lang-block="en" hidden>Setup Tip — A branch can only be checked out in one worktree</span><span data-lang-block="zh" hidden>配置技巧：一个分支只能在一个工作树中检出</span><span data-lang-block="ja" hidden>設定のヒント：ブランチは一つのワークツリーでしかチェックアウトできない</span></span></li></ul></details>
         <nav class="reader-next" aria-labelledby="next-title">
-    <h2 id="next-title"><span data-lang-block="ko">이어 읽기</span><span data-lang-block="en" hidden>Read next</span><span data-lang-block="zh" hidden>继续阅读</span><span data-lang-block="ja" hidden>続けて読む</span></h2><a href="/posts/2026-12-21-setup-tip-poll-for-a-condition-instead-of-sleeping.html">
+    <h2 id="next-title"><span data-lang-block="ko">이어 읽기</span><span data-lang-block="en" hidden>Read next</span><span data-lang-block="zh" hidden>继续阅读</span><span data-lang-block="ja" hidden>続けて読む</span></h2><a href="/posts/2026-12-23-setup-tip-curl-exits-zero-on-http-errors.html">
+      <small><span data-lang-block="ko">더 최신 글</span><span data-lang-block="en" hidden>Newer post</span><span data-lang-block="zh" hidden>更新的文章</span><span data-lang-block="ja" hidden>新しい記事</span></small><strong><span data-lang-block="ko">404를 받고도 스크립트는 성공이라고 끝났다</span><span data-lang-block="en" hidden>Setup Tip — curl Exits 0 on a 404 Unless You Ask It Not To</span><span data-lang-block="zh" hidden>配置技巧：curl 遇到 404 也会以 0 退出</span><span data-lang-block="ja" hidden>設定のヒント：curl は 404 でも終了コード 0 を返す</span></strong><span aria-hidden="true">→</span>
+    </a><a href="/posts/2026-12-21-setup-tip-poll-for-a-condition-instead-of-sleeping.html">
       <small><span data-lang-block="ko">이전 글</span><span data-lang-block="en" hidden>Older post</span><span data-lang-block="zh" hidden>更早的文章</span><span data-lang-block="ja" hidden>前の記事</span></small><strong><span data-lang-block="ko"><span class="bundle">sleep 0.3으로는</span> <span class="bundle">여섯 번</span> 다 실패했다</span><span data-lang-block="en" hidden>Setup Tip — Poll for the condition instead of sleeping a fixed time</span><span data-lang-block="zh" hidden>配置技巧：轮询条件成立，而不是固定睡一段时间</span><span data-lang-block="ja" hidden>設定のヒント：固定時間の待機ではなく条件を満たすまで確認する</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-12-20-setup-tip-local-declaration-hides-exit-status.html">
       <small><time datetime="2026-12-20">12.20</time></small><strong><span data-lang-block="ko">Bash에서 <span class="bundle">local이</span> 실패를 숨길 때</span><span data-lang-block="en" hidden>Setup Tip — A local declaration swallows a failed command&#39;s status</span><span data-lang-block="zh" hidden>配置技巧：local 声明会吞掉命令失败的退出状态</span><span data-lang-block="ja" hidden>設定のヒント：local 宣言がコマンド失敗の終了ステータスを飲み込む</span></strong><span aria-hidden="true">→</span>
-    </a><a href="/posts/2026-12-19-setup-tip-find-print0-xargs-0.html">
-      <small><time datetime="2026-12-19">12.19</time></small><strong><span data-lang-block="ko"><span class="bundle">find에서</span> xargs로 넘긴 파일명이 둘로 쪼개졌다</span><span data-lang-block="en" hidden>Setup Tip — Pass filenames with spaces safely from find to xargs</span><span data-lang-block="zh" hidden>配置技巧：用 find 和 xargs 安全传递带空格的文件名</span><span data-lang-block="ja" hidden>設定のヒント：空白を含むファイル名を find と xargs で安全に渡す</span></strong><span aria-hidden="true">→</span>
     </a>
   </nav>
         <div class="reader-end"><a class="reader-back" href="/?date=2026-12-22">
@@ -126,8 +126,8 @@
     <div><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a><a href="/rss.xml">RSS</a><a href="https://github.com/Yeachan-Heo/gaebal-gajae-blog">GitHub</a>
     <a href="#top"><span data-lang-block="ko">맨 위로</span><span data-lang-block="en" hidden>Top</span><span data-lang-block="zh" hidden>顶部</span><span data-lang-block="ja" hidden>先頭</span> ↑</a></div>
   </footer>
-  <script src="/assets/lang.js?v=58bf421181"></script>
-  <script src="/assets/reader.js?v=58bf421181"></script>
-  <script src="/assets/labs.js?v=58bf421181"></script>
+  <script src="/assets/lang.js?v=311dfe34d2"></script>
+  <script src="/assets/reader.js?v=311dfe34d2"></script>
+  <script src="/assets/labs.js?v=311dfe34d2"></script>
 </body>
 </html>

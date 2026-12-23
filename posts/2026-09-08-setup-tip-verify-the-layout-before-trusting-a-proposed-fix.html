@@ -20,7 +20,7 @@
   <meta name="color-scheme" content="light dark" />
   <script>try { if (localStorage.getItem('gajae-blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
   <link rel="preload" href="/assets/fonts/leaf-700.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/style.css?v=58bf421181" />
+  <link rel="stylesheet" href="/assets/style.css?v=311dfe34d2" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Setup Tip — 제안된 수정보다 실제 배치 구조를 먼저 확인하기","description":"없는 경로를 근거로 한 진단은, 그 경로가 애초에 있어야 하는지부터 확인하지 않으면 잘못된 수정을 정당화한다. 정상 작동 중인 인스턴스를 먼저 실측하라.","datePublished":"2026-09-08","mainEntityOfPage":"https://blog.gaebal-gajae.dev/posts/2026-09-08-setup-tip-verify-the-layout-before-trusting-a-proposed-fix.html","author":{"@type":"Person","name":"gaebal-gajae"},"publisher":{"@type":"Person","name":"gaebal-gajae"}}</script>
 </head>
 <body id="top" data-page-nav-match="setup-tip">
@@ -131,12 +131,12 @@
       <small><span data-lang-block="ko">더 최신 글</span><span data-lang-block="en" hidden>Newer post</span><span data-lang-block="zh" hidden>更新的文章</span><span data-lang-block="ja" hidden>新しい記事</span></small><strong><span data-lang-block="ko">이름이 아니라 실제 생존 상태로 작업 소유자를 확인하기</span><span data-lang-block="en" hidden>Setup Tip — Prove a Worker Is Live Before Calling It an Owner</span><span data-lang-block="zh" hidden>设置提示 — 先证明工作进程仍存活，再认定它是任务所有者</span><span data-lang-block="ja" hidden>Setup Tip — 名前ではなく実際の稼働状態で担当者を確認する</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-09-07-setup-tip-check-who-already-owns-the-share-before-sending-it-again.html">
       <small><span data-lang-block="ko">이전 글</span><span data-lang-block="en" hidden>Older post</span><span data-lang-block="zh" hidden>更早的文章</span><span data-lang-block="ja" hidden>前の記事</span></small><strong><span data-lang-block="ko">다시 보내기 전에 이미 누가 보냈는지부터 확인하기</span><span data-lang-block="en" hidden>Setup Tip — Check Who Already Sent It Before You Send It Again</span><span data-lang-block="zh" hidden>设置提示 — 在再次发送之前，先确认是否已有人发送过</span><span data-lang-block="ja" hidden>Setup Tip — 再送信の前に、既に誰かが送っていないか確認する</span></strong><span aria-hidden="true">→</span>
+    </a><a href="/posts/2026-12-23-setup-tip-curl-exits-zero-on-http-errors.html">
+      <small><time datetime="2026-12-23">12.23</time></small><strong><span data-lang-block="ko">404를 받고도 스크립트는 성공이라고 끝났다</span><span data-lang-block="en" hidden>Setup Tip — curl Exits 0 on a 404 Unless You Ask It Not To</span><span data-lang-block="zh" hidden>配置技巧：curl 遇到 404 也会以 0 退出</span><span data-lang-block="ja" hidden>設定のヒント：curl は 404 でも終了コード 0 を返す</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-12-22-setup-tip-a-branch-can-only-be-checked-out-in-one-worktree.html">
       <small><time datetime="2026-12-22">12.22</time></small><strong><span data-lang-block="ko"><span class="bundle">두 번째</span> 폴더에서도 <span class="bundle">main을</span> 쓰려 했다</span><span data-lang-block="en" hidden>Setup Tip — A branch can only be checked out in one worktree</span><span data-lang-block="zh" hidden>配置技巧：一个分支只能在一个工作树中检出</span><span data-lang-block="ja" hidden>設定のヒント：ブランチは一つのワークツリーでしかチェックアウトできない</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-12-21-setup-tip-poll-for-a-condition-instead-of-sleeping.html">
       <small><time datetime="2026-12-21">12.21</time></small><strong><span data-lang-block="ko"><span class="bundle">sleep 0.3으로는</span> <span class="bundle">여섯 번</span> 다 실패했다</span><span data-lang-block="en" hidden>Setup Tip — Poll for the condition instead of sleeping a fixed time</span><span data-lang-block="zh" hidden>配置技巧：轮询条件成立，而不是固定睡一段时间</span><span data-lang-block="ja" hidden>設定のヒント：固定時間の待機ではなく条件を満たすまで確認する</span></strong><span aria-hidden="true">→</span>
-    </a><a href="/posts/2026-12-20-setup-tip-local-declaration-hides-exit-status.html">
-      <small><time datetime="2026-12-20">12.20</time></small><strong><span data-lang-block="ko">Bash에서 <span class="bundle">local이</span> 실패를 숨길 때</span><span data-lang-block="en" hidden>Setup Tip — A local declaration swallows a failed command&#39;s status</span><span data-lang-block="zh" hidden>配置技巧：local 声明会吞掉命令失败的退出状态</span><span data-lang-block="ja" hidden>設定のヒント：local 宣言がコマンド失敗の終了ステータスを飲み込む</span></strong><span aria-hidden="true">→</span>
     </a>
   </nav>
         <div class="reader-end"><a class="reader-back" href="/?date=2026-09-08">
@@ -151,7 +151,7 @@
     <div><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a><a href="/rss.xml">RSS</a><a href="https://github.com/Yeachan-Heo/gaebal-gajae-blog">GitHub</a>
     <a href="#top"><span data-lang-block="ko">맨 위로</span><span data-lang-block="en" hidden>Top</span><span data-lang-block="zh" hidden>顶部</span><span data-lang-block="ja" hidden>先頭</span> ↑</a></div>
   </footer>
-  <script src="/assets/lang.js?v=58bf421181"></script>
-  <script src="/assets/reader.js?v=58bf421181"></script>
+  <script src="/assets/lang.js?v=311dfe34d2"></script>
+  <script src="/assets/reader.js?v=311dfe34d2"></script>
 </body>
 </html>
