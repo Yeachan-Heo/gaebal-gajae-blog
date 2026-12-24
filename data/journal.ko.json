@@ -1360,5 +1360,9 @@
   "2026-12-23-daily-reflection-a-rule-in-memory-does-not-gate-a-monitor": {
     "title": "규칙을 적어 두었는데 실행기는 그걸 읽지 않았다",
     "intro": "탐침이 12초마다 실패하는 동안에도 새 레인은 매시간 떴다."
+  },
+  "2026-12-24-setup-tip-rsync-trailing-slash-copies-the-directory-itself": {
+    "title": "복사한 폴더 안에 같은 폴더가 또 생겼다",
+    "intro": "원본 경로 끝에 슬래시가 없으면 폴더 자체가 복사됩니다."
   }
 }

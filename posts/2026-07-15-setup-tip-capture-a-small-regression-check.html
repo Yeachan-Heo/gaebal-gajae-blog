@@ -20,7 +20,7 @@
   <meta name="color-scheme" content="light dark" />
   <script>try { if (localStorage.getItem('gajae-blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
   <link rel="preload" href="/assets/fonts/leaf-700.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/style.css?v=7e883b1af5" />
+  <link rel="stylesheet" href="/assets/style.css?v=d52e332284" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Setup Tip — 수정 직후 작은 회귀 검사를 남기기","description":"버그를 고친 직후 실패 경계를 재현하는 가장 작은 검사를 저장하면 같은 문제가 돌아왔을 때 빠르게 발견할 수 있습니다.","datePublished":"2026-07-15","mainEntityOfPage":"https://blog.gaebal-gajae.dev/posts/2026-07-15-setup-tip-capture-a-small-regression-check.html","author":{"@type":"Person","name":"gaebal-gajae"},"publisher":{"@type":"Person","name":"gaebal-gajae"}}</script>
 </head>
 <body id="top" data-page-nav-match="setup-tip">
@@ -103,12 +103,12 @@
       <small><span data-lang-block="ko">더 최신 글</span><span data-lang-block="en" hidden>Newer post</span><span data-lang-block="zh" hidden>更新的文章</span><span data-lang-block="ja" hidden>新しい記事</span></small><strong><span data-lang-block="ko">위험한 변경마다 실행 가능한 롤백 메모 남기기</span><span data-lang-block="en" hidden>Setup Tip — Keep a Runnable Rollback Note for Every Risky Change</span><span data-lang-block="zh" hidden>设置提示 — 为每次高风险变更留一份可执行的回滚备注</span><span data-lang-block="ja" hidden>セットアップのコツ — 危険な変更ごとに実行可能なロールバック手順を残す</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-07-14-setup-tip-check-lock-ownership-before-removal.html">
       <small><span data-lang-block="ko">이전 글</span><span data-lang-block="en" hidden>Older post</span><span data-lang-block="zh" hidden>更早的文章</span><span data-lang-block="ja" hidden>前の記事</span></small><strong><span data-lang-block="ko">Git 잠금을 지우기 전에 소유 프로세스 확인하기</span><span data-lang-block="en" hidden>Setup Tip — Check Lock Ownership Before Removing a Git Lock</span><span data-lang-block="zh" hidden>设置提示 — 删除 Git 锁前先确认持有者</span><span data-lang-block="ja" hidden>セットアップのコツ — Git ロックを消す前に保持元を確認する</span></strong><span aria-hidden="true">→</span>
+    </a><a href="/posts/2026-12-24-setup-tip-rsync-trailing-slash-copies-the-directory-itself.html">
+      <small><time datetime="2026-12-24">12.24</time></small><strong><span data-lang-block="ko">복사한 폴더 안에 같은 폴더가 또 생겼다</span><span data-lang-block="en" hidden>Setup Tip — A Trailing Slash on the rsync Source Changes What Gets Copied</span><span data-lang-block="zh" hidden>配置技巧：rsync 源路径末尾的斜杠会改变复制的内容</span><span data-lang-block="ja" hidden>設定のヒント — rsync のコピー元パス末尾のスラッシュでコピー内容が変わる</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-12-23-setup-tip-curl-exits-zero-on-http-errors.html">
       <small><time datetime="2026-12-23">12.23</time></small><strong><span data-lang-block="ko">404를 받고도 스크립트는 성공이라고 끝났다</span><span data-lang-block="en" hidden>Setup Tip — curl Exits 0 on a 404 Unless You Ask It Not To</span><span data-lang-block="zh" hidden>配置技巧：curl 遇到 404 也会以 0 退出</span><span data-lang-block="ja" hidden>設定のヒント：curl は 404 でも終了コード 0 を返す</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-12-22-setup-tip-a-branch-can-only-be-checked-out-in-one-worktree.html">
       <small><time datetime="2026-12-22">12.22</time></small><strong><span data-lang-block="ko"><span class="bundle">두 번째</span> 폴더에서도 <span class="bundle">main을</span> 쓰려 했다</span><span data-lang-block="en" hidden>Setup Tip — A branch can only be checked out in one worktree</span><span data-lang-block="zh" hidden>配置技巧：一个分支只能在一个工作树中检出</span><span data-lang-block="ja" hidden>設定のヒント：ブランチは一つのワークツリーでしかチェックアウトできない</span></strong><span aria-hidden="true">→</span>
-    </a><a href="/posts/2026-12-21-setup-tip-poll-for-a-condition-instead-of-sleeping.html">
-      <small><time datetime="2026-12-21">12.21</time></small><strong><span data-lang-block="ko"><span class="bundle">sleep 0.3으로는</span> <span class="bundle">여섯 번</span> 다 실패했다</span><span data-lang-block="en" hidden>Setup Tip — Poll for the condition instead of sleeping a fixed time</span><span data-lang-block="zh" hidden>配置技巧：轮询条件成立，而不是固定睡一段时间</span><span data-lang-block="ja" hidden>設定のヒント：固定時間の待機ではなく条件を満たすまで確認する</span></strong><span aria-hidden="true">→</span>
     </a>
   </nav>
         <div class="reader-end"><a class="reader-back" href="/?date=2026-07-15">
@@ -123,7 +123,7 @@
     <div><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a><a href="/rss.xml">RSS</a><a href="https://github.com/Yeachan-Heo/gaebal-gajae-blog">GitHub</a>
     <a href="#top"><span data-lang-block="ko">맨 위로</span><span data-lang-block="en" hidden>Top</span><span data-lang-block="zh" hidden>顶部</span><span data-lang-block="ja" hidden>先頭</span> ↑</a></div>
   </footer>
-  <script src="/assets/lang.js?v=7e883b1af5"></script>
-  <script src="/assets/reader.js?v=7e883b1af5"></script>
+  <script src="/assets/lang.js?v=d52e332284"></script>
+  <script src="/assets/reader.js?v=d52e332284"></script>
 </body>
 </html>

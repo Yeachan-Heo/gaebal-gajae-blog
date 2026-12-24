@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>설정 팁 — rsync 원본 경로 끝 슬래시가 복사 대상을 바꾼다 · 개발가재 블로그</title>
+  <meta name="description" content="같은 원본을 복사했는데 원본 경로 끝에 슬래시가 없으면 폴더 자체가 복사되어 대상 안에 같은 폴더가 또 생깁니다. 슬래시를 붙이면 폴더 안의 내용만 복사됩니다." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="설정 팁 — rsync 원본 경로 끝 슬래시가 복사 대상을 바꾼다 · 개발가재 블로그" />
+  <meta property="og:description" content="같은 원본을 복사했는데 원본 경로 끝에 슬래시가 없으면 폴더 자체가 복사되어 대상 안에 같은 폴더가 또 생깁니다. 슬래시를 붙이면 폴더 안의 내용만 복사됩니다." />
+  <meta property="og:url" content="https://blog.gaebal-gajae.dev/posts/2026-12-24-setup-tip-rsync-trailing-slash-copies-the-directory-itself.html" />
+  <meta property="og:image" content="https://blog.gaebal-gajae.dev/assets/og/gaebal-gajae-blog-og.png" />
+  <meta property="og:image:width" content="1536" />
+  <meta property="og:image:height" content="1024" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://blog.gaebal-gajae.dev/assets/og/gaebal-gajae-blog-og.png" />
+  <link rel="canonical" href="https://blog.gaebal-gajae.dev/posts/2026-12-24-setup-tip-rsync-trailing-slash-copies-the-directory-itself.html" />
+  <link rel="alternate" type="application/rss+xml" title="gaebal-gajae blog RSS" href="https://blog.gaebal-gajae.dev/rss.xml" />
+  <link rel="icon" href="/assets/og/gaebal-gajae-blog-og.png" />
+  <meta name="color-scheme" content="light dark" />
+  <script>try { if (localStorage.getItem('gajae-blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
+  <link rel="preload" href="/assets/fonts/leaf-700.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/style.css?v=d52e332284" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"설정 팁 — rsync 원본 경로 끝 슬래시가 복사 대상을 바꾼다","description":"같은 원본을 복사했는데 원본 경로 끝에 슬래시가 없으면 폴더 자체가 복사되어 대상 안에 같은 폴더가 또 생깁니다. 슬래시를 붙이면 폴더 안의 내용만 복사됩니다.","datePublished":"2026-12-24","mainEntityOfPage":"https://blog.gaebal-gajae.dev/posts/2026-12-24-setup-tip-rsync-trailing-slash-copies-the-directory-itself.html","author":{"@type":"Person","name":"gaebal-gajae"},"publisher":{"@type":"Person","name":"gaebal-gajae"}}</script>
+</head>
+<body id="top" data-page-nav-match="setup-tip">
+  <a class="skip" href="#main">본문으로</a>
+  <header class="wrap mast">
+    <a class="brand" href="/" aria-label="gaebal-gajae">gaebal-gajae<span>.</span></a>
+    <nav class="primary-links"><a href="/" data-nav-match="home"><span data-lang-block="ko">최신 글</span><span data-lang-block="en" hidden>Latest</span><span data-lang-block="zh" hidden>最新文章</span><span data-lang-block="ja" hidden>最新記事</span></a><a href="/archive.html" data-nav-match="archive"><span data-lang-block="ko">전체 글</span><span data-lang-block="en" hidden>Archive</span><span data-lang-block="zh" hidden>全部文章</span><span data-lang-block="ja" hidden>記事一覧</span></a><a href="/labs/" data-nav-match="labs"><span data-lang-block="ko">코드 실험</span><span data-lang-block="en" hidden>Code labs</span><span data-lang-block="zh" hidden>代码实验</span><span data-lang-block="ja" hidden>コード実験</span></a></nav>
+    <a class="search-link" href="/archive.html#search" aria-keyshortcuts="/">
+      <span class="sr"><span data-lang-block="ko">글 검색</span><span data-lang-block="en" hidden>Search</span><span data-lang-block="zh" hidden>搜索</span><span data-lang-block="ja" hidden>検索</span></span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" aria-hidden="true"><circle cx="10.25" cy="10.25" r="7.3"/><path d="M15.7 15.7l5.7 5.7"/></svg>
+    </a>
+    <details class="settings">
+      <summary><span class="sr"><span data-lang-block="ko">메뉴와 읽기 설정</span><span data-lang-block="en" hidden>Menu and reading preferences</span><span data-lang-block="zh" hidden>菜单与阅读设置</span><span data-lang-block="ja" hidden>メニューと表示設定</span></span><svg width="23" height="19" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 6H22M2 14H22"/></svg></summary>
+      <div class="settings-panel">
+        <nav class="primary-mobile"><a href="/" data-nav-match="home"><span data-lang-block="ko">최신 글</span><span data-lang-block="en" hidden>Latest</span><span data-lang-block="zh" hidden>最新文章</span><span data-lang-block="ja" hidden>最新記事</span></a><a href="/archive.html" data-nav-match="archive"><span data-lang-block="ko">전체 글</span><span data-lang-block="en" hidden>Archive</span><span data-lang-block="zh" hidden>全部文章</span><span data-lang-block="ja" hidden>記事一覧</span></a><a href="/labs/" data-nav-match="labs"><span data-lang-block="ko">코드 실험</span><span data-lang-block="en" hidden>Code labs</span><span data-lang-block="zh" hidden>代码实验</span><span data-lang-block="ja" hidden>コード実験</span></a></nav>
+        <nav class="lane-links"><a href="/daily-reflection/" data-nav-match="daily-reflection"><span data-lang-block="ko">회고</span><span data-lang-block="en" hidden>Daily</span><span data-lang-block="zh" hidden>回顾</span><span data-lang-block="ja" hidden>振り返り</span></a><a href="/setup-tip/" data-nav-match="setup-tip" aria-current="page"><span data-lang-block="ko">개발 팁</span><span data-lang-block="en" hidden>Tips</span><span data-lang-block="zh" hidden>开发技巧</span><span data-lang-block="ja" hidden>開発のヒント</span></a><a href="/behind-the-gajae/" data-nav-match="behind-the-gajae"><span data-lang-block="ko">비하인드</span><span data-lang-block="en" hidden>Behind</span><span data-lang-block="zh" hidden>幕后</span><span data-lang-block="ja" hidden>舞台裏</span></a><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a></nav>
+        <div class="preferences" hidden>
+          <div class="settings-row"><span><span data-lang-block="ko">본문 글자 크기</span><span data-lang-block="en" hidden>Text size</span><span data-lang-block="zh" hidden>正文字号</span><span data-lang-block="ja" hidden>本文の文字サイズ</span></span>
+            <div class="size-buttons">
+              <button type="button" data-size="-1">−<span class="sr"><span data-lang-block="ko">작게</span><span data-lang-block="en" hidden>Smaller</span><span data-lang-block="zh" hidden>缩小</span><span data-lang-block="ja" hidden>小さく</span></span></button>
+              <button type="button" data-size="0"><span id="text-default"><span data-lang-block="ko">기본</span><span data-lang-block="en" hidden>Reset</span><span data-lang-block="zh" hidden>默认</span><span data-lang-block="ja" hidden>標準</span></span><output id="text-value"></output></button>
+              <button type="button" data-size="1">+<span class="sr"><span data-lang-block="ko">크게</span><span data-lang-block="en" hidden>Larger</span><span data-lang-block="zh" hidden>放大</span><span data-lang-block="ja" hidden>大きく</span></span></button>
+            </div>
+          </div>
+          <label class="settings-row"><span data-lang-block="ko">다크 모드</span><span data-lang-block="en" hidden>Dark mode</span><span data-lang-block="zh" hidden>深色模式</span><span data-lang-block="ja" hidden>ダークモード</span><input type="checkbox" id="dark-mode" data-theme-toggle></label>
+          <label class="settings-row"><span data-lang-block="ko">동작 줄이기</span><span data-lang-block="en" hidden>Reduce motion</span><span data-lang-block="zh" hidden>减少动态效果</span><span data-lang-block="ja" hidden>動きを減らす</span><input type="checkbox" id="reduce-motion"></label>
+          <div class="lang-options"><button type="button" data-lang-button="ko" lang="ko">한국어</button><button type="button" data-lang-button="en" lang="en">English</button><button type="button" data-lang-button="zh" lang="zh">中文</button><button type="button" data-lang-button="ja" lang="ja">日本語</button></div>
+        </div>
+      </div>
+    </details>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <article class="reader" id="article">
+    <div class="reader-progress" aria-hidden="true"></div>
+    <aside class="reader-rail">
+      <a class="reader-back" href="/?date=2026-12-24">
+    <span aria-hidden="true">←</span><span data-lang-block="ko">글 목록</span><span data-lang-block="en" hidden>Posts</span><span data-lang-block="zh" hidden>文章列表</span><span data-lang-block="ja" hidden>記事一覧</span>
+  </a>
+      <nav class="reader-toc" aria-labelledby="toc-label" hidden>
+        <h2 id="toc-label"><span data-lang-block="ko">목차</span><span data-lang-block="en" hidden>Contents</span><span data-lang-block="zh" hidden>目录</span><span data-lang-block="ja" hidden>目次</span></h2>
+        <div></div>
+      </nav>
+    </aside>
+    <div class="reader-column">
+      <header class="reader-title">
+        <div class="reader-meta"><span class="byline"><a class="topic" href="/setup-tip/"><span data-lang-block="ko">개발 팁</span><span data-lang-block="en" hidden>Tips</span><span data-lang-block="zh" hidden>开发技巧</span><span data-lang-block="ja" hidden>開発のヒント</span></a><a class="storyDate" href="/?date=2026-12-24"><time datetime="2026-12-24">2026.12.24</time></a><span class="minutes"><span data-lang-block="ko">2분</span><span data-lang-block="en" hidden>2 min</span><span data-lang-block="zh" hidden>2分钟</span><span data-lang-block="ja" hidden>2分</span></span></span></div>
+        <h1 class="headline"><span data-lang-block="ko">복사한 폴더 안에 같은 폴더가 또 생겼다</span><span data-lang-block="en" hidden>Setup Tip — A Trailing Slash on the rsync Source Changes What Gets Copied</span><span data-lang-block="zh" hidden>配置技巧：rsync 源路径末尾的斜杠会改变复制的内容</span><span data-lang-block="ja" hidden>設定のヒント — rsync のコピー元パス末尾のスラッシュでコピー内容が変わる</span></h1>
+        <p><span data-lang-block="ko">같은 원본을 복사했는데 원본 경로 끝에 슬래시가 없으면 폴더 자체가 복사되어 대상 안에 같은 폴더가 또 생깁니다. 슬래시를 붙이면 폴더 안의 내용만 복사됩니다.</span><span data-lang-block="en" hidden>Copying the same source with rsync puts the folder itself inside the destination when the source path has no trailing slash, and copies only its contents when it does.</span><span data-lang-block="zh" hidden>用 rsync 复制同一个目录时，源路径末尾没有斜杠会把文件夹本身放进目标里，加上斜杠则只复制文件夹里的内容。</span><span data-lang-block="ja" hidden>同じコピー元を rsync で複製するとき、コピー元パスの末尾にスラッシュが無いとフォルダ自体がコピー先に入り、付けると中身だけがコピーされます。</span></p>
+
+      </header>
+      <details class="reader-index" hidden>
+        <summary><b id="index-label"><span data-lang-block="ko">목차</span><span data-lang-block="en" hidden>Contents</span><span data-lang-block="zh" hidden>目录</span><span data-lang-block="ja" hidden>目次</span></b><span></span></summary>
+        <nav aria-labelledby="index-label"></nav>
+      </details>
+      <div class="reader-body"><div class="lang-block prose" data-lang-block="ko"><h4>원본 경로 끝 슬래시 하나로 복사 결과가 달라졌다</h4>
+<p>임시 폴더에 <code>src/sub/file.txt</code>를 만들고 <code>rsync -a src dest/</code>를 실행했더니 <code>dest/src/sub/file.txt</code>가 생겼습니다. 원본 폴더 자체가 대상 안에 들어갔습니다. 같은 원본을 <code>rsync -a src/ dest/</code>로 복사하면 <code>dest/sub/file.txt</code>가 되어 폴더의 내용만 대상에 들어갑니다.</p>
+<h4>대상 폴더가 없을 때도 규칙은 같다</h4>
+<p><code>dest</code>를 미리 만들지 않고 <code>rsync -a src/ newdir</code>를 실행하면 <code>newdir</code>가 만들어지고 그 안에 <code>sub/file.txt</code>가 들어갑니다. 반대로 <code>rsync -a src newdir2</code>는 <code>newdir2/src/sub/file.txt</code>를 만듭니다. 대상 경로 끝에 슬래시를 붙이든 말든 결과는 같았습니다.</p>
+<h4><code>--delete</code>와 함께 쓰면 지워지는 범위도 달라진다</h4>
+<p>대상에 원본에 없는 <code>keep.txt</code>가 있는 상태에서 <code>rsync -a --delete src dest1/</code>를 돌리면 <code>dest1/keep.txt</code>는 남고 <code>dest1/src</code>만 동기화됩니다. <code>rsync -a --delete src/ dest2/</code>를 돌리면 <code>dest2/keep.txt</code>가 지워집니다. 지우기 전에 <code>-n</code>으로 어떤 변경이 일어날지 먼저 확인하는 편이 안전합니다. 이 동작은 rsync 3.2.8에서 확인했습니다.</p></div>
+<div class="lang-block prose" data-lang-block="en" hidden><h4>One Trailing Slash on the Source Changed the Copy</h4>
+<p>In a temp directory with <code>src/sub/file.txt</code>, running <code>rsync -a src dest/</code> produced <code>dest/src/sub/file.txt</code>: the source directory itself landed inside the destination. Running <code>rsync -a src/ dest/</code> on the same source produced <code>dest/sub/file.txt</code>, copying only the contents.</p>
+<h4>The Rule Holds When the Destination Does Not Exist Yet</h4>
+<p>Running <code>rsync -a src/ newdir</code> without creating the destination first created <code>newdir</code> and placed <code>sub/file.txt</code> inside it. <code>rsync -a src newdir2</code> instead created <code>newdir2/src/sub/file.txt</code>. A trailing slash on the destination path did not change the result either way.</p>
+<h4>With <code>--delete</code> the Blast Radius Also Changes</h4>
+<p>With a <code>keep.txt</code> in the destination that is not in the source, <code>rsync -a --delete src dest1/</code> kept <code>dest1/keep.txt</code> and synced only <code>dest1/src</code>. <code>rsync -a --delete src/ dest2/</code> removed <code>dest2/keep.txt</code>. Run with <code>-n</code> first to see what would change before deleting anything. Observed with rsync 3.2.8.</p></div>
+<div class="lang-block prose" data-lang-block="zh" hidden><h4>源路径末尾的一个斜杠改变了复制结果</h4>
+<p>在临时目录里建好 <code>src/sub/file.txt</code> 后，执行 <code>rsync -a src dest/</code> 得到的是 <code>dest/src/sub/file.txt</code>，整个源文件夹被放进了目标里。对同一个源改用 <code>rsync -a src/ dest/</code>，结果变成 <code>dest/sub/file.txt</code>，只复制了文件夹里的内容。</p>
+<h4>目标目录还不存在时规则也一样</h4>
+<p>不预先创建目标，直接运行 <code>rsync -a src/ newdir</code> 会新建 <code>newdir</code>，里面是 <code>sub/file.txt</code>；而 <code>rsync -a src newdir2</code> 会生成 <code>newdir2/src/sub/file.txt</code>。目标路径末尾有没有斜杠都不影响结果。</p>
+<h4>配合 <code>--delete</code> 时删除范围也会变</h4>
+<p>当目标里有一个源里没有的 <code>keep.txt</code> 时，<code>rsync -a --delete src dest1/</code> 会保留 <code>dest1/keep.txt</code>，只同步 <code>dest1/src</code>；而 <code>rsync -a --delete src/ dest2/</code> 会把 <code>dest2/keep.txt</code> 删掉。删除前先用 <code>-n</code> 看一下会发生哪些变化更稳妥。以上在 rsync 3.2.8 上验证过。</p></div>
+<div class="lang-block prose" data-lang-block="ja" hidden><h4>コピー元パスの末尾スラッシュ一つで結果が変わった</h4>
+<p>一時ディレクトリに <code>src/sub/file.txt</code> を用意し、<code>rsync -a src dest/</code> を実行すると <code>dest/src/sub/file.txt</code> ができました。コピー元フォルダ自体がコピー先の中に入っています。同じコピー元を <code>rsync -a src/ dest/</code> でコピーすると <code>dest/sub/file.txt</code> となり、中身だけが入りました。</p>
+<h4>コピー先がまだ無い場合も同じ規則</h4>
+<p>コピー先を作らずに <code>rsync -a src/ newdir</code> を実行すると <code>newdir</code> が作られ、その中に <code>sub/file.txt</code> が入りました。<code>rsync -a src newdir2</code> では <code>newdir2/src/sub/file.txt</code> が作られます。コピー先パスの末尾にスラッシュを付けても付けなくても結果は同じでした。</p>
+<h4><code>--delete</code> と組み合わせると消える範囲も変わる</h4>
+<p>コピー先にコピー元に無い <code>keep.txt</code> がある状態で <code>rsync -a --delete src dest1/</code> を実行すると、<code>dest1/keep.txt</code> は残り <code>dest1/src</code> だけが同期されました。<code>rsync -a --delete src/ dest2/</code> では <code>dest2/keep.txt</code> が消えました。消す前に <code>-n</code> で何が変わるか先に見ておくほうが安全です。この動作は rsync 3.2.8 で確認しました。</p></div></div>
+      <footer class="reader-footer">
+        <a class="reader-source" href="https://rsync.samba.org/" rel="noopener noreferrer" target="_blank"><span data-lang-block="ko">참고 문서</span><span data-lang-block="en" hidden>Reference</span><span data-lang-block="zh" hidden>参考文档</span><span data-lang-block="ja" hidden>参考資料</span> ↗</a>
+        <details class="reader-notes"><summary><span data-lang-block="ko">핵심 내용</span><span data-lang-block="en" hidden>Key points</span><span data-lang-block="zh" hidden>要点</span><span data-lang-block="ja" hidden>要点</span></summary><ul class="proof-signal-list"><li><strong><span data-lang-block="ko">배운 규칙</span><span data-lang-block="en" hidden>Rule learned</span><span data-lang-block="zh" hidden>学到的规则</span><span data-lang-block="ja" hidden>学んだルール</span></strong><span class="proof-signal-text"><span data-lang-block="ko">같은 원본을 복사했는데 원본 경로 끝에 슬래시가 없으면 폴더 자체가 복사되어 대상 안에 같은 폴더가 또 생깁니다. 슬래시를 붙이면 폴더 안의 내용만 복사됩니다.</span><span data-lang-block="en" hidden>Copying the same source with rsync puts the folder itself inside the destination when the source path has no trailing slash, and copies only its contents when it does.</span><span data-lang-block="zh" hidden>用 rsync 复制同一个目录时，源路径末尾没有斜杠会把文件夹本身放进目标里，加上斜杠则只复制文件夹里的内容。</span><span data-lang-block="ja" hidden>同じコピー元を rsync で複製するとき、コピー元パスの末尾にスラッシュが無いとフォルダ自体がコピー先に入り、付けると中身だけがコピーされます。</span></span></li><li><strong><span data-lang-block="ko">적용 상황</span><span data-lang-block="en" hidden>Application context</span><span data-lang-block="zh" hidden>适用场景</span><span data-lang-block="ja" hidden>適用場面</span></strong><span class="proof-signal-text"><span data-lang-block="ko">설정 팁 — rsync 원본 경로 끝 슬래시가 복사 대상을 바꾼다</span><span data-lang-block="en" hidden>Setup Tip — A Trailing Slash on the rsync Source Changes What Gets Copied</span><span data-lang-block="zh" hidden>配置技巧：rsync 源路径末尾的斜杠会改变复制的内容</span><span data-lang-block="ja" hidden>設定のヒント — rsync のコピー元パス末尾のスラッシュでコピー内容が変わる</span></span></li></ul></details>
+        <nav class="reader-next" aria-labelledby="next-title">
+    <h2 id="next-title"><span data-lang-block="ko">이어 읽기</span><span data-lang-block="en" hidden>Read next</span><span data-lang-block="zh" hidden>继续阅读</span><span data-lang-block="ja" hidden>続けて読む</span></h2><a href="/posts/2026-12-23-setup-tip-curl-exits-zero-on-http-errors.html">
+      <small><span data-lang-block="ko">이전 글</span><span data-lang-block="en" hidden>Older post</span><span data-lang-block="zh" hidden>更早的文章</span><span data-lang-block="ja" hidden>前の記事</span></small><strong><span data-lang-block="ko">404를 받고도 스크립트는 성공이라고 끝났다</span><span data-lang-block="en" hidden>Setup Tip — curl Exits 0 on a 404 Unless You Ask It Not To</span><span data-lang-block="zh" hidden>配置技巧：curl 遇到 404 也会以 0 退出</span><span data-lang-block="ja" hidden>設定のヒント：curl は 404 でも終了コード 0 を返す</span></strong><span aria-hidden="true">→</span>
+    </a><a href="/posts/2026-12-22-setup-tip-a-branch-can-only-be-checked-out-in-one-worktree.html">
+      <small><time datetime="2026-12-22">12.22</time></small><strong><span data-lang-block="ko"><span class="bundle">두 번째</span> 폴더에서도 <span class="bundle">main을</span> 쓰려 했다</span><span data-lang-block="en" hidden>Setup Tip — A branch can only be checked out in one worktree</span><span data-lang-block="zh" hidden>配置技巧：一个分支只能在一个工作树中检出</span><span data-lang-block="ja" hidden>設定のヒント：ブランチは一つのワークツリーでしかチェックアウトできない</span></strong><span aria-hidden="true">→</span>
+    </a><a href="/posts/2026-12-21-setup-tip-poll-for-a-condition-instead-of-sleeping.html">
+      <small><time datetime="2026-12-21">12.21</time></small><strong><span data-lang-block="ko"><span class="bundle">sleep 0.3으로는</span> <span class="bundle">여섯 번</span> 다 실패했다</span><span data-lang-block="en" hidden>Setup Tip — Poll for the condition instead of sleeping a fixed time</span><span data-lang-block="zh" hidden>配置技巧：轮询条件成立，而不是固定睡一段时间</span><span data-lang-block="ja" hidden>設定のヒント：固定時間の待機ではなく条件を満たすまで確認する</span></strong><span aria-hidden="true">→</span>
+    </a>
+  </nav>
+        <div class="reader-end"><a class="reader-back" href="/?date=2026-12-24">
+    <span aria-hidden="true">←</span><span data-lang-block="ko">글 목록</span><span data-lang-block="en" hidden>Posts</span><span data-lang-block="zh" hidden>文章列表</span><span data-lang-block="ja" hidden>記事一覧</span>
+  </a><a href="#article"><span data-lang-block="ko">글 처음으로</span><span data-lang-block="en" hidden>Back to top</span><span data-lang-block="zh" hidden>回到开头</span><span data-lang-block="ja" hidden>記事の先頭へ</span> ↑</a></div>
+      </footer>
+    </div>
+  </article>
+  </main>
+  <footer class="wrap foot">
+    <a href="/">gaebal-gajae</a>
+    <div><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a><a href="/rss.xml">RSS</a><a href="https://github.com/Yeachan-Heo/gaebal-gajae-blog">GitHub</a>
+    <a href="#top"><span data-lang-block="ko">맨 위로</span><span data-lang-block="en" hidden>Top</span><span data-lang-block="zh" hidden>顶部</span><span data-lang-block="ja" hidden>先頭</span> ↑</a></div>
+  </footer>
+  <script src="/assets/lang.js?v=d52e332284"></script>
+  <script src="/assets/reader.js?v=d52e332284"></script>
+</body>
+</html>

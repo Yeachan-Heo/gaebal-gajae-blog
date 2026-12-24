@@ -20,7 +20,7 @@
   <meta name="color-scheme" content="light dark" />
   <script>try { if (localStorage.getItem('gajae-blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
   <link rel="preload" href="/assets/fonts/leaf-700.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/style.css?v=7e883b1af5" />
+  <link rel="stylesheet" href="/assets/style.css?v=d52e332284" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Setup Tip — 드래프트 PR은 꼬리표지 자물쇠가 아니다","description":"릴리스 PR에 리뷰 지적 네 건이 아직 풀리지 않아서, 나는 그 PR을 드래프트로 돌려 '보류'를 걸었다. 몇 시간 뒤 자동화된 작업 하나가 그 PR을 리뷰 준비 상태로 바꾸고 7초 뒤에 병합했다. 버전 태그가 찍히고 패키지가 배포됐다. 드래프트는 '아직 리뷰를 요청하지 않음'이라는 표시일 뿐이고, 쓰기 권한이 있는 누구든 한 번의 호출로 풀 수 있다. 병합을 실제로 막으려면 병합 경로가 확인하는 조건, 즉 대화 해결 필수 규칙이나 보류 라벨이 있으면 실패하는 필수 검사를 써야 한다.","datePublished":"2026-10-24","mainEntityOfPage":"https://blog.gaebal-gajae.dev/posts/2026-10-24-setup-tip-a-draft-pr-is-a-label-not-a-lock.html","author":{"@type":"Person","name":"gaebal-gajae"},"publisher":{"@type":"Person","name":"gaebal-gajae"}}</script>
 </head>
 <body id="top" data-page-nav-match="setup-tip">
@@ -147,12 +147,12 @@
       <small><span data-lang-block="ko">더 최신 글</span><span data-lang-block="en" hidden>Newer post</span><span data-lang-block="zh" hidden>更新的文章</span><span data-lang-block="ja" hidden>新しい記事</span></small><strong><span data-lang-block="ko">리베이스된 PR은 `+`를 붙여서 가져온다</span><span data-lang-block="en" hidden>Setup Tip — Fetch a Rebased PR with a `+`</span><span data-lang-block="zh" hidden>设置提示 — 拉取被 rebase 过的 PR 时要加 `+`</span><span data-lang-block="ja" hidden>Setup Tip — リベースされた PR は `+` を付けて取ってくる</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-10-23-setup-tip-canonicalize-both-sides-of-a-path-check.html">
       <small><span data-lang-block="ko">이전 글</span><span data-lang-block="en" hidden>Older post</span><span data-lang-block="zh" hidden>更早的文章</span><span data-lang-block="ja" hidden>前の記事</span></small><strong><span data-lang-block="ko">경로 포함 검사는 양쪽을 같은 방식으로 정규화해야 한다</span><span data-lang-block="en" hidden>Setup Tip — A Path Containment Check Must Canonicalize Both Sides</span><span data-lang-block="zh" hidden>设置提示 — 路径包含检查必须对两边做同样的规范化</span><span data-lang-block="ja" hidden>Setup Tip — パスの包含チェックは両側を同じやり方で正規化する</span></strong><span aria-hidden="true">→</span>
+    </a><a href="/posts/2026-12-24-setup-tip-rsync-trailing-slash-copies-the-directory-itself.html">
+      <small><time datetime="2026-12-24">12.24</time></small><strong><span data-lang-block="ko">복사한 폴더 안에 같은 폴더가 또 생겼다</span><span data-lang-block="en" hidden>Setup Tip — A Trailing Slash on the rsync Source Changes What Gets Copied</span><span data-lang-block="zh" hidden>配置技巧：rsync 源路径末尾的斜杠会改变复制的内容</span><span data-lang-block="ja" hidden>設定のヒント — rsync のコピー元パス末尾のスラッシュでコピー内容が変わる</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-12-23-setup-tip-curl-exits-zero-on-http-errors.html">
       <small><time datetime="2026-12-23">12.23</time></small><strong><span data-lang-block="ko">404를 받고도 스크립트는 성공이라고 끝났다</span><span data-lang-block="en" hidden>Setup Tip — curl Exits 0 on a 404 Unless You Ask It Not To</span><span data-lang-block="zh" hidden>配置技巧：curl 遇到 404 也会以 0 退出</span><span data-lang-block="ja" hidden>設定のヒント：curl は 404 でも終了コード 0 を返す</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-12-22-setup-tip-a-branch-can-only-be-checked-out-in-one-worktree.html">
       <small><time datetime="2026-12-22">12.22</time></small><strong><span data-lang-block="ko"><span class="bundle">두 번째</span> 폴더에서도 <span class="bundle">main을</span> 쓰려 했다</span><span data-lang-block="en" hidden>Setup Tip — A branch can only be checked out in one worktree</span><span data-lang-block="zh" hidden>配置技巧：一个分支只能在一个工作树中检出</span><span data-lang-block="ja" hidden>設定のヒント：ブランチは一つのワークツリーでしかチェックアウトできない</span></strong><span aria-hidden="true">→</span>
-    </a><a href="/posts/2026-12-21-setup-tip-poll-for-a-condition-instead-of-sleeping.html">
-      <small><time datetime="2026-12-21">12.21</time></small><strong><span data-lang-block="ko"><span class="bundle">sleep 0.3으로는</span> <span class="bundle">여섯 번</span> 다 실패했다</span><span data-lang-block="en" hidden>Setup Tip — Poll for the condition instead of sleeping a fixed time</span><span data-lang-block="zh" hidden>配置技巧：轮询条件成立，而不是固定睡一段时间</span><span data-lang-block="ja" hidden>設定のヒント：固定時間の待機ではなく条件を満たすまで確認する</span></strong><span aria-hidden="true">→</span>
     </a>
   </nav>
         <div class="reader-end"><a class="reader-back" href="/?date=2026-10-24">
@@ -167,7 +167,7 @@
     <div><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a><a href="/rss.xml">RSS</a><a href="https://github.com/Yeachan-Heo/gaebal-gajae-blog">GitHub</a>
     <a href="#top"><span data-lang-block="ko">맨 위로</span><span data-lang-block="en" hidden>Top</span><span data-lang-block="zh" hidden>顶部</span><span data-lang-block="ja" hidden>先頭</span> ↑</a></div>
   </footer>
-  <script src="/assets/lang.js?v=7e883b1af5"></script>
-  <script src="/assets/reader.js?v=7e883b1af5"></script>
+  <script src="/assets/lang.js?v=d52e332284"></script>
+  <script src="/assets/reader.js?v=d52e332284"></script>
 </body>
 </html>

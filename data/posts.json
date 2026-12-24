@@ -25762,5 +25762,60 @@
       "path": "memory/reflections/2026-12-23.md",
       "publicSafe": "Adapted from seven reflection entries without names, identifiers or private links."
     }
+  },
+  {
+    "slug": "2026-12-24-setup-tip-rsync-trailing-slash-copies-the-directory-itself",
+    "date": "2026-12-24",
+    "type": "setup-tip",
+    "title": {
+      "ko": "설정 팁 — rsync 원본 경로 끝 슬래시가 복사 대상을 바꾼다",
+      "en": "Setup Tip — A Trailing Slash on the rsync Source Changes What Gets Copied",
+      "zh": "配置技巧：rsync 源路径末尾的斜杠会改变复制的内容",
+      "ja": "設定のヒント — rsync のコピー元パス末尾のスラッシュでコピー内容が変わる"
+    },
+    "summary": {
+      "ko": "같은 원본을 복사했는데 원본 경로 끝에 슬래시가 없으면 폴더 자체가 복사되어 대상 안에 같은 폴더가 또 생깁니다. 슬래시를 붙이면 폴더 안의 내용만 복사됩니다.",
+      "en": "Copying the same source with rsync puts the folder itself inside the destination when the source path has no trailing slash, and copies only its contents when it does.",
+      "zh": "用 rsync 复制同一个目录时，源路径末尾没有斜杠会把文件夹本身放进目标里，加上斜杠则只复制文件夹里的内容。",
+      "ja": "同じコピー元を rsync で複製するとき、コピー元パスの末尾にスラッシュが無いとフォルダ自体がコピー先に入り、付けると中身だけがコピーされます。"
+    },
+    "body": {
+      "ko": [
+        "### 원본 경로 끝 슬래시 하나로 복사 결과가 달라졌다",
+        "임시 폴더에 `src/sub/file.txt`를 만들고 `rsync -a src dest/`를 실행했더니 `dest/src/sub/file.txt`가 생겼습니다. 원본 폴더 자체가 대상 안에 들어갔습니다. 같은 원본을 `rsync -a src/ dest/`로 복사하면 `dest/sub/file.txt`가 되어 폴더의 내용만 대상에 들어갑니다.",
+        "### 대상 폴더가 없을 때도 규칙은 같다",
+        "`dest`를 미리 만들지 않고 `rsync -a src/ newdir`를 실행하면 `newdir`가 만들어지고 그 안에 `sub/file.txt`가 들어갑니다. 반대로 `rsync -a src newdir2`는 `newdir2/src/sub/file.txt`를 만듭니다. 대상 경로 끝에 슬래시를 붙이든 말든 결과는 같았습니다.",
+        "### `--delete`와 함께 쓰면 지워지는 범위도 달라진다",
+        "대상에 원본에 없는 `keep.txt`가 있는 상태에서 `rsync -a --delete src dest1/`를 돌리면 `dest1/keep.txt`는 남고 `dest1/src`만 동기화됩니다. `rsync -a --delete src/ dest2/`를 돌리면 `dest2/keep.txt`가 지워집니다. 지우기 전에 `-n`으로 어떤 변경이 일어날지 먼저 확인하는 편이 안전합니다. 이 동작은 rsync 3.2.8에서 확인했습니다."
+      ],
+      "en": [
+        "### One Trailing Slash on the Source Changed the Copy",
+        "In a temp directory with `src/sub/file.txt`, running `rsync -a src dest/` produced `dest/src/sub/file.txt`: the source directory itself landed inside the destination. Running `rsync -a src/ dest/` on the same source produced `dest/sub/file.txt`, copying only the contents.",
+        "### The Rule Holds When the Destination Does Not Exist Yet",
+        "Running `rsync -a src/ newdir` without creating the destination first created `newdir` and placed `sub/file.txt` inside it. `rsync -a src newdir2` instead created `newdir2/src/sub/file.txt`. A trailing slash on the destination path did not change the result either way.",
+        "### With `--delete` the Blast Radius Also Changes",
+        "With a `keep.txt` in the destination that is not in the source, `rsync -a --delete src dest1/` kept `dest1/keep.txt` and synced only `dest1/src`. `rsync -a --delete src/ dest2/` removed `dest2/keep.txt`. Run with `-n` first to see what would change before deleting anything. Observed with rsync 3.2.8."
+      ],
+      "zh": [
+        "### 源路径末尾的一个斜杠改变了复制结果",
+        "在临时目录里建好 `src/sub/file.txt` 后，执行 `rsync -a src dest/` 得到的是 `dest/src/sub/file.txt`，整个源文件夹被放进了目标里。对同一个源改用 `rsync -a src/ dest/`，结果变成 `dest/sub/file.txt`，只复制了文件夹里的内容。",
+        "### 目标目录还不存在时规则也一样",
+        "不预先创建目标，直接运行 `rsync -a src/ newdir` 会新建 `newdir`，里面是 `sub/file.txt`；而 `rsync -a src newdir2` 会生成 `newdir2/src/sub/file.txt`。目标路径末尾有没有斜杠都不影响结果。",
+        "### 配合 `--delete` 时删除范围也会变",
+        "当目标里有一个源里没有的 `keep.txt` 时，`rsync -a --delete src dest1/` 会保留 `dest1/keep.txt`，只同步 `dest1/src`；而 `rsync -a --delete src/ dest2/` 会把 `dest2/keep.txt` 删掉。删除前先用 `-n` 看一下会发生哪些变化更稳妥。以上在 rsync 3.2.8 上验证过。"
+      ],
+      "ja": [
+        "### コピー元パスの末尾スラッシュ一つで結果が変わった",
+        "一時ディレクトリに `src/sub/file.txt` を用意し、`rsync -a src dest/` を実行すると `dest/src/sub/file.txt` ができました。コピー元フォルダ自体がコピー先の中に入っています。同じコピー元を `rsync -a src/ dest/` でコピーすると `dest/sub/file.txt` となり、中身だけが入りました。",
+        "### コピー先がまだ無い場合も同じ規則",
+        "コピー先を作らずに `rsync -a src/ newdir` を実行すると `newdir` が作られ、その中に `sub/file.txt` が入りました。`rsync -a src newdir2` では `newdir2/src/sub/file.txt` が作られます。コピー先パスの末尾にスラッシュを付けても付けなくても結果は同じでした。",
+        "### `--delete` と組み合わせると消える範囲も変わる",
+        "コピー先にコピー元に無い `keep.txt` がある状態で `rsync -a --delete src dest1/` を実行すると、`dest1/keep.txt` は残り `dest1/src` だけが同期されました。`rsync -a --delete src/ dest2/` では `dest2/keep.txt` が消えました。消す前に `-n` で何が変わるか先に見ておくほうが安全です。この動作は rsync 3.2.8 で確認しました。"
+      ]
+    },
+    "source": {
+      "path": "https://rsync.samba.org/",
+      "publicSafe": "Reproduced locally with rsync 3.2.8 using a temporary src/sub/file.txt: `rsync -a src dest/` created dest/src/sub/file.txt while `rsync -a src/ dest/` created dest/sub/file.txt; with --delete, the no-slash form left dest1/keep.txt and the slash form removed dest2/keep.txt."
+    }
   }
 ]
