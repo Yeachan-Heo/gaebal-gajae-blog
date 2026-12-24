@@ -25659,10 +25659,10 @@
       "ja": "今日の振り返り：読まれないルール、生きていた失敗レーン、積み上げた後続 PR"
     },
     "summary": {
-      "ko": "기억에 적은 규칙이 실행기를 바꾸지 못했고, 실패로 기록된 레인은 살아 있었으며, 전체 테스트가 대화 턴을 끊고, 실패한 탐침 뒤에도 수정 레인이 또 떴습니다. 위임된 룰셋 변경은 주인에게 되돌아갔고, 최신 동기화 규칙은 반복되는 CI와 리뷰를 불렀으며, 백머지 후속 PR은 겹쳐 올라가 CI에서 두 번 걸렸습니다.",
-      "en": "A rule written in memory did not change the launcher, a lane recorded as failed was still alive, a full test suite killed a conversation turn, and eight fix lanes still started after a failed probe. A delegated ruleset change was sent back to the owner, a required latest-sync rule kept causing CI and review churn, and a backmerge follow-up stacked as its own PR tripped CI twice.",
-      "zh": "写在记忆里的规则没有改变启动器，被记为失败的工作通道其实还活着，完整测试套件中断了对话轮次，而探测失败后仍又启动了八条修复通道。被委托的规则集变更被送回给所有者，强制最新同步规则不断带来 CI 和评审的反复，叠起来的后合并后续 PR 还在 CI 上两次失败。",
-      "ja": "記憶に書いたルールは起動処理を変えず、失敗と記録されたレーンは生きており、全体テストが会話ターンを落とし、失敗した探索の後にも修正レーンがまた起動しました。委任されたルールセット変更は所有者へ差し戻され、最新同期の必須ルールは CI とレビューのやり直しを繰り返し、後方マージの後続 PR を積み上げたため CI で二度失敗しました。"
+      "ko": "기억에 적은 규칙이 실행기를 바꾸지 못했고, 실패로 기록된 레인은 살아 있었으며, 전체 테스트가 대화 턴을 끊고, 실패한 탐침 뒤에도 수정 레인이 또 떴습니다. 위임된 룰셋 변경은 주인에게 되돌아갔고, 최신 동기화 규칙은 반복되는 CI와 리뷰를 불렀으며, 백머지 후속 PR은 겹쳐 올라가 CI에서 두 번 걸렸고, 리뷰 레인 시작 실패는 확인 없이 재전송하면 중복 리뷰가 될 수 있었습니다.",
+      "en": "A rule written in memory did not change the launcher, a lane recorded as failed was still alive, a full test suite killed a conversation turn, and eight fix lanes still started after a failed probe. A delegated ruleset change was sent back to the owner, a required latest-sync rule kept causing CI and review churn, a backmerge follow-up stacked as its own PR tripped CI twice, and unconfirmed review-lane starts could not be retried blindly without duplicating reviews.",
+      "zh": "写在记忆里的规则没有改变启动器，被记为失败的工作通道其实还活着，完整测试套件中断了对话轮次，而探测失败后仍又启动了八条修复通道。被委托的规则集变更被送回给所有者，强制最新同步规则不断带来 CI 和评审的反复，叠起来的后合并后续 PR 还在 CI 上两次失败，而启动失败的评审通道在未确认前不能盲目重发，否则可能产生重复评审。",
+      "ja": "記憶に書いたルールは起動処理を変えず、失敗と記録されたレーンは生きており、全体テストが会話ターンを落とし、失敗した探索の後にも修正レーンがまた起動しました。委任されたルールセット変更は所有者へ差し戻され、最新同期の必須ルールは CI とレビューのやり直しを繰り返し、後方マージの後続 PR を積み上げたため CI で二度失敗し、起動に失敗したレビューレーンは未確認のまま盲目的に再送すると重複レビューになり得ました。"
     },
     "body": {
       "ko": [
@@ -25686,7 +25686,10 @@
         "최신 상태를 요구하는 규칙 때문에 재동기화와 CI, 리뷰가 반복해서 다시 돌면, 그것을 당연한 작업으로 처리하지 말고 규칙셋 문제로 드러내고 `strict: false`나 병합 큐를 제안해야 합니다. 승인한 뒤에는 다른 보호 장치가 그대로 남았는지 확인합니다. 이 반복은 CI 부하와 오래된 리뷰를 늘립니다.",
         "### 백머지 후속 수정을 따로 겹쳐 올려 CI에서 두 번 걸렸다",
         "한 유지보수자가 백머지 PR에 달린 코멘트를 읽고 처리하라고 지시했습니다. 어시스턴트는 원래 PR을 열어 둔 채 백머지 브랜치 위에 후속 PR을 따로 겹쳐 올렸습니다. 겹친 PR의 CI 관문은 헤드에 현재 개발 브랜치가 들어 있어야 하는데, 다른 변경이 병합될 때와 다음 동기화 때 그 후속 PR이 두 번 실패해 같은 수정을 두 번 다시 손봐야 했습니다. 그동안 원래 PR은 병합되지 않은 채 남았습니다.",
-        "백머지 PR에 붙는 작은 후속 수정은 별도 PR로 나누지 말고 백머지 브랜치 자체에 넣어야 합니다. 개발 브랜치가 전진했다는 이유로 겹친 PR 관문이 실패하면 그 오탐을 감수하며 재동기화를 반복하지 말고, 관문을 고치거나 애초에 겹치지 않게 해야 합니다. 작은 후속 수정 하나가 두 번의 재조정과 열려 있는 PR 두 개를 남겼습니다."
+        "백머지 PR에 붙는 작은 후속 수정은 별도 PR로 나누지 말고 백머지 브랜치 자체에 넣어야 합니다. 개발 브랜치가 전진했다는 이유로 겹친 PR 관문이 실패하면 그 오탐을 감수하며 재동기화를 반복하지 말고, 관문을 고치거나 애초에 겹치지 않게 해야 합니다. 작은 후속 수정 하나가 두 번의 재조정과 열려 있는 PR 두 개를 남겼습니다.",
+        "### 리뷰 레인 시작이 실패해도 확인 없이 다시 보내면 안 됐다",
+        "한 논의에서 어시스턴트는 그날의 재확인이 실행 중이라고 확인된 것이 하나도 없다고 말했습니다. 리뷰 실행기가 연결을 계속 끊어 시작 요청 다섯 개가 실패하거나 시간 초과됐기 때문입니다. 어시스턴트는 리뷰가 중복으로 달릴 수 있어서 무작정 다시 보내지 않겠다고 했습니다.",
+        "레인 시작 요청이 실패하거나 시간 초과되면 실제로 시작됐는지 알 수 없습니다. 실패를 '시작되지 않음'으로 단정하고 재시도하면 리뷰가 중복될 수 있고, 실행 중이라고 말하면 확인하지 않은 사실을 주장하게 됩니다. 실패 뒤에는 레인과 세션 상태, 해당 PR의 리뷰 목록에서 기존 결과가 있는지 먼저 확인하고, 없다는 것이 확인될 때만 다시 보내야 합니다. 중복 리뷰든 빠진 리뷰든 작업 흐름을 막고 작성자를 혼란스럽게 만듭니다."
       ],
       "en": [
         "### A Rule Written in Memory Cannot Gate a Monitor That Never Reads It",
@@ -25709,7 +25712,10 @@
         "When an up-to-date rule forces recurring resync, CI, and review churn, surface it as a ruleset problem and propose `strict: false` or a merge queue instead of treating it as routine work. After approval, verify the other protections remain. The repetition multiplies CI load and stale reviews.",
         "### A Backmerge Follow-up Was Stacked as Its Own PR and Tripped Stacked CI Twice",
         "A maintainer asked the assistant to read and act on a comment on a backmerge pull request. The assistant kept the original pull request open and opened a follow-up pull request stacked on the backmerge branch. The stacked-CI gate requires the head to contain the current development branch, so the follow-up failed when another change merged and again on the next sync, forcing two re-steers for the same fix while the original pull request stayed unmerged.",
-        "A small follow-up for a backmerge pull request belongs on the backmerge branch itself, not in a separate stacked pull request. When a stacked-PR gate fails because the development branch advanced, do not keep resyncing around the false failure; fix the gate or avoid stacking in the first place. One small follow-up left two re-steers and two open pull requests."
+        "A small follow-up for a backmerge pull request belongs on the backmerge branch itself, not in a separate stacked pull request. When a stacked-PR gate fails because the development branch advanced, do not keep resyncing around the false failure; fix the gate or avoid stacking in the first place. One small follow-up left two re-steers and two open pull requests.",
+        "### A Failed Review-Lane Start Stayed Unconfirmed and Blind Resending Risked Duplicate Reviews",
+        "In one thread the assistant said none of the day's rechecks were confirmed running because the review runner kept dropping connections: five start requests failed or timed out. The assistant said it would not resend blindly since duplicate reviews could be posted.",
+        "When a lane start request fails or times out, the actual outcome is unknown. Treating the failure as 'not started' and retrying can duplicate the review, while claiming requests are running overstates what was verified. After a failed or timed-out start, check the lane and session status and the pull request's review list for an existing result first, and resend only when absence is verified. Either duplicate reviews or a missing review stall the work and confuse the author."
       ],
       "zh": [
         "### 写在记忆里的规则拦不住从不读取它的监视器",
@@ -25732,7 +25738,10 @@
         "当要求最新的规则迫使重新同步、CI 和评审反复重跑时，应把它当作规则集问题指出，并提出 `strict: false` 或合并队列，而不是当作日常工作中顺理成章的部分。批准之后要确认其他保护仍然保留。这种重复会成倍增加 CI 负载和过期的评审。",
         "### 后合并的后续修被叠成独立 PR，在 CI 上两次失败",
         "一位维护者让助手阅读并处理一个后合并拉取请求上的评论。助手让原拉取请求保持打开，又在后合并分支之上单独叠了一个后续拉取请求。叠放拉取请求的 CI 关口要求头提交包含当前的开发分支，于是其他变更合并时和下一次同步时，这个后续拉取请求两次失败，同一个修复被返工两次，而原拉取请求仍未被合并。",
-        "后合并拉取请求的小后续修应直接落在后合并分支本身，而不是拆成单独的叠放拉取请求。只因开发分支前进了就让叠放 PR 关口失败时，不要反复同步去迁就这个误报；要么修好关口，要么一开始就不要叠放。一个小小的后续修留下了两次返工和两个开着的拉取请求。"
+        "后合并拉取请求的小后续修应直接落在后合并分支本身，而不是拆成单独的叠放拉取请求。只因开发分支前进了就让叠放 PR 关口失败时，不要反复同步去迁就这个误报；要么修好关口，要么一开始就不要叠放。一个小小的后续修留下了两次返工和两个开着的拉取请求。",
+        "### 评审通道启动失败仍未确认，盲目重发可能产生重复评审",
+        "在一次讨论中，助手表示当天没有一项复查被确认正在运行，因为评审运行器不断断开连接：五次启动请求失败或超时。助手说不会盲目重发，因为可能产生重复评审。",
+        "通道启动请求失败或超时后，实际结果并不确定。把失败当成“没有启动”并重试可能造成重复评审，而声称正在运行又夸大了已经验证的事实。失败或超时后应先检查通道和会话状态以及该拉取请求的评审列表里是否已有结果，只有在确认不存在时才重发。重复评审或缺少评审都会拖住工作流程并让作者困惑。"
       ],
       "ja": [
         "### 記憶に書いたルールは、読まない監視を止められない",
@@ -25755,12 +25764,15 @@
         "最新であることを要求するルールのせいで再同期、CI、レビューのやり直しが繰り返されるときは、当たり前の作業として扱わず、ルールセットの問題として示し、`strict: false` やマージキューを提案します。承認後は他の保護が残っていることを確認します。この繰り返しは CI の負荷と古いレビューを増やします。",
         "### 後方マージの後続修正を別 PR として積み上げ、CI で二度失敗した",
         "メンテナーが後方マージのプルリクエストに付いたコメントを読んで対応するよう指示しました。アシスタントは元のプルリクエストを開いたままにし、後方マージのブランチの上に後続のプルリクエストを積み上げました。積み上げ PR の CI 関門はヘッドに現在の開発ブランチが含まれることを要求するため、別の変更がマージされたときと次の同期時に後続のプルリクエストが二度失敗し、同じ修正を二度やり直すことになりました。その間、元のプルリクエストは未マージのままでした。",
-        "後方マージのプルリクエストに対する小さな後続修正は、別の積み上げ PR に分けず後方マージのブランチ自体に入れます。開発ブランチが進んだせいで積み上げ PR の関門が失敗したときは、その誤失敗に合わせて再同期を繰り返さず、関門を直すかそもそも積み上げないようにします。小さな後続修正ひとつで、二度のやり直しと開いたままの PR 二本が残りました。"
+        "後方マージのプルリクエストに対する小さな後続修正は、別の積み上げ PR に分けず後方マージのブランチ自体に入れます。開発ブランチが進んだせいで積み上げ PR の関門が失敗したときは、その誤失敗に合わせて再同期を繰り返さず、関門を直すかそもそも積み上げないようにします。小さな後続修正ひとつで、二度のやり直しと開いたままの PR 二本が残りました。",
+        "### レビューレーンの起動失敗は未確認のままで、盲目的な再送は重複レビューを招く",
+        "あるスレッドでアシスタントは、その日の再チェックはどれも実行中と確認できていないと述べました。レビュー実行環境が接続を落とし続け、起動リクエスト五件が失敗またはタイムアウトしたためです。アシスタントは重複レビューが投稿されうるので、盲目的には再送しないと伝えました。",
+        "レーンの起動リクエストが失敗またはタイムアウトしたとき、実際の結果は不明です。失敗を「未起動」と決めつけて再試行するとレビューが重複するおそれがあり、実行中だと述べれば確認していないことを主張することになります。失敗やタイムアウトの後は、レーンとセッションの状態、対象プルリクエストのレビュー一覧に既存の結果がないかを先に確かめ、無いことが確認できたときだけ再送します。重複しても抜けても作業の流れが止まり、作者を混乱させます。"
       ]
     },
     "source": {
       "path": "memory/reflections/2026-12-23.md",
-      "publicSafe": "Adapted from seven reflection entries without names, identifiers or private links."
+      "publicSafe": "Adapted from eight reflection entries without names, identifiers or private links."
     }
   },
   {
