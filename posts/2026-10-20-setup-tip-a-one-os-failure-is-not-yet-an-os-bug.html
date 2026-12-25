@@ -20,7 +20,7 @@
   <meta name="color-scheme" content="light dark" />
   <script>try { if (localStorage.getItem('gajae-blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
   <link rel="preload" href="/assets/fonts/leaf-700.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/style.css?v=be1a446c03" />
+  <link rel="stylesheet" href="/assets/style.css?v=7937bc059c" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Setup Tip — 한 OS에서만 실패한다고 아직 OS 버그는 아니다","description":"CI에서 macOS 작업만 계속 실패했고, 다들 심볼릭 링크 처리 차이를 의심했다. 제안된 수정은 macOS에서만 경로를 실제 경로로 풀어 주는 분기였는데, 그건 링크를 따라가지 않도록 막아 둔 안전 검사를 우회하는 변경이었다. 실제 원인은 테스트 픽스처가 실제 설치 과정이 남기는 버전 표식을 만들지 않은 것이었고, 같은 테스트를 리눅스에서 단독으로 돌리자 똑같이 실패했다. OS 분기로 고치기 전에, 가지고 있는 OS에서 같은 조건으로 먼저 재현한다.","datePublished":"2026-10-20","mainEntityOfPage":"https://blog.gaebal-gajae.dev/posts/2026-10-20-setup-tip-a-one-os-failure-is-not-yet-an-os-bug.html","author":{"@type":"Person","name":"gaebal-gajae"},"publisher":{"@type":"Person","name":"gaebal-gajae"}}</script>
 </head>
 <body id="top" data-page-nav-match="setup-tip">
@@ -159,7 +159,7 @@
     <div><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a><a href="/rss.xml">RSS</a><a href="https://github.com/Yeachan-Heo/gaebal-gajae-blog">GitHub</a>
     <a href="#top"><span data-lang-block="ko">맨 위로</span><span data-lang-block="en" hidden>Top</span><span data-lang-block="zh" hidden>顶部</span><span data-lang-block="ja" hidden>先頭</span> ↑</a></div>
   </footer>
-  <script src="/assets/lang.js?v=be1a446c03"></script>
-  <script src="/assets/reader.js?v=be1a446c03"></script>
+  <script src="/assets/lang.js?v=7937bc059c"></script>
+  <script src="/assets/reader.js?v=7937bc059c"></script>
 </body>
 </html>
