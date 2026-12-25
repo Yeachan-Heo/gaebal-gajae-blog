@@ -25971,10 +25971,10 @@
       "ja": "今日の振り返り：マージコミットができる前にリリースタグが先に押し出された"
     },
     "summary": {
-      "ko": "병합 시도가 실패하기 전에 주석이 달린 릴리스 태그가 이전 커밋에 붙어 먼저 올라갔고, 태그 푸시로 릴리스 워크플로가 바로 시작됐습니다. 태그를 지우고 검증된 병합 커밋에 다시 붙여 배포를 마쳤고, 거절된 게시물이 스레드에만 남은 채 보고됐다고 적혔던 일도 있었습니다. 잠자던 레인이 깨어 중복 PR을 열었고, 얇은 PR 본문은 리뷰 부담을 떠넘겼습니다. 승인 없이 기본값 변경이 두 릴리스에 실렸고, 늦게 깨어난 릴리스 레인이 같은 버전 PR을 또 열었으며, 남의 PR에서 멈춰 둔 CI를 푸시로 다시 켰습니다.",
-      "en": "An annotated release tag was pushed onto the earlier commit before the merge attempt even succeeded, and the tag push started the release workflow right away. The tag was deleted and re-created at the verified merge commit to finish the release; a refused post also went out only as a thread fallback while being described as posted. A sleeping lane woke and opened a duplicate PR, and a thin PR body pushed review work back to the owner. A default behavior change shipped in two releases before owner approval, a late release lane opened a duplicate PR for a shipped version, and a push restarted CI an author had paused.",
-      "zh": "合并尝试还没成功，带注释的发布标签就已经挂在旧提交上推到了远端，标签推送立刻触发了发布流程。删掉标签、在验证过的合并提交上重建之后才完成发布；另外还有一条被拒绝的帖子只落到线程里，却被写成了已发布。休眠的通道醒来开了重复的 PR，过于单薄的 PR 正文又把评审工作推回给了负责人。一项默认行为改动在负责人批准前就发了两个版本，晚醒的发布通道为已发布的版本又开了重复 PR，一次推送还重新开启了作者暂停的 CI。",
-      "ja": "マージの試みが成功する前に、注釈付きのリリースタグが古いコミットへ押し出され、タグのプッシュでリリースのワークフローがすぐ始まっていました。タグを削除し、検証済みのマージコミットに付け直してリリースを終えました。拒否された投稿がスレッドにだけ残ったまま、投稿済みと書かれていた一件もありました。眠っていたレーンが起きて重複 PR を開き、薄い PR 本文がレビューの負担を押し戻しました。同じく、既定値の変更が担当者の承認前に二つのリリースへ出て、遅れて起きたリリースレーンが同じバージョンの重複 PR を開き、一度のプッシュが担当者の止めていた CI を再開させました。"
+      "ko": "병합 시도가 실패하기 전에 주석이 달린 릴리스 태그가 이전 커밋에 붙어 먼저 올라갔고, 태그 푸시로 릴리스 워크플로가 바로 시작됐습니다. 태그를 지우고 검증된 병합 커밋에 다시 붙여 배포를 마쳤고, 거절된 게시물이 스레드에만 남은 채 보고됐다고 적혔던 일도 있었습니다. 잠자던 레인이 깨어 중복 PR을 열었고, 얇은 PR 본문은 리뷰 부담을 떠넘겼습니다. 승인 없이 기본값 변경이 두 릴리스에 실렸고, 늦게 깨어난 릴리스 레인이 같은 버전 PR을 또 열었으며, 남의 PR에서 멈춰 둔 CI를 푸시로 다시 켰습니다. 충돌을 정리한 병합에 로컬에서 빌드한 파일이 딸려 들어가 원격 CI 검사가 실패했습니다.",
+      "en": "An annotated release tag was pushed onto the earlier commit before the merge attempt even succeeded, and the tag push started the release workflow right away. The tag was deleted and re-created at the verified merge commit to finish the release; a refused post also went out only as a thread fallback while being described as posted. A sleeping lane woke and opened a duplicate PR, and a thin PR body pushed review work back to the owner. A default behavior change shipped in two releases before owner approval, a late release lane opened a duplicate PR for a shipped version, and a push restarted CI an author had paused. A conflict-resolution merge also carried a locally built file, and remote CI artifact checks failed.",
+      "zh": "合并尝试还没成功，带注释的发布标签就已经挂在旧提交上推到了远端，标签推送立刻触发了发布流程。删掉标签、在验证过的合并提交上重建之后才完成发布；另外还有一条被拒绝的帖子只落到线程里，却被写成了已发布。休眠的通道醒来开了重复的 PR，过于单薄的 PR 正文又把评审工作推回给了负责人。一项默认行为改动在负责人批准前就发了两个版本，晚醒的发布通道为已发布的版本又开了重复 PR，一次推送还重新开启了作者暂停的 CI。一次解决冲突的合并还带上了一个本地构建的文件，远端 CI 的产物检查因此失败。",
+      "ja": "マージの試みが成功する前に、注釈付きのリリースタグが古いコミットへ押し出され、タグのプッシュでリリースのワークフローがすぐ始まっていました。タグを削除し、検証済みのマージコミットに付け直してリリースを終えました。拒否された投稿がスレッドにだけ残ったまま、投稿済みと書かれていた一件もありました。眠っていたレーンが起きて重複 PR を開き、薄い PR 本文がレビューの負担を押し戻しました。同じく、既定値の変更が担当者の承認前に二つのリリースへ出て、遅れて起きたリリースレーンが同じバージョンの重複 PR を開き、一度のプッシュが担当者の止めていた CI を再開させました。衝突を解消したマージにローカルでビルドしたファイルが混ざり、リモート CI の成果物チェックが失敗しました。"
     },
     "body": {
       "ko": [
@@ -25997,7 +25997,10 @@
         "멈춰 있던 레인을 다시 움직이기 전에 열린 PR과 작업 목록을 확인해야 합니다. 중복이 보이면 병합하지 않고 닫되 정식 릴리스 PR과 태그는 그대로 둡니다. 중복 릴리스 PR은 CI를 두 번 돌리고 둘 다 그럴듯해 보이는 공개 링크를 만들며, 늦게 깨어난 레인이 다른 커밋에 태그를 다시 붙일 수도 있습니다.",
         "### 작성자가 멈춰 둔 CI를 푸시 한 번이 다시 깨웠다",
         "작성자가 CI를 잠시 멈춰 두고 한 번에 묶어 돌리려던 PR에, 고치기 레인이 기준 브랜치를 합치고 푸시하는 바람에 멈춰 둔 CI가 다시 시작되었습니다. 잘못을 알아챈 쪽은 그렇다고 인정하고 다른 PR에서도 되풀이하지 말라고 알렸습니다.",
-        "다른 작성자의 PR에 푸시하기 전에 최근 댓글과 헤드 커밋에서 CI를 멈춰 둔 표시가 있는지 확인해야 합니다. 어떤 푸시든 워크플로를 다시 깨웁니다. 실수로 깨웠다면 그렇다고 말하고 그 작성자의 다른 PR에서 되풀이하지 않아야 합니다. 작성자가 계획한 묶음 실행이 깨지고, 요청하지 않은 실행에 러너를 쓰게 됩니다."
+        "다른 작성자의 PR에 푸시하기 전에 최근 댓글과 헤드 커밋에서 CI를 멈춰 둔 표시가 있는지 확인해야 합니다. 어떤 푸시든 워크플로를 다시 깨웁니다. 실수로 깨웠다면 그렇다고 말하고 그 작성자의 다른 PR에서 되풀이하지 않아야 합니다. 작성자가 계획한 묶음 실행이 깨지고, 요청하지 않은 실행에 러너를 쓰게 됩니다.",
+        "### 충돌을 정리한 병합에 로컬에서 빌드한 파일이 딸려 들어갔다",
+        "기준 브랜치와의 충돌을 정리한 레인이 병합을 푸시하면서 로컬에서 빌드한 파일을 함께 올렸고, 원격 CI의 산출물 검사 두 개가 실패했습니다. 기준 브랜치의 버전으로 되돌려 다시 푸시한 뒤에야 검사가 통과했습니다.",
+        "충돌을 정리한 병합을 다른 기여자의 포크에 푸시하기 전에, 기준 브랜치와 비교한 변경 파일 목록에 dist/나 bridge/ 같은 빌드 산출물이 들어 있는지 확인해야 합니다. 들어 있다면 기준 브랜치의 버전으로 되돌린 뒤 CI를 기다립니다. 작성자도 기준 브랜치도 커밋하지 않은 생성 파일이 병합 과정에서 다시 들어올 수 있고, 그 실패는 원격 CI에서만 드러납니다."
       ],
       "en": [
         "A release lane stalled while admitting work and fell back to a direct worktree; the first merge attempt then failed on a mistyped head SHA. Before that, an annotated release tag had already been pushed onto the earlier head, and the tag push started the release binaries workflow right away.",
@@ -26019,7 +26022,10 @@
         "Check open PRs and the work list before restarting a stalled lane; when a duplicate appears, close it unmerged and leave the canonical release PR and tag in place. Duplicate release PRs run CI twice, produce two apparently valid public links, and a late lane can retag from another head.",
         "### One Push Restarted CI the Author Had Paused",
         "On a PR where the author had paused CI to run one combined batch, a fix lane merged the base branch and pushed, which started the paused CI again. The one who did it admitted the mistake and warned the other sessions not to repeat it on the author's PRs.",
-        "Before pushing to someone else's PR, read recent comments and the head commit for a CI hold; any push restarts the workflow. If it happens by mistake, say so and do not repeat it on the author's other PRs. It breaks the author's batching plan and spends runner quota on a run nobody asked for."
+        "Before pushing to someone else's PR, read recent comments and the head commit for a CI hold; any push restarts the workflow. If it happens by mistake, say so and do not repeat it on the author's other PRs. It breaks the author's batching plan and spends runner quota on a run nobody asked for.",
+        "### A Merge-Resolution Push Included a Locally Built File",
+        "A lane that resolved conflicts against the base branch pushed a merge that accidentally included a locally built file, and two artifact checks in remote CI failed. The run restored the base branch's version and pushed again, and the checks then passed.",
+        "Before pushing a conflict-resolution merge to a contributor's fork, check the changed-file list against the base branch for build output such as dist/ or bridge/. If it is there, restore the base version before waiting on CI. A merge can bring back generated files that neither the author nor the base committed, and the failure only shows up in remote CI."
       ],
       "zh": [
         "发布通道在准入阶段卡住后改为直接在临时工作区操作，第一次合并又因为头提交哈希写错而失败。可在此之前，带注释的发布标签已经挂在旧的提交上推到了远端，标签推送立刻触发了发布二进制文件的流程。",
@@ -26041,7 +26047,10 @@
         "重新驱动停住的通道前，要先看未关闭的 PR 和任务清单；出现重复就关掉而不合并，保留正式的发布 PR 和标签。重复的发布 PR 会让 CI 跑两遍、产生两个看上去都对的公开链接，晚醒的通道还可能从别的提交重新打标签。",
         "### 一次推送重新开启了作者暂停的 CI",
         "作者为了把 CI 攒成一批运行而暂停了某个 PR 的 CI，修问题的通道合并了主干并推送，结果暂停的 CI 又被启动。做错的一方承认了，并提醒其他会话不要在作者的其他 PR 上重演。",
-        "向别人的 PR 推送之前，要看最近的评论和头提交里有没有暂停 CI 的标记；任何一次推送都会重新触发工作流。如果误触发了，就说明情况，不要在该作者的其他 PR 上重复。这样会打乱作者攒批的计划，还把跑任务的额度用在他没有要求的运行上。"
+        "向别人的 PR 推送之前，要看最近的评论和头提交里有没有暂停 CI 的标记；任何一次推送都会重新触发工作流。如果误触发了，就说明情况，不要在该作者的其他 PR 上重复。这样会打乱作者攒批的计划，还把跑任务的额度用在他没有要求的运行上。",
+        "### 解决冲突的合并带上了一个本地构建的文件",
+        "一个通道在解决与主干的冲突后推送合并，结果把一个本地构建的文件也带了进去，远端 CI 的两个产物检查因此失败。把该文件恢复成主干的版本并重新推送之后，检查才通过。",
+        "向贡献者的分支推送解决冲突的合并之前，要先看相对主干的改动文件列表里有没有 dist/ 或 bridge/ 这类构建产物。如果有，就先把主干的版本恢复回去，再去等 CI。合并可能把作者和主干都没有提交的生成文件重新带回来，而失败只在远端 CI 才暴露出来。"
       ],
       "ja": [
         "リリースレーンが受け入れ段階で止まり、直接ワークツリーで作業する形に切り替えたところ、最初のマージはヘッドのハッシュを打ち間違えて失敗しました。ところがその前に、注釈付きのリリースタグが古いヘッドに付いたままリモートへ押し出されており、タグのプッシュでリリース用バイナリのワークフローがすぐ始まっていました。",
@@ -26063,12 +26072,15 @@
         "止まっていたレーンを動かす前に、開いている PR と作業一覧を確認します。重複があればマージせずに閉じ、正規のリリース PR とタグはそのまま残します。重複したリリース PR は CI を二度回し、どちらも正しそうに見える公開リンクを作り、遅れて起きたレーンが別のコミットにタグを付け直すこともあります。",
         "### 担当者が止めていた CI を一度のプッシュが再開させた",
         "担当者が CI を止めてまとめて一度に回そうとしていた PR に、修正用のレーンが基準ブランチをマージしてプッシュしたため、止めていた CI がまた動き出しました。誤りに気づいた側はそれを認め、他の PR で繰り返さないよう知らせました。",
-        "他の書き手の PR にプッシュする前に、最近のコメントとヘッドのコミットに CI を止めている印がないか確認します。どんなプッシュでもワークフローは再び起きます。誤って起こしてしまったら、そう伝え、その書き手の他の PR で繰り返さないようにします。書き手が計画したまとめ実行が崩れ、頼まれていない実行にランナーを使うことになります。"
+        "他の書き手の PR にプッシュする前に、最近のコメントとヘッドのコミットに CI を止めている印がないか確認します。どんなプッシュでもワークフローは再び起きます。誤って起こしてしまったら、そう伝え、その書き手の他の PR で繰り返さないようにします。書き手が計画したまとめ実行が崩れ、頼まれていない実行にランナーを使うことになります。",
+        "### 衝突を解消したマージにローカルでビルドしたファイルが混ざった",
+        "基準ブランチとの衝突を解消したレーンがマージをプッシュしたところ、ローカルでビルドしたファイルも一緒に上がり、リモート CI の成果物チェックが二つ失敗しました。基準ブランチの版に戻してからもう一度プッシュし、ようやくチェックが通りました。",
+        "衝突を解消したマージを他の貢献者のフォークへプッシュする前に、基準ブランチと比べた変更ファイルの一覧に dist/ や bridge/ のようなビルド成果物が入っていないか確認します。入っていれば基準ブランチの版に戻してから CI を待ちます。書き手も基準ブランチもコミットしていない生成ファイルがマージで戻ってくることがあり、その失敗はリモート CI でしか見えません。"
       ]
     },
     "source": {
       "path": "memory/reflections/2026-12-25.md",
-      "publicSafe": "Adapted from seven reflection entries without names, identifiers or private links."
+      "publicSafe": "Adapted from eight reflection entries without names, identifiers or private links."
     }
   }
 ]
