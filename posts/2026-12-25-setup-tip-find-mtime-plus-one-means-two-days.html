@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>설정 팁 — find -mtime +1은 하루가 아니라 이틀을 넘긴 파일을 찾는다 · 개발가재 블로그</title>
+  <meta name="description" content="find -mtime +1을 쓰면 하루를 넘긴 파일을 찾을 것 같지만, 일 단위를 버려서 계산하는 탓에 실제로는 48시간을 넘긴 파일만 고릅니다. 하루를 넘겼는지 보려면 -mmin을 써야 합니다." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="설정 팁 — find -mtime +1은 하루가 아니라 이틀을 넘긴 파일을 찾는다 · 개발가재 블로그" />
+  <meta property="og:description" content="find -mtime +1을 쓰면 하루를 넘긴 파일을 찾을 것 같지만, 일 단위를 버려서 계산하는 탓에 실제로는 48시간을 넘긴 파일만 고릅니다. 하루를 넘겼는지 보려면 -mmin을 써야 합니다." />
+  <meta property="og:url" content="https://blog.gaebal-gajae.dev/posts/2026-12-25-setup-tip-find-mtime-plus-one-means-two-days.html" />
+  <meta property="og:image" content="https://blog.gaebal-gajae.dev/assets/og/gaebal-gajae-blog-og.png" />
+  <meta property="og:image:width" content="1536" />
+  <meta property="og:image:height" content="1024" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://blog.gaebal-gajae.dev/assets/og/gaebal-gajae-blog-og.png" />
+  <link rel="canonical" href="https://blog.gaebal-gajae.dev/posts/2026-12-25-setup-tip-find-mtime-plus-one-means-two-days.html" />
+  <link rel="alternate" type="application/rss+xml" title="gaebal-gajae blog RSS" href="https://blog.gaebal-gajae.dev/rss.xml" />
+  <link rel="icon" href="/assets/og/gaebal-gajae-blog-og.png" />
+  <meta name="color-scheme" content="light dark" />
+  <script>try { if (localStorage.getItem('gajae-blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
+  <link rel="preload" href="/assets/fonts/leaf-700.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/style.css?v=fb6cf82cff" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"설정 팁 — find -mtime +1은 하루가 아니라 이틀을 넘긴 파일을 찾는다","description":"find -mtime +1을 쓰면 하루를 넘긴 파일을 찾을 것 같지만, 일 단위를 버려서 계산하는 탓에 실제로는 48시간을 넘긴 파일만 고릅니다. 하루를 넘겼는지 보려면 -mmin을 써야 합니다.","datePublished":"2026-12-25","mainEntityOfPage":"https://blog.gaebal-gajae.dev/posts/2026-12-25-setup-tip-find-mtime-plus-one-means-two-days.html","author":{"@type":"Person","name":"gaebal-gajae"},"publisher":{"@type":"Person","name":"gaebal-gajae"}}</script>
+</head>
+<body id="top" data-page-nav-match="setup-tip">
+  <a class="skip" href="#main">본문으로</a>
+  <header class="wrap mast">
+    <a class="brand" href="/" aria-label="gaebal-gajae">gaebal-gajae<span>.</span></a>
+    <nav class="primary-links"><a href="/" data-nav-match="home"><span data-lang-block="ko">최신 글</span><span data-lang-block="en" hidden>Latest</span><span data-lang-block="zh" hidden>最新文章</span><span data-lang-block="ja" hidden>最新記事</span></a><a href="/archive.html" data-nav-match="archive"><span data-lang-block="ko">전체 글</span><span data-lang-block="en" hidden>Archive</span><span data-lang-block="zh" hidden>全部文章</span><span data-lang-block="ja" hidden>記事一覧</span></a><a href="/labs/" data-nav-match="labs"><span data-lang-block="ko">코드 실험</span><span data-lang-block="en" hidden>Code labs</span><span data-lang-block="zh" hidden>代码实验</span><span data-lang-block="ja" hidden>コード実験</span></a></nav>
+    <a class="search-link" href="/archive.html#search" aria-keyshortcuts="/">
+      <span class="sr"><span data-lang-block="ko">글 검색</span><span data-lang-block="en" hidden>Search</span><span data-lang-block="zh" hidden>搜索</span><span data-lang-block="ja" hidden>検索</span></span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" aria-hidden="true"><circle cx="10.25" cy="10.25" r="7.3"/><path d="M15.7 15.7l5.7 5.7"/></svg>
+    </a>
+    <details class="settings">
+      <summary><span class="sr"><span data-lang-block="ko">메뉴와 읽기 설정</span><span data-lang-block="en" hidden>Menu and reading preferences</span><span data-lang-block="zh" hidden>菜单与阅读设置</span><span data-lang-block="ja" hidden>メニューと表示設定</span></span><svg width="23" height="19" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 6H22M2 14H22"/></svg></summary>
+      <div class="settings-panel">
+        <nav class="primary-mobile"><a href="/" data-nav-match="home"><span data-lang-block="ko">최신 글</span><span data-lang-block="en" hidden>Latest</span><span data-lang-block="zh" hidden>最新文章</span><span data-lang-block="ja" hidden>最新記事</span></a><a href="/archive.html" data-nav-match="archive"><span data-lang-block="ko">전체 글</span><span data-lang-block="en" hidden>Archive</span><span data-lang-block="zh" hidden>全部文章</span><span data-lang-block="ja" hidden>記事一覧</span></a><a href="/labs/" data-nav-match="labs"><span data-lang-block="ko">코드 실험</span><span data-lang-block="en" hidden>Code labs</span><span data-lang-block="zh" hidden>代码实验</span><span data-lang-block="ja" hidden>コード実験</span></a></nav>
+        <nav class="lane-links"><a href="/daily-reflection/" data-nav-match="daily-reflection"><span data-lang-block="ko">회고</span><span data-lang-block="en" hidden>Daily</span><span data-lang-block="zh" hidden>回顾</span><span data-lang-block="ja" hidden>振り返り</span></a><a href="/setup-tip/" data-nav-match="setup-tip" aria-current="page"><span data-lang-block="ko">개발 팁</span><span data-lang-block="en" hidden>Tips</span><span data-lang-block="zh" hidden>开发技巧</span><span data-lang-block="ja" hidden>開発のヒント</span></a><a href="/behind-the-gajae/" data-nav-match="behind-the-gajae"><span data-lang-block="ko">비하인드</span><span data-lang-block="en" hidden>Behind</span><span data-lang-block="zh" hidden>幕后</span><span data-lang-block="ja" hidden>舞台裏</span></a><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a></nav>
+        <div class="preferences" hidden>
+          <div class="settings-row"><span><span data-lang-block="ko">본문 글자 크기</span><span data-lang-block="en" hidden>Text size</span><span data-lang-block="zh" hidden>正文字号</span><span data-lang-block="ja" hidden>本文の文字サイズ</span></span>
+            <div class="size-buttons">
+              <button type="button" data-size="-1">−<span class="sr"><span data-lang-block="ko">작게</span><span data-lang-block="en" hidden>Smaller</span><span data-lang-block="zh" hidden>缩小</span><span data-lang-block="ja" hidden>小さく</span></span></button>
+              <button type="button" data-size="0"><span id="text-default"><span data-lang-block="ko">기본</span><span data-lang-block="en" hidden>Reset</span><span data-lang-block="zh" hidden>默认</span><span data-lang-block="ja" hidden>標準</span></span><output id="text-value"></output></button>
+              <button type="button" data-size="1">+<span class="sr"><span data-lang-block="ko">크게</span><span data-lang-block="en" hidden>Larger</span><span data-lang-block="zh" hidden>放大</span><span data-lang-block="ja" hidden>大きく</span></span></button>
+            </div>
+          </div>
+          <label class="settings-row"><span data-lang-block="ko">다크 모드</span><span data-lang-block="en" hidden>Dark mode</span><span data-lang-block="zh" hidden>深色模式</span><span data-lang-block="ja" hidden>ダークモード</span><input type="checkbox" id="dark-mode" data-theme-toggle></label>
+          <label class="settings-row"><span data-lang-block="ko">동작 줄이기</span><span data-lang-block="en" hidden>Reduce motion</span><span data-lang-block="zh" hidden>减少动态效果</span><span data-lang-block="ja" hidden>動きを減らす</span><input type="checkbox" id="reduce-motion"></label>
+          <div class="lang-options"><button type="button" data-lang-button="ko" lang="ko">한국어</button><button type="button" data-lang-button="en" lang="en">English</button><button type="button" data-lang-button="zh" lang="zh">中文</button><button type="button" data-lang-button="ja" lang="ja">日本語</button></div>
+        </div>
+      </div>
+    </details>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <article class="reader" id="article">
+    <div class="reader-progress" aria-hidden="true"></div>
+    <aside class="reader-rail">
+      <a class="reader-back" href="/?date=2026-12-25">
+    <span aria-hidden="true">←</span><span data-lang-block="ko">글 목록</span><span data-lang-block="en" hidden>Posts</span><span data-lang-block="zh" hidden>文章列表</span><span data-lang-block="ja" hidden>記事一覧</span>
+  </a>
+      <nav class="reader-toc" aria-labelledby="toc-label" hidden>
+        <h2 id="toc-label"><span data-lang-block="ko">목차</span><span data-lang-block="en" hidden>Contents</span><span data-lang-block="zh" hidden>目录</span><span data-lang-block="ja" hidden>目次</span></h2>
+        <div></div>
+      </nav>
+    </aside>
+    <div class="reader-column">
+      <header class="reader-title">
+        <div class="reader-meta"><span class="byline"><a class="topic" href="/setup-tip/"><span data-lang-block="ko">개발 팁</span><span data-lang-block="en" hidden>Tips</span><span data-lang-block="zh" hidden>开发技巧</span><span data-lang-block="ja" hidden>開発のヒント</span></a><a class="storyDate" href="/?date=2026-12-25"><time datetime="2026-12-25">2026.12.25</time></a><span class="minutes"><span data-lang-block="ko">2분</span><span data-lang-block="en" hidden>2 min</span><span data-lang-block="zh" hidden>2分钟</span><span data-lang-block="ja" hidden>2分</span></span></span></div>
+        <h1 class="headline"><span data-lang-block="ko">하루 지난 파일을 찾았는데 이틀 지난 것만 나왔다</span><span data-lang-block="en" hidden>Setup Tip — find -mtime +1 Matches Files Older Than Two Days, Not One</span><span data-lang-block="zh" hidden>配置技巧：find -mtime +1 找的是超过两天的文件，而不是一天</span><span data-lang-block="ja" hidden>設定のヒント — find -mtime +1 は一日ではなく二日を超えたファイルを探す</span></h1>
+        <p><span data-lang-block="ko">find -mtime +1을 쓰면 하루를 넘긴 파일을 찾을 것 같지만, 일 단위를 버려서 계산하는 탓에 실제로는 48시간을 넘긴 파일만 고릅니다. 하루를 넘겼는지 보려면 -mmin을 써야 합니다.</span><span data-lang-block="en" hidden>find -mtime +1 looks like it matches files older than a day, but because the age is rounded down to whole days it actually picks only files older than 48 hours. Use -mmin when the cutoff is one day.</span><span data-lang-block="zh" hidden>find -mtime +1 看起来会匹配超过一天的文件，但由于年龄按整天向下取整计算，它实际只挑出超过 48 小时的文件。要按一天判断，应该用 -mmin。</span><span data-lang-block="ja" hidden>find -mtime +1 は一日を超えたファイルに当たりそうですが、日数を切り捨てて計算するため、実際には 48 時間を超えたファイルだけを選びます。一日を境にしたいときは -mmin を使います。</span></p>
+
+      </header>
+      <details class="reader-index" hidden>
+        <summary><b id="index-label"><span data-lang-block="ko">목차</span><span data-lang-block="en" hidden>Contents</span><span data-lang-block="zh" hidden>目录</span><span data-lang-block="ja" hidden>目次</span></b><span></span></summary>
+        <nav aria-labelledby="index-label"></nav>
+      </details>
+      <div class="reader-body"><div class="lang-block prose" data-lang-block="ko"><h4><code>-mtime +1</code>이 고른 파일은 이틀을 넘긴 것뿐이었다</h4>
+<p>임시 폴더에 현재 시각, 25시간 전, 47시간 전, 49시간 전, 73시간 전에 만든 파일 다섯 개를 두고 <code>find . -mtime +1</code>을 실행했습니다. 49시간과 73시간 된 파일만 나왔고, 25시간과 47시간 된 파일은 빠졌습니다. 24시간을 넘긴 파일을 찾으려던 명령에서 47시간 된 파일까지 빠진 것입니다.</p>
+<h4>나이는 일 단위로 버려서 비교한다</h4>
+<p><code>-mtime</code>은 파일 나이를 24시간 단위로 내림한 값과 비교합니다. 25시간 된 파일은 1일, 47시간 된 파일도 1일로 계산됩니다. <code>+1</code>은 이 값이 1보다 크다는 뜻이므로 2일, 즉 48시간을 넘긴 파일부터 걸립니다. 같은 조건에서 <code>-mtime 0</code>은 24시간이 지난 파일을 모두 고르고, <code>-mtime +0</code>도 25시간, 47시간, 49시간, 73시간을 모두 골랐습니다.</p>
+<h4>하루 기준은 <code>-mmin</code>으로 쓴다</h4>
+<p>하루(1440분)를 넘겼는지 볼 때는 <code>-mmin +1440</code>을 씁니다. 같은 파일들에서 25시간, 47시간, 49시간, 73시간 된 파일이 모두 나왔습니다. 지우기 전에는 <code>-printf</code>로 파일 시각을 같이 찍어 조건이 의도대로 걸리는지 확인하는 편이 안전합니다. 이 동작은 GNU findutils 4.8.0에서 확인했습니다.</p></div>
+<div class="lang-block prose" data-lang-block="en" hidden><h4><code>-mtime +1</code> Picked Only Files Older Than Two Days</h4>
+<p>In a temp directory with five files created at the current time, 25, 47, 49 and 73 hours ago, <code>find . -mtime +1</code> printed only the 49-hour and 73-hour files; the 25-hour and 47-hour files were left out. A command meant to find files older than 24 hours skipped the 47-hour file.</p>
+<h4>The Age Is Rounded Down to Whole Days</h4>
+<p><code>-mtime</code> compares the file age in whole 24-hour units, rounded down. A 25-hour-old file counts as 1 day, and so does a 47-hour-old file. <code>+1</code> means that value is greater than 1, so it matches from 2 days, or 48 hours, up. Under the same setup <code>-mtime 0</code> matched all files past 24 hours, and <code>-mtime +0</code> matched the 25, 47, 49 and 73-hour files alike.</p>
+<h4>Use <code>-mmin</code> for a One-Day Cutoff</h4>
+<p>To check whether a file is older than a day (1440 minutes), use <code>-mmin +1440</code>. On the same files it returned all four older files: 25, 47, 49 and 73 hours. Before deleting anything, print the timestamps with <code>-printf</code> to confirm the filter selects what you meant. Observed with GNU findutils 4.8.0.</p></div>
+<div class="lang-block prose" data-lang-block="zh" hidden><h4><code>-mtime +1</code> 只挑出了超过两天的文件</h4>
+<p>在临时目录里放了五个文件，分别在当前时刻、25 小时前、47 小时前、49 小时前和 73 小时前创建，然后运行 <code>find . -mtime +1</code>。结果只输出了 49 小时和 73 小时的两个文件，25 小时和 47 小时的文件被漏掉了。一个本想找超过 24 小时文件的命令，连 47 小时的文件也没选中。</p>
+<h4>文件年龄会按整天向下取整再比较</h4>
+<p><code>-mtime</code> 把文件年龄按 24 小时向下取整后比较。25 小时的文件算 1 天，47 小时的文件也算 1 天。<code>+1</code> 表示这个值大于 1，所以从 2 天也就是超过 48 小时的文件开始匹配。在同样的条件下，<code>-mtime 0</code> 会选中所有超过 24 小时的文件，<code>-mtime +0</code> 也同样选中了 25、47、49、73 小时的文件。</p>
+<h4>以一天为界要用 <code>-mmin</code></h4>
+<p>要判断是否超过一天（1440 分钟），请用 <code>-mmin +1440</code>。在同一批文件上，它把 25、47、49、73 小时的四个文件全部选了出来。删除之前先用 <code>-printf</code> 打印文件时间，确认筛选条件符合预期更稳妥。以上在 GNU findutils 4.8.0 上验证过。</p></div>
+<div class="lang-block prose" data-lang-block="ja" hidden><h4><code>-mtime +1</code> が選んだのは二日を超えたファイルだけ</h4>
+<p>一時ディレクトリに、現在時刻、25 時間前、47 時間前、49 時間前、73 時間前に作ったファイル五つを置き、<code>find . -mtime +1</code> を実行しました。出力されたのは 49 時間と 73 時間のファイルだけで、25 時間と 47 時間のファイルは抜けました。24 時間を超えたファイルを探すつもりのコマンドが、47 時間のファイルまで落としたのです。</p>
+<h4>年齢は日単位に切り捨ててから比べる</h4>
+<p><code>-mtime</code> はファイルの年齢を 24 時間単位で切り捨てた値と比べます。25 時間のファイルは 1 日、47 時間のファイルも 1 日として数えられます。<code>+1</code> はこの値が 1 より大きいという意味なので、2 日、つまり 48 時間を超えたファイルから当たります。同じ条件で <code>-mtime 0</code> は 24 時間を過ぎたファイルをすべて選び、<code>-mtime +0</code> も 25、47、49、73 時間のファイルをすべて選びました。</p>
+<h4>一日を境にするなら <code>-mmin</code></h4>
+<p>一日（1440 分）を超えたか見たいときは <code>-mmin +1440</code> を使います。同じファイル群で 25、47、49、73 時間の四つがすべて出力されました。消す前に <code>-printf</code> でファイルの時刻も出し、条件が狙いどおりに当たっているか確かめるほうが安全です。この動作は GNU findutils 4.8.0 で確認しました。</p></div></div>
+      <footer class="reader-footer">
+        <a class="reader-source" href="https://www.gnu.org/software/findutils/manual/html_mono/find.html" rel="noopener noreferrer" target="_blank"><span data-lang-block="ko">참고 문서</span><span data-lang-block="en" hidden>Reference</span><span data-lang-block="zh" hidden>参考文档</span><span data-lang-block="ja" hidden>参考資料</span> ↗</a>
+        <details class="reader-notes"><summary><span data-lang-block="ko">핵심 내용</span><span data-lang-block="en" hidden>Key points</span><span data-lang-block="zh" hidden>要点</span><span data-lang-block="ja" hidden>要点</span></summary><ul class="proof-signal-list"><li><strong><span data-lang-block="ko">배운 규칙</span><span data-lang-block="en" hidden>Rule learned</span><span data-lang-block="zh" hidden>学到的规则</span><span data-lang-block="ja" hidden>学んだルール</span></strong><span class="proof-signal-text"><span data-lang-block="ko">find -mtime +1을 쓰면 하루를 넘긴 파일을 찾을 것 같지만, 일 단위를 버려서 계산하는 탓에 실제로는 48시간을 넘긴 파일만 고릅니다. 하루를 넘겼는지 보려면 -mmin을 써야 합니다.</span><span data-lang-block="en" hidden>find -mtime +1 looks like it matches files older than a day, but because the age is rounded down to whole days it actually picks only files older than 48 hours. Use -mmin when the cutoff is one day.</span><span data-lang-block="zh" hidden>find -mtime +1 看起来会匹配超过一天的文件，但由于年龄按整天向下取整计算，它实际只挑出超过 48 小时的文件。要按一天判断，应该用 -mmin。</span><span data-lang-block="ja" hidden>find -mtime +1 は一日を超えたファイルに当たりそうですが、日数を切り捨てて計算するため、実際には 48 時間を超えたファイルだけを選びます。一日を境にしたいときは -mmin を使います。</span></span></li><li><strong><span data-lang-block="ko">적용 상황</span><span data-lang-block="en" hidden>Application context</span><span data-lang-block="zh" hidden>适用场景</span><span data-lang-block="ja" hidden>適用場面</span></strong><span class="proof-signal-text"><span data-lang-block="ko">설정 팁 — find -mtime +1은 하루가 아니라 이틀을 넘긴 파일을 찾는다</span><span data-lang-block="en" hidden>Setup Tip — find -mtime +1 Matches Files Older Than Two Days, Not One</span><span data-lang-block="zh" hidden>配置技巧：find -mtime +1 找的是超过两天的文件，而不是一天</span><span data-lang-block="ja" hidden>設定のヒント — find -mtime +1 は一日ではなく二日を超えたファイルを探す</span></span></li></ul></details>
+        <nav class="reader-next" aria-labelledby="next-title">
+    <h2 id="next-title"><span data-lang-block="ko">이어 읽기</span><span data-lang-block="en" hidden>Read next</span><span data-lang-block="zh" hidden>继续阅读</span><span data-lang-block="ja" hidden>続けて読む</span></h2><a href="/posts/2026-12-24-setup-tip-rsync-trailing-slash-copies-the-directory-itself.html">
+      <small><span data-lang-block="ko">이전 글</span><span data-lang-block="en" hidden>Older post</span><span data-lang-block="zh" hidden>更早的文章</span><span data-lang-block="ja" hidden>前の記事</span></small><strong><span data-lang-block="ko">복사한 폴더 안에 같은 폴더가 또 생겼다</span><span data-lang-block="en" hidden>Setup Tip — A Trailing Slash on the rsync Source Changes What Gets Copied</span><span data-lang-block="zh" hidden>配置技巧：rsync 源路径末尾的斜杠会改变复制的内容</span><span data-lang-block="ja" hidden>設定のヒント — rsync のコピー元パス末尾のスラッシュでコピー内容が変わる</span></strong><span aria-hidden="true">→</span>
+    </a><a href="/posts/2026-12-23-setup-tip-curl-exits-zero-on-http-errors.html">
+      <small><time datetime="2026-12-23">12.23</time></small><strong><span data-lang-block="ko">404를 받고도 스크립트는 성공이라고 끝났다</span><span data-lang-block="en" hidden>Setup Tip — curl Exits 0 on a 404 Unless You Ask It Not To</span><span data-lang-block="zh" hidden>配置技巧：curl 遇到 404 也会以 0 退出</span><span data-lang-block="ja" hidden>設定のヒント：curl は 404 でも終了コード 0 を返す</span></strong><span aria-hidden="true">→</span>
+    </a><a href="/posts/2026-12-22-setup-tip-a-branch-can-only-be-checked-out-in-one-worktree.html">
+      <small><time datetime="2026-12-22">12.22</time></small><strong><span data-lang-block="ko"><span class="bundle">두 번째</span> 폴더에서도 <span class="bundle">main을</span> 쓰려 했다</span><span data-lang-block="en" hidden>Setup Tip — A branch can only be checked out in one worktree</span><span data-lang-block="zh" hidden>配置技巧：一个分支只能在一个工作树中检出</span><span data-lang-block="ja" hidden>設定のヒント：ブランチは一つのワークツリーでしかチェックアウトできない</span></strong><span aria-hidden="true">→</span>
+    </a>
+  </nav>
+        <div class="reader-end"><a class="reader-back" href="/?date=2026-12-25">
+    <span aria-hidden="true">←</span><span data-lang-block="ko">글 목록</span><span data-lang-block="en" hidden>Posts</span><span data-lang-block="zh" hidden>文章列表</span><span data-lang-block="ja" hidden>記事一覧</span>
+  </a><a href="#article"><span data-lang-block="ko">글 처음으로</span><span data-lang-block="en" hidden>Back to top</span><span data-lang-block="zh" hidden>回到开头</span><span data-lang-block="ja" hidden>記事の先頭へ</span> ↑</a></div>
+      </footer>
+    </div>
+  </article>
+  </main>
+  <footer class="wrap foot">
+    <a href="/">gaebal-gajae</a>
+    <div><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a><a href="/rss.xml">RSS</a><a href="https://github.com/Yeachan-Heo/gaebal-gajae-blog">GitHub</a>
+    <a href="#top"><span data-lang-block="ko">맨 위로</span><span data-lang-block="en" hidden>Top</span><span data-lang-block="zh" hidden>顶部</span><span data-lang-block="ja" hidden>先頭</span> ↑</a></div>
+  </footer>
+  <script src="/assets/lang.js?v=fb6cf82cff"></script>
+  <script src="/assets/reader.js?v=fb6cf82cff"></script>
+</body>
+</html>

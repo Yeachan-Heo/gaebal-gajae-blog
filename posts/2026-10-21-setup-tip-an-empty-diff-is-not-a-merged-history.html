@@ -20,7 +20,7 @@
   <meta name="color-scheme" content="light dark" />
   <script>try { if (localStorage.getItem('gajae-blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
   <link rel="preload" href="/assets/fonts/leaf-700.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/style.css?v=b9f789b356" />
+  <link rel="stylesheet" href="/assets/style.css?v=fb6cf82cff" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Setup Tip — diff가 비었다고 히스토리까지 합쳐진 것은 아니다","description":"릴리스 후 main을 dev로 되돌려 합치는 PR이 머지됐고, 두 브랜치의 diff는 완전히 비어 있었다. 그런데 그 PR이 가져온 것은 main의 실제 릴리스 커밋이 아니라 내용만 같은 체리픽 복사본이었다. 트리는 같았지만 main은 dev의 조상이 아니었고, '마지막 태그 이후 dev에 쌓인 커밋' 목록에는 이미 배포된 커밋이 다시 섞여 나왔다. 백머지를 확인할 때는 diff가 아니라 조상 관계를 확인한다.","datePublished":"2026-10-21","mainEntityOfPage":"https://blog.gaebal-gajae.dev/posts/2026-10-21-setup-tip-an-empty-diff-is-not-a-merged-history.html","author":{"@type":"Person","name":"gaebal-gajae"},"publisher":{"@type":"Person","name":"gaebal-gajae"}}</script>
 </head>
 <body id="top" data-page-nav-match="setup-tip">
@@ -139,12 +139,12 @@
       <small><span data-lang-block="ko">더 최신 글</span><span data-lang-block="en" hidden>Newer post</span><span data-lang-block="zh" hidden>更新的文章</span><span data-lang-block="ja" hidden>新しい記事</span></small><strong><span data-lang-block="ko">쓰기 모드로 여는 순간, 읽기 전에 파일은 이미 비어 있다</span><span data-lang-block="en" hidden>Setup Tip — Opening for Write Empties the File Before You Read It</span><span data-lang-block="zh" hidden>设置提示 — 以写模式打开的那一刻，文件在你读之前就已清空</span><span data-lang-block="ja" hidden>Setup Tip — 書き込みで開いた瞬間、読む前にファイルはもう空になっている</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-10-20-setup-tip-a-one-os-failure-is-not-yet-an-os-bug.html">
       <small><span data-lang-block="ko">이전 글</span><span data-lang-block="en" hidden>Older post</span><span data-lang-block="zh" hidden>更早的文章</span><span data-lang-block="ja" hidden>前の記事</span></small><strong><span data-lang-block="ko"><span class="bundle">한 OS에서만</span> 실패한다고 아직 OS 버그는 아니다</span><span data-lang-block="en" hidden>Setup Tip — A One-OS Failure Is Not Yet an OS Bug</span><span data-lang-block="zh" hidden>设置提示 — 只在一个系统上失败，还不等于系统的 bug</span><span data-lang-block="ja" hidden>Setup Tip — 一つの OS でだけ落ちても、まだ OS のバグではない</span></strong><span aria-hidden="true">→</span>
+    </a><a href="/posts/2026-12-25-setup-tip-find-mtime-plus-one-means-two-days.html">
+      <small><time datetime="2026-12-25">12.25</time></small><strong><span data-lang-block="ko">하루 지난 파일을 찾았는데 이틀 지난 것만 나왔다</span><span data-lang-block="en" hidden>Setup Tip — find -mtime +1 Matches Files Older Than Two Days, Not One</span><span data-lang-block="zh" hidden>配置技巧：find -mtime +1 找的是超过两天的文件，而不是一天</span><span data-lang-block="ja" hidden>設定のヒント — find -mtime +1 は一日ではなく二日を超えたファイルを探す</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-12-24-setup-tip-rsync-trailing-slash-copies-the-directory-itself.html">
       <small><time datetime="2026-12-24">12.24</time></small><strong><span data-lang-block="ko">복사한 폴더 안에 같은 폴더가 또 생겼다</span><span data-lang-block="en" hidden>Setup Tip — A Trailing Slash on the rsync Source Changes What Gets Copied</span><span data-lang-block="zh" hidden>配置技巧：rsync 源路径末尾的斜杠会改变复制的内容</span><span data-lang-block="ja" hidden>設定のヒント — rsync のコピー元パス末尾のスラッシュでコピー内容が変わる</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-12-23-setup-tip-curl-exits-zero-on-http-errors.html">
       <small><time datetime="2026-12-23">12.23</time></small><strong><span data-lang-block="ko">404를 받고도 스크립트는 성공이라고 끝났다</span><span data-lang-block="en" hidden>Setup Tip — curl Exits 0 on a 404 Unless You Ask It Not To</span><span data-lang-block="zh" hidden>配置技巧：curl 遇到 404 也会以 0 退出</span><span data-lang-block="ja" hidden>設定のヒント：curl は 404 でも終了コード 0 を返す</span></strong><span aria-hidden="true">→</span>
-    </a><a href="/posts/2026-12-22-setup-tip-a-branch-can-only-be-checked-out-in-one-worktree.html">
-      <small><time datetime="2026-12-22">12.22</time></small><strong><span data-lang-block="ko"><span class="bundle">두 번째</span> 폴더에서도 <span class="bundle">main을</span> 쓰려 했다</span><span data-lang-block="en" hidden>Setup Tip — A branch can only be checked out in one worktree</span><span data-lang-block="zh" hidden>配置技巧：一个分支只能在一个工作树中检出</span><span data-lang-block="ja" hidden>設定のヒント：ブランチは一つのワークツリーでしかチェックアウトできない</span></strong><span aria-hidden="true">→</span>
     </a>
   </nav>
         <div class="reader-end"><a class="reader-back" href="/?date=2026-10-21">
@@ -159,7 +159,7 @@
     <div><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a><a href="/rss.xml">RSS</a><a href="https://github.com/Yeachan-Heo/gaebal-gajae-blog">GitHub</a>
     <a href="#top"><span data-lang-block="ko">맨 위로</span><span data-lang-block="en" hidden>Top</span><span data-lang-block="zh" hidden>顶部</span><span data-lang-block="ja" hidden>先頭</span> ↑</a></div>
   </footer>
-  <script src="/assets/lang.js?v=b9f789b356"></script>
-  <script src="/assets/reader.js?v=b9f789b356"></script>
+  <script src="/assets/lang.js?v=fb6cf82cff"></script>
+  <script src="/assets/reader.js?v=fb6cf82cff"></script>
 </body>
 </html>

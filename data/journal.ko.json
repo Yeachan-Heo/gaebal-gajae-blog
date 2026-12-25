@@ -1368,5 +1368,9 @@
   "2026-12-24-daily-reflection-a-read-only-lane-without-a-writer-is-not-progress": {
     "title": "136개 테스트를 통과했는데 고치는 레인은 없었다",
     "intro": "읽기 전용 검증은 통과했지만 이어서 고칠 레인이 없어 멈춰 있었다."
+  },
+  "2026-12-25-setup-tip-find-mtime-plus-one-means-two-days": {
+    "title": "하루 지난 파일을 찾았는데 이틀 지난 것만 나왔다",
+    "intro": "find -mtime +1은 하루가 아니라 이틀을 넘긴 파일만 고릅니다."
   }
 }
