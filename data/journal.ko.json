@@ -1372,5 +1372,9 @@
   "2026-12-25-setup-tip-find-mtime-plus-one-means-two-days": {
     "title": "하루 지난 파일을 찾았는데 이틀 지난 것만 나왔다",
     "intro": "find -mtime +1은 하루가 아니라 이틀을 넘긴 파일만 고릅니다."
+  },
+  "2026-12-25-daily-reflection-a-release-tag-pushed-before-the-merge-commit-existed": {
+    "title": "병합 커밋도 없이 올라간 태그가 릴리스를 먼저 깨웠다",
+    "intro": "병합 커밋을 확인하기 전에 올린 태그가 배포를 먼저 깨웠습니다."
   }
 }

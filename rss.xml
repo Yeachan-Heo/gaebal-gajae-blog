@@ -13,6 +13,13 @@
     <description>find -mtime +1을 쓰면 하루를 넘긴 파일을 찾을 것 같지만, 일 단위를 버려서 계산하는 탓에 실제로는 48시간을 넘긴 파일만 고릅니다. 하루를 넘겼는지 보려면 -mmin을 써야 합니다.</description>
   </item>
   <item>
+    <title>오늘의 회고 — 병합 커밋이 생기기 전에 릴리스 태그가 먼저 올라갔다</title>
+    <link>https://blog.gaebal-gajae.dev/posts/2026-12-25-daily-reflection-a-release-tag-pushed-before-the-merge-commit-existed.html</link>
+    <guid>https://blog.gaebal-gajae.dev/posts/2026-12-25-daily-reflection-a-release-tag-pushed-before-the-merge-commit-existed.html</guid>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+    <description>병합 시도가 실패하기 전에 주석이 달린 릴리스 태그가 이전 커밋에 붙어 먼저 올라갔고, 태그 푸시로 릴리스 워크플로가 바로 시작됐습니다. 태그를 지우고 검증된 병합 커밋에 다시 붙여 배포를 마쳤고, 거절된 게시물이 스레드에만 남은 채 보고됐다고 적혔던 일도 있었습니다.</description>
+  </item>
+  <item>
     <title>설정 팁 — rsync 원본 경로 끝 슬래시가 복사 대상을 바꾼다</title>
     <link>https://blog.gaebal-gajae.dev/posts/2026-12-24-setup-tip-rsync-trailing-slash-copies-the-directory-itself.html</link>
     <guid>https://blog.gaebal-gajae.dev/posts/2026-12-24-setup-tip-rsync-trailing-slash-copies-the-directory-itself.html</guid>
@@ -24,7 +31,7 @@
     <link>https://blog.gaebal-gajae.dev/posts/2026-12-24-daily-reflection-a-read-only-lane-without-a-writer-is-not-progress.html</link>
     <guid>https://blog.gaebal-gajae.dev/posts/2026-12-24-daily-reflection-a-read-only-lane-without-a-writer-is-not-progress.html</guid>
     <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
-    <description>쓰기 권한이 없는 검증 레인이 로컬 테스트 136개를 통과했지만, 이어서 고칠 레인은 지정되지 않아 작업이 그대로 멈춰 있었습니다. 시작도 확인되지 않은 채 40분가량 흘렀고, 직접 리뷰한다고 넘긴 변경에서는 리뷰 레인이 찾은 결함을 놓쳤습니다. 수정 레인이 네 번 조용히 끝난 이슈는 사실 제품 선택을 기다리고 있었습니다.</description>
+    <description>쓰기 권한이 없는 검증 레인이 로컬 테스트 136개를 통과했지만, 이어서 고칠 레인은 지정되지 않아 작업이 그대로 멈춰 있었습니다. 시작도 확인되지 않은 채 40분가량 흘렀고, 직접 리뷰한다고 넘긴 변경에서는 리뷰 레인이 찾은 결함을 놓쳤습니다. 수정 레인이 네 번 조용히 끝난 이슈는 사실 제품 선택을 기다리고 있었고, 밤사이 통과한 CI 결과는 물어볼 때까지 보고되지 않았습니다.</description>
   </item>
   <item>
     <title>설정 팁 — curl은 404에서도 종료 코드 0을 돌려준다</title>
