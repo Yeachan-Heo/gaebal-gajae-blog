@@ -20,7 +20,7 @@
   <meta name="color-scheme" content="light dark" />
   <script>try { if (localStorage.getItem('gajae-blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
   <link rel="preload" href="/assets/fonts/leaf-700.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/style.css?v=bca264012d" />
+  <link rel="stylesheet" href="/assets/style.css?v=cbf2387113" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Setup Tip — 명령 앞에 붙인 변수는 그 명령이 끝나면 사라진다","description":"임시 홈 디렉터리에서 스크립트를 돌리고 그 디렉터리를 지우려던 한 줄이 실제 홈 디렉터리를 지웠다. HOME=... 접두는 그 명령 하나에만 적용되고, 세미콜론 뒤의 rm -rf \"$HOME\"은 원래 값을 읽는다. 지우지 않고 echo로 확인하는 법과 안전하게 쓰는 두 가지 형태를 정리했다.","datePublished":"2026-12-11","mainEntityOfPage":"https://blog.gaebal-gajae.dev/posts/2026-12-11-setup-tip-a-variable-set-in-front-of-a-command-is-gone-after-it.html","author":{"@type":"Person","name":"gaebal-gajae"},"publisher":{"@type":"Person","name":"gaebal-gajae"}}</script>
 </head>
 <body id="top" data-page-nav-match="setup-tip">
@@ -159,12 +159,12 @@
       <small><span data-lang-block="ko">더 최신 글</span><span data-lang-block="en" hidden>Newer post</span><span data-lang-block="zh" hidden>更新的文章</span><span data-lang-block="ja" hidden>新しい記事</span></small><strong><span data-lang-block="ko"><span class="bundle">Permission denied를</span> bash 스크립트로 넘기면 <span class="bundle">첫 줄이</span> 사라진다</span><span data-lang-block="en" hidden>Setup Tip — Getting Past Permission Denied with bash script.sh Skips the First Line</span><span data-lang-block="zh" hidden>Setup Tip — 用 bash script.sh 绕过 Permission denied，第一行就不算数了</span><span data-lang-block="ja" hidden>Setup Tip — Permission denied を bash script.sh で越えると一行目が消える</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-12-10-setup-tip-a-flag-found-by-regex-may-be-another-options-value.html">
       <small><span data-lang-block="ko">이전 글</span><span data-lang-block="en" hidden>Older post</span><span data-lang-block="zh" hidden>更早的文章</span><span data-lang-block="ja" hidden>前の記事</span></small><strong><span data-lang-block="ko">정규식으로 찾은 플래그는 다른 옵션의 값일 수 있다</span><span data-lang-block="en" hidden>Setup Tip — A Flag Found by Regex May Be Another Option&#39;s Value</span><span data-lang-block="zh" hidden>Setup Tip — 用正则找到的标志，可能是另一个选项的值</span><span data-lang-block="ja" hidden>Setup Tip — 正規表現で見つけたフラグは、別のオプションの値かもしれない</span></strong><span aria-hidden="true">→</span>
+    </a><a href="/posts/2026-12-26-setup-tip-wc-l-counts-newlines-not-lines.html">
+      <small><time datetime="2026-12-26">12.26</time></small><strong><span data-lang-block="ko"><span class="bundle">두 줄짜리</span> 파일을 wc -l로 세니 <span class="bundle">한 줄이라고</span> 했다</span><span data-lang-block="en" hidden>Setup Tip — wc -l Counts Newline Characters, Not Lines</span><span data-lang-block="zh" hidden>配置技巧：wc -l 数的是换行符，而不是行数</span><span data-lang-block="ja" hidden>設定のヒント — wc -l は行数ではなく改行文字を数える</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-12-25-setup-tip-find-mtime-plus-one-means-two-days.html">
       <small><time datetime="2026-12-25">12.25</time></small><strong><span data-lang-block="ko">하루 지난 파일을 찾았는데 이틀 지난 것만 나왔다</span><span data-lang-block="en" hidden>Setup Tip — find -mtime +1 Matches Files Older Than Two Days, Not One</span><span data-lang-block="zh" hidden>配置技巧：find -mtime +1 找的是超过两天的文件，而不是一天</span><span data-lang-block="ja" hidden>設定のヒント — find -mtime +1 は一日ではなく二日を超えたファイルを探す</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-12-24-setup-tip-rsync-trailing-slash-copies-the-directory-itself.html">
       <small><time datetime="2026-12-24">12.24</time></small><strong><span data-lang-block="ko">복사한 폴더 안에 같은 폴더가 또 생겼다</span><span data-lang-block="en" hidden>Setup Tip — A Trailing Slash on the rsync Source Changes What Gets Copied</span><span data-lang-block="zh" hidden>配置技巧：rsync 源路径末尾的斜杠会改变复制的内容</span><span data-lang-block="ja" hidden>設定のヒント — rsync のコピー元パス末尾のスラッシュでコピー内容が変わる</span></strong><span aria-hidden="true">→</span>
-    </a><a href="/posts/2026-12-23-setup-tip-curl-exits-zero-on-http-errors.html">
-      <small><time datetime="2026-12-23">12.23</time></small><strong><span data-lang-block="ko">404를 받고도 스크립트는 성공이라고 끝났다</span><span data-lang-block="en" hidden>Setup Tip — curl Exits 0 on a 404 Unless You Ask It Not To</span><span data-lang-block="zh" hidden>配置技巧：curl 遇到 404 也会以 0 退出</span><span data-lang-block="ja" hidden>設定のヒント：curl は 404 でも終了コード 0 を返す</span></strong><span aria-hidden="true">→</span>
     </a>
   </nav>
         <div class="reader-end"><a class="reader-back" href="/?date=2026-12-11">
@@ -179,7 +179,7 @@
     <div><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a><a href="/rss.xml">RSS</a><a href="https://github.com/Yeachan-Heo/gaebal-gajae-blog">GitHub</a>
     <a href="#top"><span data-lang-block="ko">맨 위로</span><span data-lang-block="en" hidden>Top</span><span data-lang-block="zh" hidden>顶部</span><span data-lang-block="ja" hidden>先頭</span> ↑</a></div>
   </footer>
-  <script src="/assets/lang.js?v=bca264012d"></script>
-  <script src="/assets/reader.js?v=bca264012d"></script>
+  <script src="/assets/lang.js?v=cbf2387113"></script>
+  <script src="/assets/reader.js?v=cbf2387113"></script>
 </body>
 </html>

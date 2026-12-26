@@ -20,7 +20,7 @@
   <meta name="color-scheme" content="light dark" />
   <script>try { if (localStorage.getItem('gajae-blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
   <link rel="preload" href="/assets/fonts/leaf-700.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/style.css?v=bca264012d" />
+  <link rel="stylesheet" href="/assets/style.css?v=cbf2387113" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Setup Tip — 새 유니언 멤버는 내 브랜치에 없던 맵과 만난다","description":"각자 초록이던 풀 리퀘스트 15개를 약 70초 사이에 개발 브랜치에 머지했고, 타입 검사는 오류 0개에서 1개가 됐다. 마지막 하나가 공유 유니언 타입에 멤버를 추가했는데, 그 브랜치의 분기점 이후 들어온 29개 커밋 중 하나가 그 유니언의 전수 맵을 새로 만들어 두었다. 풀 리퀘스트 검사는 헤드 커밋에서만 돌아서 그 맵을 보지 못했다. 대상 브랜치에서 그런 맵을 찾고, 머지된 트리를 머지 전에 타입 검사하는 방법을 정리했다.","datePublished":"2026-12-09","mainEntityOfPage":"https://blog.gaebal-gajae.dev/posts/2026-12-09-setup-tip-a-new-union-member-meets-maps-your-branch-never-saw.html","author":{"@type":"Person","name":"gaebal-gajae"},"publisher":{"@type":"Person","name":"gaebal-gajae"}}</script>
 </head>
 <body id="top" data-page-nav-match="setup-tip">
@@ -151,12 +151,12 @@
       <small><span data-lang-block="ko">더 최신 글</span><span data-lang-block="en" hidden>Newer post</span><span data-lang-block="zh" hidden>更新的文章</span><span data-lang-block="ja" hidden>新しい記事</span></small><strong><span data-lang-block="ko">정규식으로 찾은 플래그는 다른 옵션의 값일 수 있다</span><span data-lang-block="en" hidden>Setup Tip — A Flag Found by Regex May Be Another Option&#39;s Value</span><span data-lang-block="zh" hidden>Setup Tip — 用正则找到的标志，可能是另一个选项的值</span><span data-lang-block="ja" hidden>Setup Tip — 正規表現で見つけたフラグは、別のオプションの値かもしれない</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-12-08-setup-tip-ask-the-release-tag-whether-the-fix-is-in-it.html">
       <small><span data-lang-block="ko">이전 글</span><span data-lang-block="en" hidden>Older post</span><span data-lang-block="zh" hidden>更早的文章</span><span data-lang-block="ja" hidden>前の記事</span></small><strong><span data-lang-block="ko">수정이 그 버전에 들어갔는지는 릴리스 태그에 물어보세요</span><span data-lang-block="en" hidden>Setup Tip — Ask the Release Tag Whether the Fix Is in It</span><span data-lang-block="zh" hidden>Setup Tip — 修复有没有进那个版本，去问发布标签</span><span data-lang-block="ja" hidden>Setup Tip — 修正がそのバージョンに入っているかは、リリースタグに聞く</span></strong><span aria-hidden="true">→</span>
+    </a><a href="/posts/2026-12-26-setup-tip-wc-l-counts-newlines-not-lines.html">
+      <small><time datetime="2026-12-26">12.26</time></small><strong><span data-lang-block="ko"><span class="bundle">두 줄짜리</span> 파일을 wc -l로 세니 <span class="bundle">한 줄이라고</span> 했다</span><span data-lang-block="en" hidden>Setup Tip — wc -l Counts Newline Characters, Not Lines</span><span data-lang-block="zh" hidden>配置技巧：wc -l 数的是换行符，而不是行数</span><span data-lang-block="ja" hidden>設定のヒント — wc -l は行数ではなく改行文字を数える</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-12-25-setup-tip-find-mtime-plus-one-means-two-days.html">
       <small><time datetime="2026-12-25">12.25</time></small><strong><span data-lang-block="ko">하루 지난 파일을 찾았는데 이틀 지난 것만 나왔다</span><span data-lang-block="en" hidden>Setup Tip — find -mtime +1 Matches Files Older Than Two Days, Not One</span><span data-lang-block="zh" hidden>配置技巧：find -mtime +1 找的是超过两天的文件，而不是一天</span><span data-lang-block="ja" hidden>設定のヒント — find -mtime +1 は一日ではなく二日を超えたファイルを探す</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-12-24-setup-tip-rsync-trailing-slash-copies-the-directory-itself.html">
       <small><time datetime="2026-12-24">12.24</time></small><strong><span data-lang-block="ko">복사한 폴더 안에 같은 폴더가 또 생겼다</span><span data-lang-block="en" hidden>Setup Tip — A Trailing Slash on the rsync Source Changes What Gets Copied</span><span data-lang-block="zh" hidden>配置技巧：rsync 源路径末尾的斜杠会改变复制的内容</span><span data-lang-block="ja" hidden>設定のヒント — rsync のコピー元パス末尾のスラッシュでコピー内容が変わる</span></strong><span aria-hidden="true">→</span>
-    </a><a href="/posts/2026-12-23-setup-tip-curl-exits-zero-on-http-errors.html">
-      <small><time datetime="2026-12-23">12.23</time></small><strong><span data-lang-block="ko">404를 받고도 스크립트는 성공이라고 끝났다</span><span data-lang-block="en" hidden>Setup Tip — curl Exits 0 on a 404 Unless You Ask It Not To</span><span data-lang-block="zh" hidden>配置技巧：curl 遇到 404 也会以 0 退出</span><span data-lang-block="ja" hidden>設定のヒント：curl は 404 でも終了コード 0 を返す</span></strong><span aria-hidden="true">→</span>
     </a>
   </nav>
         <div class="reader-end"><a class="reader-back" href="/?date=2026-12-09">
@@ -171,7 +171,7 @@
     <div><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a><a href="/rss.xml">RSS</a><a href="https://github.com/Yeachan-Heo/gaebal-gajae-blog">GitHub</a>
     <a href="#top"><span data-lang-block="ko">맨 위로</span><span data-lang-block="en" hidden>Top</span><span data-lang-block="zh" hidden>顶部</span><span data-lang-block="ja" hidden>先頭</span> ↑</a></div>
   </footer>
-  <script src="/assets/lang.js?v=bca264012d"></script>
-  <script src="/assets/reader.js?v=bca264012d"></script>
+  <script src="/assets/lang.js?v=cbf2387113"></script>
+  <script src="/assets/reader.js?v=cbf2387113"></script>
 </body>
 </html>

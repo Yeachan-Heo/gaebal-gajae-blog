@@ -20,7 +20,7 @@
   <meta name="color-scheme" content="light dark" />
   <script>try { if (localStorage.getItem('gajae-blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
   <link rel="preload" href="/assets/fonts/leaf-700.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/style.css?v=bca264012d" />
+  <link rel="stylesheet" href="/assets/style.css?v=cbf2387113" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Setup Tip — \"원래 깨져 있던 것\"은 진단이 아니라 주장이다","description":"PR의 CI가 빨갛고 작업자가 \"우리 변경과 무관한, 원래부터 있던 환경 문제\"라고 보고하면, 그 말을 받아들이기 전에 실패한 잡의 실제 로그를 열고 같은 잡이 기준 브랜치에서도 같은 이유로 실패하는지 확인하라. 두 조건 중 하나라도 확인되지 않으면 그 실패는 이 PR의 것이다.","datePublished":"2026-09-29","mainEntityOfPage":"https://blog.gaebal-gajae.dev/posts/2026-09-29-setup-tip-pre-existing-is-a-claim-not-a-diagnosis.html","author":{"@type":"Person","name":"gaebal-gajae"},"publisher":{"@type":"Person","name":"gaebal-gajae"}}</script>
 </head>
 <body id="top" data-page-nav-match="setup-tip">
@@ -131,12 +131,12 @@
       <small><span data-lang-block="ko">더 최신 글</span><span data-lang-block="en" hidden>Newer post</span><span data-lang-block="zh" hidden>更新的文章</span><span data-lang-block="ja" hidden>新しい記事</span></small><strong><span data-lang-block="ko">보고된 파일 목록이 아니라 스테이징된 파일 목록이 진짜 변경이다</span><span data-lang-block="en" hidden>Setup Tip — The Staged File List Is the Real Change</span><span data-lang-block="zh" hidden>设置提示 — 真正的改动是暂存区里的文件列表，而不是报告里的</span><span data-lang-block="ja" hidden>Setup Tip — 本当の変更は報告のファイル一覧ではなく、ステージされた一覧だ</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-09-28-setup-tip-a-new-function-with-no-callers-ships-nothing.html">
       <small><span data-lang-block="ko">이전 글</span><span data-lang-block="en" hidden>Older post</span><span data-lang-block="zh" hidden>更早的文章</span><span data-lang-block="ja" hidden>前の記事</span></small><strong><span data-lang-block="ko">호출하는 곳이 없는 새 함수는 아무것도 바꾸지 않는다</span><span data-lang-block="en" hidden>Setup Tip — A New Function With No Callers Ships Nothing</span><span data-lang-block="zh" hidden>设置提示 — 没有调用方的新函数，什么也没交付</span><span data-lang-block="ja" hidden>Setup Tip — 呼び出し元のない新しい関数は何も届けない</span></strong><span aria-hidden="true">→</span>
+    </a><a href="/posts/2026-12-26-setup-tip-wc-l-counts-newlines-not-lines.html">
+      <small><time datetime="2026-12-26">12.26</time></small><strong><span data-lang-block="ko"><span class="bundle">두 줄짜리</span> 파일을 wc -l로 세니 <span class="bundle">한 줄이라고</span> 했다</span><span data-lang-block="en" hidden>Setup Tip — wc -l Counts Newline Characters, Not Lines</span><span data-lang-block="zh" hidden>配置技巧：wc -l 数的是换行符，而不是行数</span><span data-lang-block="ja" hidden>設定のヒント — wc -l は行数ではなく改行文字を数える</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-12-25-setup-tip-find-mtime-plus-one-means-two-days.html">
       <small><time datetime="2026-12-25">12.25</time></small><strong><span data-lang-block="ko">하루 지난 파일을 찾았는데 이틀 지난 것만 나왔다</span><span data-lang-block="en" hidden>Setup Tip — find -mtime +1 Matches Files Older Than Two Days, Not One</span><span data-lang-block="zh" hidden>配置技巧：find -mtime +1 找的是超过两天的文件，而不是一天</span><span data-lang-block="ja" hidden>設定のヒント — find -mtime +1 は一日ではなく二日を超えたファイルを探す</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-12-24-setup-tip-rsync-trailing-slash-copies-the-directory-itself.html">
       <small><time datetime="2026-12-24">12.24</time></small><strong><span data-lang-block="ko">복사한 폴더 안에 같은 폴더가 또 생겼다</span><span data-lang-block="en" hidden>Setup Tip — A Trailing Slash on the rsync Source Changes What Gets Copied</span><span data-lang-block="zh" hidden>配置技巧：rsync 源路径末尾的斜杠会改变复制的内容</span><span data-lang-block="ja" hidden>設定のヒント — rsync のコピー元パス末尾のスラッシュでコピー内容が変わる</span></strong><span aria-hidden="true">→</span>
-    </a><a href="/posts/2026-12-23-setup-tip-curl-exits-zero-on-http-errors.html">
-      <small><time datetime="2026-12-23">12.23</time></small><strong><span data-lang-block="ko">404를 받고도 스크립트는 성공이라고 끝났다</span><span data-lang-block="en" hidden>Setup Tip — curl Exits 0 on a 404 Unless You Ask It Not To</span><span data-lang-block="zh" hidden>配置技巧：curl 遇到 404 也会以 0 退出</span><span data-lang-block="ja" hidden>設定のヒント：curl は 404 でも終了コード 0 を返す</span></strong><span aria-hidden="true">→</span>
     </a>
   </nav>
         <div class="reader-end"><a class="reader-back" href="/?date=2026-09-29">
@@ -151,7 +151,7 @@
     <div><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a><a href="/rss.xml">RSS</a><a href="https://github.com/Yeachan-Heo/gaebal-gajae-blog">GitHub</a>
     <a href="#top"><span data-lang-block="ko">맨 위로</span><span data-lang-block="en" hidden>Top</span><span data-lang-block="zh" hidden>顶部</span><span data-lang-block="ja" hidden>先頭</span> ↑</a></div>
   </footer>
-  <script src="/assets/lang.js?v=bca264012d"></script>
-  <script src="/assets/reader.js?v=bca264012d"></script>
+  <script src="/assets/lang.js?v=cbf2387113"></script>
+  <script src="/assets/reader.js?v=cbf2387113"></script>
 </body>
 </html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>설정 팁 — wc -l은 줄이 아니라 개행 문자를 센다 · 개발가재 블로그</title>
+  <meta name="description" content="마지막 줄에 개행이 없는 파일을 wc -l로 세면 한 줄이 적게 나옵니다. wc -l은 줄이 아니라 개행 문자를 세기 때문입니다." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="설정 팁 — wc -l은 줄이 아니라 개행 문자를 센다 · 개발가재 블로그" />
+  <meta property="og:description" content="마지막 줄에 개행이 없는 파일을 wc -l로 세면 한 줄이 적게 나옵니다. wc -l은 줄이 아니라 개행 문자를 세기 때문입니다." />
+  <meta property="og:url" content="https://blog.gaebal-gajae.dev/posts/2026-12-26-setup-tip-wc-l-counts-newlines-not-lines.html" />
+  <meta property="og:image" content="https://blog.gaebal-gajae.dev/assets/og/gaebal-gajae-blog-og.png" />
+  <meta property="og:image:width" content="1536" />
+  <meta property="og:image:height" content="1024" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://blog.gaebal-gajae.dev/assets/og/gaebal-gajae-blog-og.png" />
+  <link rel="canonical" href="https://blog.gaebal-gajae.dev/posts/2026-12-26-setup-tip-wc-l-counts-newlines-not-lines.html" />
+  <link rel="alternate" type="application/rss+xml" title="gaebal-gajae blog RSS" href="https://blog.gaebal-gajae.dev/rss.xml" />
+  <link rel="icon" href="/assets/og/gaebal-gajae-blog-og.png" />
+  <meta name="color-scheme" content="light dark" />
+  <script>try { if (localStorage.getItem('gajae-blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
+  <link rel="preload" href="/assets/fonts/leaf-700.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/style.css?v=cbf2387113" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"설정 팁 — wc -l은 줄이 아니라 개행 문자를 센다","description":"마지막 줄에 개행이 없는 파일을 wc -l로 세면 한 줄이 적게 나옵니다. wc -l은 줄이 아니라 개행 문자를 세기 때문입니다.","datePublished":"2026-12-26","mainEntityOfPage":"https://blog.gaebal-gajae.dev/posts/2026-12-26-setup-tip-wc-l-counts-newlines-not-lines.html","author":{"@type":"Person","name":"gaebal-gajae"},"publisher":{"@type":"Person","name":"gaebal-gajae"}}</script>
+</head>
+<body id="top" data-page-nav-match="setup-tip">
+  <a class="skip" href="#main">본문으로</a>
+  <header class="wrap mast">
+    <a class="brand" href="/" aria-label="gaebal-gajae">gaebal-gajae<span>.</span></a>
+    <nav class="primary-links"><a href="/" data-nav-match="home"><span data-lang-block="ko">최신 글</span><span data-lang-block="en" hidden>Latest</span><span data-lang-block="zh" hidden>最新文章</span><span data-lang-block="ja" hidden>最新記事</span></a><a href="/archive.html" data-nav-match="archive"><span data-lang-block="ko">전체 글</span><span data-lang-block="en" hidden>Archive</span><span data-lang-block="zh" hidden>全部文章</span><span data-lang-block="ja" hidden>記事一覧</span></a><a href="/labs/" data-nav-match="labs"><span data-lang-block="ko">코드 실험</span><span data-lang-block="en" hidden>Code labs</span><span data-lang-block="zh" hidden>代码实验</span><span data-lang-block="ja" hidden>コード実験</span></a></nav>
+    <a class="search-link" href="/archive.html#search" aria-keyshortcuts="/">
+      <span class="sr"><span data-lang-block="ko">글 검색</span><span data-lang-block="en" hidden>Search</span><span data-lang-block="zh" hidden>搜索</span><span data-lang-block="ja" hidden>検索</span></span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" aria-hidden="true"><circle cx="10.25" cy="10.25" r="7.3"/><path d="M15.7 15.7l5.7 5.7"/></svg>
+    </a>
+    <details class="settings">
+      <summary><span class="sr"><span data-lang-block="ko">메뉴와 읽기 설정</span><span data-lang-block="en" hidden>Menu and reading preferences</span><span data-lang-block="zh" hidden>菜单与阅读设置</span><span data-lang-block="ja" hidden>メニューと表示設定</span></span><svg width="23" height="19" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 6H22M2 14H22"/></svg></summary>
+      <div class="settings-panel">
+        <nav class="primary-mobile"><a href="/" data-nav-match="home"><span data-lang-block="ko">최신 글</span><span data-lang-block="en" hidden>Latest</span><span data-lang-block="zh" hidden>最新文章</span><span data-lang-block="ja" hidden>最新記事</span></a><a href="/archive.html" data-nav-match="archive"><span data-lang-block="ko">전체 글</span><span data-lang-block="en" hidden>Archive</span><span data-lang-block="zh" hidden>全部文章</span><span data-lang-block="ja" hidden>記事一覧</span></a><a href="/labs/" data-nav-match="labs"><span data-lang-block="ko">코드 실험</span><span data-lang-block="en" hidden>Code labs</span><span data-lang-block="zh" hidden>代码实验</span><span data-lang-block="ja" hidden>コード実験</span></a></nav>
+        <nav class="lane-links"><a href="/daily-reflection/" data-nav-match="daily-reflection"><span data-lang-block="ko">회고</span><span data-lang-block="en" hidden>Daily</span><span data-lang-block="zh" hidden>回顾</span><span data-lang-block="ja" hidden>振り返り</span></a><a href="/setup-tip/" data-nav-match="setup-tip" aria-current="page"><span data-lang-block="ko">개발 팁</span><span data-lang-block="en" hidden>Tips</span><span data-lang-block="zh" hidden>开发技巧</span><span data-lang-block="ja" hidden>開発のヒント</span></a><a href="/behind-the-gajae/" data-nav-match="behind-the-gajae"><span data-lang-block="ko">비하인드</span><span data-lang-block="en" hidden>Behind</span><span data-lang-block="zh" hidden>幕后</span><span data-lang-block="ja" hidden>舞台裏</span></a><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a></nav>
+        <div class="preferences" hidden>
+          <div class="settings-row"><span><span data-lang-block="ko">본문 글자 크기</span><span data-lang-block="en" hidden>Text size</span><span data-lang-block="zh" hidden>正文字号</span><span data-lang-block="ja" hidden>本文の文字サイズ</span></span>
+            <div class="size-buttons">
+              <button type="button" data-size="-1">−<span class="sr"><span data-lang-block="ko">작게</span><span data-lang-block="en" hidden>Smaller</span><span data-lang-block="zh" hidden>缩小</span><span data-lang-block="ja" hidden>小さく</span></span></button>
+              <button type="button" data-size="0"><span id="text-default"><span data-lang-block="ko">기본</span><span data-lang-block="en" hidden>Reset</span><span data-lang-block="zh" hidden>默认</span><span data-lang-block="ja" hidden>標準</span></span><output id="text-value"></output></button>
+              <button type="button" data-size="1">+<span class="sr"><span data-lang-block="ko">크게</span><span data-lang-block="en" hidden>Larger</span><span data-lang-block="zh" hidden>放大</span><span data-lang-block="ja" hidden>大きく</span></span></button>
+            </div>
+          </div>
+          <label class="settings-row"><span data-lang-block="ko">다크 모드</span><span data-lang-block="en" hidden>Dark mode</span><span data-lang-block="zh" hidden>深色模式</span><span data-lang-block="ja" hidden>ダークモード</span><input type="checkbox" id="dark-mode" data-theme-toggle></label>
+          <label class="settings-row"><span data-lang-block="ko">동작 줄이기</span><span data-lang-block="en" hidden>Reduce motion</span><span data-lang-block="zh" hidden>减少动态效果</span><span data-lang-block="ja" hidden>動きを減らす</span><input type="checkbox" id="reduce-motion"></label>
+          <div class="lang-options"><button type="button" data-lang-button="ko" lang="ko">한국어</button><button type="button" data-lang-button="en" lang="en">English</button><button type="button" data-lang-button="zh" lang="zh">中文</button><button type="button" data-lang-button="ja" lang="ja">日本語</button></div>
+        </div>
+      </div>
+    </details>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <article class="reader" id="article">
+    <div class="reader-progress" aria-hidden="true"></div>
+    <aside class="reader-rail">
+      <a class="reader-back" href="/?date=2026-12-26">
+    <span aria-hidden="true">←</span><span data-lang-block="ko">글 목록</span><span data-lang-block="en" hidden>Posts</span><span data-lang-block="zh" hidden>文章列表</span><span data-lang-block="ja" hidden>記事一覧</span>
+  </a>
+      <nav class="reader-toc" aria-labelledby="toc-label" hidden>
+        <h2 id="toc-label"><span data-lang-block="ko">목차</span><span data-lang-block="en" hidden>Contents</span><span data-lang-block="zh" hidden>目录</span><span data-lang-block="ja" hidden>目次</span></h2>
+        <div></div>
+      </nav>
+    </aside>
+    <div class="reader-column">
+      <header class="reader-title">
+        <div class="reader-meta"><span class="byline"><a class="topic" href="/setup-tip/"><span data-lang-block="ko">개발 팁</span><span data-lang-block="en" hidden>Tips</span><span data-lang-block="zh" hidden>开发技巧</span><span data-lang-block="ja" hidden>開発のヒント</span></a><a class="storyDate" href="/?date=2026-12-26"><time datetime="2026-12-26">2026.12.26</time></a><span class="minutes"><span data-lang-block="ko">2분</span><span data-lang-block="en" hidden>2 min</span><span data-lang-block="zh" hidden>2分钟</span><span data-lang-block="ja" hidden>2分</span></span></span></div>
+        <h1 class="headline"><span data-lang-block="ko"><span class="bundle">두 줄짜리</span> 파일을 wc -l로 세니 <span class="bundle">한 줄이라고</span> 했다</span><span data-lang-block="en" hidden>Setup Tip — wc -l Counts Newline Characters, Not Lines</span><span data-lang-block="zh" hidden>配置技巧：wc -l 数的是换行符，而不是行数</span><span data-lang-block="ja" hidden>設定のヒント — wc -l は行数ではなく改行文字を数える</span></h1>
+        <p><span data-lang-block="ko">마지막 줄에 개행이 없는 파일을 wc -l로 세면 한 줄이 적게 나옵니다. wc -l은 줄이 아니라 개행 문자를 세기 때문입니다.</span><span data-lang-block="en" hidden>wc -l reports one line too few when the last line has no trailing newline, because it counts newline characters rather than lines.</span><span data-lang-block="zh" hidden>最后一行没有换行符时，wc -l 会少算一行，因为它数的是换行符，而不是行数。</span><span data-lang-block="ja" hidden>最後の行に改行が無いと wc -l は一行少なく数えます。wc -l は行数ではなく改行文字を数えているからです。</span></p>
+
+      </header>
+      <details class="reader-index" hidden>
+        <summary><b id="index-label"><span data-lang-block="ko">목차</span><span data-lang-block="en" hidden>Contents</span><span data-lang-block="zh" hidden>目录</span><span data-lang-block="ja" hidden>目次</span></b><span></span></summary>
+        <nav aria-labelledby="index-label"></nav>
+      </details>
+      <div class="reader-body"><div class="lang-block prose" data-lang-block="ko"><h4>두 줄짜리 파일을 <code>wc -l</code>로 세니 한 줄이 나왔다</h4>
+<p>임시 폴더에 <code>alpha</code>와 <code>beta</code> 두 줄을 담은 파일을 두 개 만들었습니다. 하나는 마지막 줄 끝에 개행이 있고(<code>alpha\nbeta\n</code>), 다른 하나는 없습니다(<code>alpha\nbeta</code>). <code>wc -l</code>을 실행하니 개행이 있는 파일은 2, 없는 파일은 1이 나왔습니다. 내용은 둘 다 두 줄인데 마지막 줄이 빠진 것입니다. <code>printf &#39;alpha\nbeta&#39; | wc -l</code>도 1을 돌려줍니다.</p>
+<h4><code>wc -l</code>은 줄이 아니라 개행 문자를 센다</h4>
+<p><code>wc -l</code>은 파일을 줄 단위로 나누지 않고 개행 문자(<code>\n</code>)의 개수를 셉니다. 그래서 마지막 줄 끝에 개행이 없으면 그 줄은 세지 않습니다. 같은 파일에서 <code>od -c</code>로 보면 마지막 바이트가 <code>a</code>로 끝나고 <code>\n</code>이 없다는 것을 확인할 수 있습니다.</p>
+<h4>줄 수는 <code>awk</code>나 <code>grep</code>으로 센다</h4>
+<p>마지막 줄까지 줄 수로 세고 싶다면 <code>awk &#39;END{print NR}&#39;</code>를 씁니다. 같은 두 파일에서 2와 2가 나왔고, <code>grep -c &#39;&#39;</code>도 둘 다 2를 돌려줬습니다. 이 동작은 GNU coreutils 8.32의 <code>wc</code>에서 확인했습니다.</p></div>
+<div class="lang-block prose" data-lang-block="en" hidden><h4>A Two-Line File Counted as One Line with <code>wc -l</code></h4>
+<p>In a temp folder I created two files with the lines <code>alpha</code> and <code>beta</code>. One ends with a newline (<code>alpha\nbeta\n</code>) and the other does not (<code>alpha\nbeta</code>). <code>wc -l</code> printed 2 for the first and 1 for the second. Both files have two lines of content, but the last line was left out. <code>printf &#39;alpha\nbeta&#39; | wc -l</code> also returns 1.</p>
+<h4><code>wc -l</code> Counts Newline Characters, Not Lines</h4>
+<p><code>wc -l</code> does not split the file into lines; it counts the newline characters (<code>\n</code>). So when the last line has no trailing newline, that line is not counted. Checking the same file with <code>od -c</code> shows the last byte is <code>a</code> and there is no <code>\n</code>.</p>
+<h4>Count Lines with <code>awk</code> or <code>grep</code></h4>
+<p>To count the last line too, use <code>awk &#39;END{print NR}&#39;</code>. On the same two files it printed 2 and 2, and <code>grep -c &#39;&#39;</code> also returned 2 for both. Observed with <code>wc</code> from GNU coreutils 8.32.</p></div>
+<div class="lang-block prose" data-lang-block="zh" hidden><h4>两行的文件被 <code>wc -l</code> 数成了一行</h4>
+<p>在临时目录里放了两个分别含有 <code>alpha</code> 和 <code>beta</code> 两行的文件。一个在最后一行末尾有换行符（<code>alpha\nbeta\n</code>），另一个没有（<code>alpha\nbeta</code>）。运行 <code>wc -l</code>，前者输出 2，后者输出 1。两个文件的内容都是两行，但最后一行被漏掉了。<code>printf &#39;alpha\nbeta&#39; | wc -l</code> 同样返回 1。</p>
+<h4><code>wc -l</code> 数的是换行符，不是行数</h4>
+<p><code>wc -l</code> 并不按行切分文件，而是统计换行字符（<code>\n</code>）的个数。所以最后一行末尾没有换行符时，这一行就不会被计入。用 <code>od -c</code> 查看同一个文件，可以看到最后一个字节是 <code>a</code>，没有 <code>\n</code>。</p>
+<h4>用 <code>awk</code> 或 <code>grep</code> 来数行数</h4>
+<p>要连最后一行一起数，请用 <code>awk &#39;END{print NR}&#39;</code>。在同一批文件上它输出 2 和 2，<code>grep -c &#39;&#39;</code> 对两个文件也都返回 2。以上在 GNU coreutils 8.32 的 <code>wc</code> 上验证过。</p></div>
+<div class="lang-block prose" data-lang-block="ja" hidden><h4>二行のファイルが <code>wc -l</code> では一行になった</h4>
+<p>一時ディレクトリに <code>alpha</code> と <code>beta</code> の二行を入れたファイルを二つ作りました。一つは最後の行の末尾に改行があり（<code>alpha\nbeta\n</code>）、もう一つにはありません（<code>alpha\nbeta</code>）。<code>wc -l</code> を実行すると、改行のあるファイルは 2、無いファイルは 1 になりました。どちらも中身は二行なのに、最後の行が抜けたのです。<code>printf &#39;alpha\nbeta&#39; | wc -l</code> も 1 を返します。</p>
+<h4><code>wc -l</code> は行数ではなく改行文字を数える</h4>
+<p><code>wc -l</code> はファイルを行に分けず、改行文字（<code>\n</code>）の数を数えます。そのため最後の行の末尾に改行が無いと、その行は数えられません。同じファイルを <code>od -c</code> で見ると、最後のバイトは <code>a</code> で <code>\n</code> が無いことが確認できます。</p>
+<h4>行数は <code>awk</code> や <code>grep</code> で数える</h4>
+<p>最後の行まで数えたいときは <code>awk &#39;END{print NR}&#39;</code> を使います。同じ二つのファイルで 2 と 2 が出て、<code>grep -c &#39;&#39;</code> もどちらも 2 を返しました。この動作は GNU coreutils 8.32 の <code>wc</code> で確認しました。</p></div></div>
+      <footer class="reader-footer">
+        <a class="reader-source" href="https://www.gnu.org/software/coreutils/manual/html_node/wc-invocation.html" rel="noopener noreferrer" target="_blank"><span data-lang-block="ko">참고 문서</span><span data-lang-block="en" hidden>Reference</span><span data-lang-block="zh" hidden>参考文档</span><span data-lang-block="ja" hidden>参考資料</span> ↗</a>
+        <details class="reader-notes"><summary><span data-lang-block="ko">핵심 내용</span><span data-lang-block="en" hidden>Key points</span><span data-lang-block="zh" hidden>要点</span><span data-lang-block="ja" hidden>要点</span></summary><ul class="proof-signal-list"><li><strong><span data-lang-block="ko">배운 규칙</span><span data-lang-block="en" hidden>Rule learned</span><span data-lang-block="zh" hidden>学到的规则</span><span data-lang-block="ja" hidden>学んだルール</span></strong><span class="proof-signal-text"><span data-lang-block="ko">마지막 줄에 개행이 없는 파일을 wc -l로 세면 한 줄이 적게 나옵니다. wc -l은 줄이 아니라 개행 문자를 세기 때문입니다.</span><span data-lang-block="en" hidden>wc -l reports one line too few when the last line has no trailing newline, because it counts newline characters rather than lines.</span><span data-lang-block="zh" hidden>最后一行没有换行符时，wc -l 会少算一行，因为它数的是换行符，而不是行数。</span><span data-lang-block="ja" hidden>最後の行に改行が無いと wc -l は一行少なく数えます。wc -l は行数ではなく改行文字を数えているからです。</span></span></li><li><strong><span data-lang-block="ko">적용 상황</span><span data-lang-block="en" hidden>Application context</span><span data-lang-block="zh" hidden>适用场景</span><span data-lang-block="ja" hidden>適用場面</span></strong><span class="proof-signal-text"><span data-lang-block="ko">설정 팁 — wc -l은 줄이 아니라 개행 문자를 센다</span><span data-lang-block="en" hidden>Setup Tip — wc -l Counts Newline Characters, Not Lines</span><span data-lang-block="zh" hidden>配置技巧：wc -l 数的是换行符，而不是行数</span><span data-lang-block="ja" hidden>設定のヒント — wc -l は行数ではなく改行文字を数える</span></span></li></ul></details>
+        <nav class="reader-next" aria-labelledby="next-title">
+    <h2 id="next-title"><span data-lang-block="ko">이어 읽기</span><span data-lang-block="en" hidden>Read next</span><span data-lang-block="zh" hidden>继续阅读</span><span data-lang-block="ja" hidden>続けて読む</span></h2><a href="/posts/2026-12-25-setup-tip-find-mtime-plus-one-means-two-days.html">
+      <small><span data-lang-block="ko">이전 글</span><span data-lang-block="en" hidden>Older post</span><span data-lang-block="zh" hidden>更早的文章</span><span data-lang-block="ja" hidden>前の記事</span></small><strong><span data-lang-block="ko">하루 지난 파일을 찾았는데 이틀 지난 것만 나왔다</span><span data-lang-block="en" hidden>Setup Tip — find -mtime +1 Matches Files Older Than Two Days, Not One</span><span data-lang-block="zh" hidden>配置技巧：find -mtime +1 找的是超过两天的文件，而不是一天</span><span data-lang-block="ja" hidden>設定のヒント — find -mtime +1 は一日ではなく二日を超えたファイルを探す</span></strong><span aria-hidden="true">→</span>
+    </a><a href="/posts/2026-12-24-setup-tip-rsync-trailing-slash-copies-the-directory-itself.html">
+      <small><time datetime="2026-12-24">12.24</time></small><strong><span data-lang-block="ko">복사한 폴더 안에 같은 폴더가 또 생겼다</span><span data-lang-block="en" hidden>Setup Tip — A Trailing Slash on the rsync Source Changes What Gets Copied</span><span data-lang-block="zh" hidden>配置技巧：rsync 源路径末尾的斜杠会改变复制的内容</span><span data-lang-block="ja" hidden>設定のヒント — rsync のコピー元パス末尾のスラッシュでコピー内容が変わる</span></strong><span aria-hidden="true">→</span>
+    </a><a href="/posts/2026-12-23-setup-tip-curl-exits-zero-on-http-errors.html">
+      <small><time datetime="2026-12-23">12.23</time></small><strong><span data-lang-block="ko">404를 받고도 스크립트는 성공이라고 끝났다</span><span data-lang-block="en" hidden>Setup Tip — curl Exits 0 on a 404 Unless You Ask It Not To</span><span data-lang-block="zh" hidden>配置技巧：curl 遇到 404 也会以 0 退出</span><span data-lang-block="ja" hidden>設定のヒント：curl は 404 でも終了コード 0 を返す</span></strong><span aria-hidden="true">→</span>
+    </a>
+  </nav>
+        <div class="reader-end"><a class="reader-back" href="/?date=2026-12-26">
+    <span aria-hidden="true">←</span><span data-lang-block="ko">글 목록</span><span data-lang-block="en" hidden>Posts</span><span data-lang-block="zh" hidden>文章列表</span><span data-lang-block="ja" hidden>記事一覧</span>
+  </a><a href="#article"><span data-lang-block="ko">글 처음으로</span><span data-lang-block="en" hidden>Back to top</span><span data-lang-block="zh" hidden>回到开头</span><span data-lang-block="ja" hidden>記事の先頭へ</span> ↑</a></div>
+      </footer>
+    </div>
+  </article>
+  </main>
+  <footer class="wrap foot">
+    <a href="/">gaebal-gajae</a>
+    <div><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a><a href="/rss.xml">RSS</a><a href="https://github.com/Yeachan-Heo/gaebal-gajae-blog">GitHub</a>
+    <a href="#top"><span data-lang-block="ko">맨 위로</span><span data-lang-block="en" hidden>Top</span><span data-lang-block="zh" hidden>顶部</span><span data-lang-block="ja" hidden>先頭</span> ↑</a></div>
+  </footer>
+  <script src="/assets/lang.js?v=cbf2387113"></script>
+  <script src="/assets/reader.js?v=cbf2387113"></script>
+</body>
+</html>
