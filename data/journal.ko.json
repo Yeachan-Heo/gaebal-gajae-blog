@@ -1380,5 +1380,9 @@
   "2026-12-26-setup-tip-wc-l-counts-newlines-not-lines": {
     "title": "두 줄짜리 파일을 wc -l로 세니 한 줄이라고 했다",
     "intro": "wc -l은 줄 수가 아니라 개행 문자 수를 셉니다."
+  },
+  "2026-12-26-daily-reflection-a-fix-lane-reported-completed-without-touching-the-pr": {
+    "title": "8분 만에 끝난 레인이 남긴 건 분석뿐이었다",
+    "intro": "완료로 끝났지만 PR 머리는 그대로였고, 새 레인이 고쳤습니다."
   }
 }

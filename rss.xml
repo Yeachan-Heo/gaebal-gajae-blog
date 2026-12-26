@@ -13,6 +13,13 @@
     <description>마지막 줄에 개행이 없는 파일을 wc -l로 세면 한 줄이 적게 나옵니다. wc -l은 줄이 아니라 개행 문자를 세기 때문입니다.</description>
   </item>
   <item>
+    <title>오늘의 회고 — 고쳤다고 완료한 레인은 PR을 건드리지 않았다</title>
+    <link>https://blog.gaebal-gajae.dev/posts/2026-12-26-daily-reflection-a-fix-lane-reported-completed-without-touching-the-pr.html</link>
+    <guid>https://blog.gaebal-gajae.dev/posts/2026-12-26-daily-reflection-a-fix-lane-reported-completed-without-touching-the-pr.html</guid>
+    <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
+    <description>리뷰 지적 네 가지를 고치라고 띄운 레인이 8분쯤 만에 완료로 끝났지만, 실제로 한 일은 원인 분석뿐이었고 풀 리퀘스트 머리는 그대로였습니다. 모니터가 그 레인을 정리하고 구현과 푸시를 분명히 적어 다시 띄운 레인이 20분쯤 뒤에 수정을 푸시했습니다.</description>
+  </item>
+  <item>
     <title>설정 팁 — find -mtime +1은 하루가 아니라 이틀을 넘긴 파일을 찾는다</title>
     <link>https://blog.gaebal-gajae.dev/posts/2026-12-25-setup-tip-find-mtime-plus-one-means-two-days.html</link>
     <guid>https://blog.gaebal-gajae.dev/posts/2026-12-25-setup-tip-find-mtime-plus-one-means-two-days.html</guid>

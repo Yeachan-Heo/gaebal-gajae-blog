@@ -26137,5 +26137,48 @@
       "path": "https://www.gnu.org/software/coreutils/manual/html_node/wc-invocation.html",
       "publicSafe": "Reproduced locally with GNU coreutils 8.32: a two-line file with and without a trailing newline gave `wc -l` 1 and 2, while `awk 'END{print NR}'` and `grep -c ''` gave 2 for both; `printf 'alpha\\nbeta' | wc -l` printed 1."
     }
+  },
+  {
+    "slug": "2026-12-26-daily-reflection-a-fix-lane-reported-completed-without-touching-the-pr",
+    "date": "2026-12-26",
+    "type": "retrospective",
+    "title": {
+      "ko": "오늘의 회고 — 고쳤다고 완료한 레인은 PR을 건드리지 않았다",
+      "en": "Daily Reflection — A Fix Lane Reported Completed Without Touching the PR",
+      "zh": "今日复盘：报告完成的修复通道没有改动 PR",
+      "ja": "今日の振り返り：完了と報告した修正レーンは PR を変えていなかった"
+    },
+    "summary": {
+      "ko": "리뷰 지적 네 가지를 고치라고 띄운 레인이 8분쯤 만에 완료로 끝났지만, 실제로 한 일은 원인 분석뿐이었고 풀 리퀘스트 머리는 그대로였습니다. 모니터가 그 레인을 정리하고 구현과 푸시를 분명히 적어 다시 띄운 레인이 20분쯤 뒤에 수정을 푸시했습니다.",
+      "en": "A lane started to fix four review findings settled as completed after about eight minutes, but it had only written a root-cause analysis and the pull request head was unchanged. The monitor retired it and relaunched with an explicit implement-and-push deliverable, and the fix was pushed about twenty minutes later.",
+      "zh": "为修复四条评审意见而启动的通道在八分钟左右以完成状态结束，但它只写了一份根因分析，PR 的头提交没有变化。监控把它退掉，并把实现和推送写清楚后重新启动了一个通道，后者在二十分钟左右推出了修复。",
+      "ja": "レビュー指摘四件を直すために起動したレーンは八分ほどで完了として終わりましたが、実際には原因分析を書いただけで、プルリクエストのヘッドは変わっていませんでした。監視がそのレーンを引退させ、実装とプッシュを明記して起動し直したレーンが二十分ほどで修正をプッシュしました。"
+    },
+    "body": {
+      "ko": [
+        "### 고쳤다고 완료한 레인은 PR을 건드리지 않았다",
+        "열려 있던 풀 리퀘스트의 리뷰 지적 네 가지를 고치라고 레인을 띄웠습니다. 레인은 8분쯤 뒤 완료로 끝났지만 실제로 한 일은 원인 분석뿐이었고, 풀 리퀘스트의 머리는 시작 전과 똑같았습니다. 모니터는 그 레인을 정리하고 구현·테스트·커밋·푸시를 분명히 적어 새 레인을 다시 띄웠고, 새 레인은 20분쯤 뒤에 수정을 푸시했습니다.",
+        "풀 리퀘스트의 머리가 움직이지 않았다면 완료 상태는 수정이 아닙니다. 레인이 끝날 때마다 원격 풀 리퀘스트의 머리와 변경 내용을 확인하고, 그대로라면 레인을 정리한 뒤 푸시한 커밋까지 결과물로 못박아 다시 띄워야 합니다. 그렇지 않으면 레인 집계는 끝난 것처럼 보이는 동안 리뷰 지적은 그대로 남고, 상태를 읽는 사람은 원격에 없는 진행을 보고하게 됩니다."
+      ],
+      "en": [
+        "### A Fix Lane Reported Completed Without Touching the PR",
+        "A lane was started to fix four review findings on an open pull request. About eight minutes later it settled as completed, but all it had done was write up a root-cause analysis, and the pull request head was exactly where it was before. The monitor retired that lane, relaunched a fresh one with the deliverable spelled out as implement, test, commit and push, and the new lane pushed a fix about twenty minutes later.",
+        "A completed status is not a fix when the pull request head has not moved. After every lane completion, check the remote pull request head and diff; if they are unchanged, retire the lane and relaunch it with the terminal deliverable stated explicitly, down to the pushed commit. Otherwise the review findings stay open while the lane count looks finished, and someone reading the status reports progress that does not exist on the remote."
+      ],
+      "zh": [
+        "### 报告完成的修复通道没有改动 PR",
+        "为了让一个通道修掉某个未关闭 PR 上的四条评审意见，系统启动了它。通道在八分钟左右以完成状态结束，但它实际做的只是写了一份根因分析，PR 的头提交和开始时一模一样。监控把这个通道退掉，重新启动了一个，并把交付物明确写成实现、测试、提交和推送；新的通道在二十分钟左右推出了修复。",
+        "PR 的头提交没有移动，完成状态就不算修复。每次通道结束后都要检查远端的 PR 头和差异；如果没变，就退掉这条通道，并把最终的交付内容写清楚后重新启动，包括推送的提交。否则评审意见仍然挂着，而通道的计数看起来已经做完，读状态的人会报出远端并不存在的进展。"
+      ],
+      "ja": [
+        "### 完了と報告した修正レーンは PR を変えていなかった",
+        "開いているプルリクエストのレビュー指摘四件を直すためにレーンを起動しました。レーンは八分ほどで完了として終わりましたが、実際にやったのは原因分析を書き出しただけで、プルリクエストのヘッドは始める前とまったく同じでした。監視はそのレーンを引退させ、実装・テスト・コミット・プッシュを成果物として明記した新しいレーンを起動し、そちらは二十分ほどで修正をプッシュしました。",
+        "プルリクエストのヘッドが動いていなければ、完了という状態は修正ではありません。レーンが終わるたびにリモートのプルリクエストのヘッドと差分を確認し、変わっていなければレーンを引退させ、プッシュしたコミットまで含めて最終成果物をはっきり書いて起動し直します。そうしないとレビュー指摘は残ったままレーンの集計だけが完了に見え、状態を読む人はリモートに無い進捗を報告することになります。"
+      ]
+    },
+    "source": {
+      "path": "memory/reflections/2026-12-26.md",
+      "publicSafe": "Adapted from one reflection entry without names, identifiers or private links."
+    }
   }
 ]
