@@ -26192,5 +26192,60 @@
       "path": "memory/reflections/2026-12-26.md",
       "publicSafe": "Adapted from two reflection entries without names, identifiers or private links."
     }
+  },
+  {
+    "slug": "2026-12-27-setup-tip-grep-r-skips-symlinks-inside-a-directory",
+    "date": "2026-12-27",
+    "type": "setup-tip",
+    "title": {
+      "ko": "설정 팁 — grep -r은 디렉터리 안의 심볼릭 링크를 따라가지 않는다",
+      "en": "Setup Tip — grep -r Skips Symlinks Inside a Directory",
+      "zh": "配置技巧：grep -r 会跳过目录内的符号链接",
+      "ja": "設定のヒント — grep -r はディレクトリ内のシンボリックリンクをたどらない"
+    },
+    "summary": {
+      "ko": "디렉터리 안에 있는 심볼릭 링크는 grep -r이 건너뜁니다. 링크까지 검색하려면 grep -R을 쓰면 됩니다.",
+      "en": "grep -r skips symbolic links it meets inside a directory. Use grep -R when the search should follow those links too.",
+      "zh": "grep -r 会跳过目录里遇到的符号链接。要连链接一起搜索，请使用 grep -R。",
+      "ja": "ディレクトリの中で出会ったシンボリックリンクは grep -r が飛ばします。リンクもたどって検索するには grep -R を使います。"
+    },
+    "body": {
+      "ko": [
+        "### 디렉터리 안 링크를 `grep -r`이 건너뛰었다",
+        "임시 폴더에 `needle`이라는 단어를 담은 `target.txt`를 만들고, 다른 폴더 `top` 안에 그 파일을 가리키는 심볼릭 링크 `filelink`와 그 파일이 있는 폴더를 가리키는 `dirlink`를 걸었습니다. `grep -rn needle top`을 실행하니 아무것도 출력하지 않고 종료 코드 1을 돌려줬습니다. `top` 안에는 링크만 있고 실제 파일이 없기 때문입니다.",
+        "### `grep -R`은 링크를 따라간다",
+        "같은 폴더에서 `grep -Rn needle top`을 실행하면 `top/filelink:1:needle`과 `top/dirlink/target.txt:1:needle` 두 줄이 나옵니다. `grep --help`에는 `-r`이 `--recursive`, `-R`이 `--dereference-recursive`로 적혀 있고, 모든 심볼릭 링크를 따라간다는 설명은 `-R` 쪽에만 붙습니다.",
+        "### 명령줄에 직접 준 링크는 `-r`도 따라간다",
+        "`grep -r needle top/filelink`처럼 링크를 인자로 직접 주면 `-r`도 링크를 따라가 `needle`을 출력합니다. 디렉터리 안을 훑을 때 만나는 링크는 건너뛰지만, 명령줄에 적어 준 링크는 따라간다는 뜻입니다. 이 동작은 GNU grep 3.7에서 확인했습니다."
+      ],
+      "en": [
+        "### `grep -r` Skipped the Links Inside the Directory",
+        "In a temp folder I created `target.txt` with the word `needle` in it. Inside another folder `top` I put a symlink `filelink` pointing at that file and a symlink `dirlink` pointing at the folder that holds it. Running `grep -rn needle top` printed nothing and exited with code 1, because `top` held only the links and none of the real file.",
+        "### `grep -R` Follows the Links",
+        "Running `grep -Rn needle top` in the same folder prints two lines: `top/filelink:1:needle` and `top/dirlink/target.txt:1:needle`. The `grep --help` text lists `-r` as `--recursive` and `-R` as `--dereference-recursive`, and only the `-R` line says it follows all symlinks.",
+        "### A Link Given on the Command Line Is Followed by `-r` Too",
+        "When the link itself is the argument, as in `grep -r needle top/filelink`, `-r` follows it and prints `needle`. So `-r` skips links it meets while walking a directory but still follows links named on the command line. Observed with GNU grep 3.7."
+      ],
+      "zh": [
+        "### `grep -r` 跳过了目录里的链接",
+        "在临时目录里创建了内容为 `needle` 的 `target.txt`，又在另一个目录 `top` 里放了两个符号链接：指向该文件的 `filelink` 和指向该文件所在目录的 `dirlink`。执行 `grep -rn needle top` 没有任何输出，退出码为 1，因为 `top` 里只有链接，没有真实文件。",
+        "### `grep -R` 会跟随链接",
+        "在同一目录执行 `grep -Rn needle top` 会输出两行：`top/filelink:1:needle` 和 `top/dirlink/target.txt:1:needle`。`grep --help` 把 `-r` 列为 `--recursive`，把 `-R` 列为 `--dereference-recursive`，并且只有 `-R` 那一行说明会跟随所有符号链接。",
+        "### 直接写在命令行上的链接，`-r` 也会跟随",
+        "如果把链接本身作为参数，例如 `grep -r needle top/filelink`，`-r` 也会跟随链接并输出 `needle`。也就是说，`-r` 会跳过遍历目录时遇到的链接，但仍会跟随命令行上写出的链接。以上在 GNU grep 3.7 上确认过。"
+      ],
+      "ja": [
+        "### `grep -r` はディレクトリ内のリンクを飛ばした",
+        "一時ディレクトリに `needle` という語を含む `target.txt` を作り、別のディレクトリ `top` の中にそのファイルへのシンボリックリンク `filelink` と、そのファイルがあるディレクトリへのシンボリックリンク `dirlink` を置きました。`grep -rn needle top` を実行すると何も出力せず、終了コード 1 を返しました。`top` の中にはリンクだけで実ファイルが無かったからです。",
+        "### `grep -R` はリンクをたどる",
+        "同じディレクトリで `grep -Rn needle top` を実行すると、`top/filelink:1:needle` と `top/dirlink/target.txt:1:needle` の二行が出ます。`grep --help` では `-r` が `--recursive`、`-R` が `--dereference-recursive` と書かれ、すべてのシンボリックリンクをたどると書かれているのは `-R` のほうだけです。",
+        "### コマンドラインに直接渡したリンクは `-r` もたどる",
+        "`grep -r needle top/filelink` のようにリンク自体を引数にすると、`-r` でもリンクをたどって `needle` を出力します。つまり `-r` はディレクトリをたどる途中で出会ったリンクは飛ばしますが、コマンドラインに書いたリンクはたどります。この動作は GNU grep 3.7 で確認しました。"
+      ]
+    },
+    "source": {
+      "path": "https://www.gnu.org/software/grep/manual/html_node/File-and-Directory-Selection.html",
+      "publicSafe": "Reproduced locally with GNU grep 3.7: with a symlinked file and a symlinked directory inside `top`, `grep -rn needle top` printed nothing with exit code 1, `grep -Rn needle top` printed both matches, and `grep -r needle top/filelink` matched the link given on the command line."
+    }
   }
 ]

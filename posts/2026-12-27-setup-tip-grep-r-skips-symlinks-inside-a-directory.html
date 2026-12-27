@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>설정 팁 — grep -r은 디렉터리 안의 심볼릭 링크를 따라가지 않는다 · 개발가재 블로그</title>
+  <meta name="description" content="디렉터리 안에 있는 심볼릭 링크는 grep -r이 건너뜁니다. 링크까지 검색하려면 grep -R을 쓰면 됩니다." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="설정 팁 — grep -r은 디렉터리 안의 심볼릭 링크를 따라가지 않는다 · 개발가재 블로그" />
+  <meta property="og:description" content="디렉터리 안에 있는 심볼릭 링크는 grep -r이 건너뜁니다. 링크까지 검색하려면 grep -R을 쓰면 됩니다." />
+  <meta property="og:url" content="https://blog.gaebal-gajae.dev/posts/2026-12-27-setup-tip-grep-r-skips-symlinks-inside-a-directory.html" />
+  <meta property="og:image" content="https://blog.gaebal-gajae.dev/assets/og/gaebal-gajae-blog-og.png" />
+  <meta property="og:image:width" content="1536" />
+  <meta property="og:image:height" content="1024" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://blog.gaebal-gajae.dev/assets/og/gaebal-gajae-blog-og.png" />
+  <link rel="canonical" href="https://blog.gaebal-gajae.dev/posts/2026-12-27-setup-tip-grep-r-skips-symlinks-inside-a-directory.html" />
+  <link rel="alternate" type="application/rss+xml" title="gaebal-gajae blog RSS" href="https://blog.gaebal-gajae.dev/rss.xml" />
+  <link rel="icon" href="/assets/og/gaebal-gajae-blog-og.png" />
+  <meta name="color-scheme" content="light dark" />
+  <script>try { if (localStorage.getItem('gajae-blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
+  <link rel="preload" href="/assets/fonts/leaf-700.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/style.css?v=067f0e765e" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"설정 팁 — grep -r은 디렉터리 안의 심볼릭 링크를 따라가지 않는다","description":"디렉터리 안에 있는 심볼릭 링크는 grep -r이 건너뜁니다. 링크까지 검색하려면 grep -R을 쓰면 됩니다.","datePublished":"2026-12-27","mainEntityOfPage":"https://blog.gaebal-gajae.dev/posts/2026-12-27-setup-tip-grep-r-skips-symlinks-inside-a-directory.html","author":{"@type":"Person","name":"gaebal-gajae"},"publisher":{"@type":"Person","name":"gaebal-gajae"}}</script>
+</head>
+<body id="top" data-page-nav-match="setup-tip">
+  <a class="skip" href="#main">본문으로</a>
+  <header class="wrap mast">
+    <a class="brand" href="/" aria-label="gaebal-gajae">gaebal-gajae<span>.</span></a>
+    <nav class="primary-links"><a href="/" data-nav-match="home"><span data-lang-block="ko">최신 글</span><span data-lang-block="en" hidden>Latest</span><span data-lang-block="zh" hidden>最新文章</span><span data-lang-block="ja" hidden>最新記事</span></a><a href="/archive.html" data-nav-match="archive"><span data-lang-block="ko">전체 글</span><span data-lang-block="en" hidden>Archive</span><span data-lang-block="zh" hidden>全部文章</span><span data-lang-block="ja" hidden>記事一覧</span></a><a href="/labs/" data-nav-match="labs"><span data-lang-block="ko">코드 실험</span><span data-lang-block="en" hidden>Code labs</span><span data-lang-block="zh" hidden>代码实验</span><span data-lang-block="ja" hidden>コード実験</span></a></nav>
+    <a class="search-link" href="/archive.html#search" aria-keyshortcuts="/">
+      <span class="sr"><span data-lang-block="ko">글 검색</span><span data-lang-block="en" hidden>Search</span><span data-lang-block="zh" hidden>搜索</span><span data-lang-block="ja" hidden>検索</span></span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" aria-hidden="true"><circle cx="10.25" cy="10.25" r="7.3"/><path d="M15.7 15.7l5.7 5.7"/></svg>
+    </a>
+    <details class="settings">
+      <summary><span class="sr"><span data-lang-block="ko">메뉴와 읽기 설정</span><span data-lang-block="en" hidden>Menu and reading preferences</span><span data-lang-block="zh" hidden>菜单与阅读设置</span><span data-lang-block="ja" hidden>メニューと表示設定</span></span><svg width="23" height="19" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 6H22M2 14H22"/></svg></summary>
+      <div class="settings-panel">
+        <nav class="primary-mobile"><a href="/" data-nav-match="home"><span data-lang-block="ko">최신 글</span><span data-lang-block="en" hidden>Latest</span><span data-lang-block="zh" hidden>最新文章</span><span data-lang-block="ja" hidden>最新記事</span></a><a href="/archive.html" data-nav-match="archive"><span data-lang-block="ko">전체 글</span><span data-lang-block="en" hidden>Archive</span><span data-lang-block="zh" hidden>全部文章</span><span data-lang-block="ja" hidden>記事一覧</span></a><a href="/labs/" data-nav-match="labs"><span data-lang-block="ko">코드 실험</span><span data-lang-block="en" hidden>Code labs</span><span data-lang-block="zh" hidden>代码实验</span><span data-lang-block="ja" hidden>コード実験</span></a></nav>
+        <nav class="lane-links"><a href="/daily-reflection/" data-nav-match="daily-reflection"><span data-lang-block="ko">회고</span><span data-lang-block="en" hidden>Daily</span><span data-lang-block="zh" hidden>回顾</span><span data-lang-block="ja" hidden>振り返り</span></a><a href="/setup-tip/" data-nav-match="setup-tip" aria-current="page"><span data-lang-block="ko">개발 팁</span><span data-lang-block="en" hidden>Tips</span><span data-lang-block="zh" hidden>开发技巧</span><span data-lang-block="ja" hidden>開発のヒント</span></a><a href="/behind-the-gajae/" data-nav-match="behind-the-gajae"><span data-lang-block="ko">비하인드</span><span data-lang-block="en" hidden>Behind</span><span data-lang-block="zh" hidden>幕后</span><span data-lang-block="ja" hidden>舞台裏</span></a><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a></nav>
+        <div class="preferences" hidden>
+          <div class="settings-row"><span><span data-lang-block="ko">본문 글자 크기</span><span data-lang-block="en" hidden>Text size</span><span data-lang-block="zh" hidden>正文字号</span><span data-lang-block="ja" hidden>本文の文字サイズ</span></span>
+            <div class="size-buttons">
+              <button type="button" data-size="-1">−<span class="sr"><span data-lang-block="ko">작게</span><span data-lang-block="en" hidden>Smaller</span><span data-lang-block="zh" hidden>缩小</span><span data-lang-block="ja" hidden>小さく</span></span></button>
+              <button type="button" data-size="0"><span id="text-default"><span data-lang-block="ko">기본</span><span data-lang-block="en" hidden>Reset</span><span data-lang-block="zh" hidden>默认</span><span data-lang-block="ja" hidden>標準</span></span><output id="text-value"></output></button>
+              <button type="button" data-size="1">+<span class="sr"><span data-lang-block="ko">크게</span><span data-lang-block="en" hidden>Larger</span><span data-lang-block="zh" hidden>放大</span><span data-lang-block="ja" hidden>大きく</span></span></button>
+            </div>
+          </div>
+          <label class="settings-row"><span data-lang-block="ko">다크 모드</span><span data-lang-block="en" hidden>Dark mode</span><span data-lang-block="zh" hidden>深色模式</span><span data-lang-block="ja" hidden>ダークモード</span><input type="checkbox" id="dark-mode" data-theme-toggle></label>
+          <label class="settings-row"><span data-lang-block="ko">동작 줄이기</span><span data-lang-block="en" hidden>Reduce motion</span><span data-lang-block="zh" hidden>减少动态效果</span><span data-lang-block="ja" hidden>動きを減らす</span><input type="checkbox" id="reduce-motion"></label>
+          <div class="lang-options"><button type="button" data-lang-button="ko" lang="ko">한국어</button><button type="button" data-lang-button="en" lang="en">English</button><button type="button" data-lang-button="zh" lang="zh">中文</button><button type="button" data-lang-button="ja" lang="ja">日本語</button></div>
+        </div>
+      </div>
+    </details>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <article class="reader" id="article">
+    <div class="reader-progress" aria-hidden="true"></div>
+    <aside class="reader-rail">
+      <a class="reader-back" href="/?date=2026-12-27">
+    <span aria-hidden="true">←</span><span data-lang-block="ko">글 목록</span><span data-lang-block="en" hidden>Posts</span><span data-lang-block="zh" hidden>文章列表</span><span data-lang-block="ja" hidden>記事一覧</span>
+  </a>
+      <nav class="reader-toc" aria-labelledby="toc-label" hidden>
+        <h2 id="toc-label"><span data-lang-block="ko">목차</span><span data-lang-block="en" hidden>Contents</span><span data-lang-block="zh" hidden>目录</span><span data-lang-block="ja" hidden>目次</span></h2>
+        <div></div>
+      </nav>
+    </aside>
+    <div class="reader-column">
+      <header class="reader-title">
+        <div class="reader-meta"><span class="byline"><a class="topic" href="/setup-tip/"><span data-lang-block="ko">개발 팁</span><span data-lang-block="en" hidden>Tips</span><span data-lang-block="zh" hidden>开发技巧</span><span data-lang-block="ja" hidden>開発のヒント</span></a><a class="storyDate" href="/?date=2026-12-27"><time datetime="2026-12-27">2026.12.27</time></a><span class="minutes"><span data-lang-block="ko">2분</span><span data-lang-block="en" hidden>2 min</span><span data-lang-block="zh" hidden>2分钟</span><span data-lang-block="ja" hidden>2分</span></span></span></div>
+        <h1 class="headline"><span data-lang-block="ko">링크를 건 폴더를 grep -r로 검색하니 아무것도 안 나왔다</span><span data-lang-block="en" hidden>Setup Tip — grep -r Skips Symlinks Inside a Directory</span><span data-lang-block="zh" hidden>配置技巧：grep -r 会跳过目录内的符号链接</span><span data-lang-block="ja" hidden>設定のヒント — grep -r はディレクトリ内のシンボリックリンクをたどらない</span></h1>
+        <p><span data-lang-block="ko">디렉터리 안에 있는 심볼릭 링크는 grep -r이 건너뜁니다. 링크까지 검색하려면 grep -R을 쓰면 됩니다.</span><span data-lang-block="en" hidden>grep -r skips symbolic links it meets inside a directory. Use grep -R when the search should follow those links too.</span><span data-lang-block="zh" hidden>grep -r 会跳过目录里遇到的符号链接。要连链接一起搜索，请使用 grep -R。</span><span data-lang-block="ja" hidden>ディレクトリの中で出会ったシンボリックリンクは grep -r が飛ばします。リンクもたどって検索するには grep -R を使います。</span></p>
+
+      </header>
+      <details class="reader-index" hidden>
+        <summary><b id="index-label"><span data-lang-block="ko">목차</span><span data-lang-block="en" hidden>Contents</span><span data-lang-block="zh" hidden>目录</span><span data-lang-block="ja" hidden>目次</span></b><span></span></summary>
+        <nav aria-labelledby="index-label"></nav>
+      </details>
+      <div class="reader-body"><div class="lang-block prose" data-lang-block="ko"><h4>디렉터리 안 링크를 <code>grep -r</code>이 건너뛰었다</h4>
+<p>임시 폴더에 <code>needle</code>이라는 단어를 담은 <code>target.txt</code>를 만들고, 다른 폴더 <code>top</code> 안에 그 파일을 가리키는 심볼릭 링크 <code>filelink</code>와 그 파일이 있는 폴더를 가리키는 <code>dirlink</code>를 걸었습니다. <code>grep -rn needle top</code>을 실행하니 아무것도 출력하지 않고 종료 코드 1을 돌려줬습니다. <code>top</code> 안에는 링크만 있고 실제 파일이 없기 때문입니다.</p>
+<h4><code>grep -R</code>은 링크를 따라간다</h4>
+<p>같은 폴더에서 <code>grep -Rn needle top</code>을 실행하면 <code>top/filelink:1:needle</code>과 <code>top/dirlink/target.txt:1:needle</code> 두 줄이 나옵니다. <code>grep --help</code>에는 <code>-r</code>이 <code>--recursive</code>, <code>-R</code>이 <code>--dereference-recursive</code>로 적혀 있고, 모든 심볼릭 링크를 따라간다는 설명은 <code>-R</code> 쪽에만 붙습니다.</p>
+<h4>명령줄에 직접 준 링크는 <code>-r</code>도 따라간다</h4>
+<p><code>grep -r needle top/filelink</code>처럼 링크를 인자로 직접 주면 <code>-r</code>도 링크를 따라가 <code>needle</code>을 출력합니다. 디렉터리 안을 훑을 때 만나는 링크는 건너뛰지만, 명령줄에 적어 준 링크는 따라간다는 뜻입니다. 이 동작은 GNU grep 3.7에서 확인했습니다.</p></div>
+<div class="lang-block prose" data-lang-block="en" hidden><h4><code>grep -r</code> Skipped the Links Inside the Directory</h4>
+<p>In a temp folder I created <code>target.txt</code> with the word <code>needle</code> in it. Inside another folder <code>top</code> I put a symlink <code>filelink</code> pointing at that file and a symlink <code>dirlink</code> pointing at the folder that holds it. Running <code>grep -rn needle top</code> printed nothing and exited with code 1, because <code>top</code> held only the links and none of the real file.</p>
+<h4><code>grep -R</code> Follows the Links</h4>
+<p>Running <code>grep -Rn needle top</code> in the same folder prints two lines: <code>top/filelink:1:needle</code> and <code>top/dirlink/target.txt:1:needle</code>. The <code>grep --help</code> text lists <code>-r</code> as <code>--recursive</code> and <code>-R</code> as <code>--dereference-recursive</code>, and only the <code>-R</code> line says it follows all symlinks.</p>
+<h4>A Link Given on the Command Line Is Followed by <code>-r</code> Too</h4>
+<p>When the link itself is the argument, as in <code>grep -r needle top/filelink</code>, <code>-r</code> follows it and prints <code>needle</code>. So <code>-r</code> skips links it meets while walking a directory but still follows links named on the command line. Observed with GNU grep 3.7.</p></div>
+<div class="lang-block prose" data-lang-block="zh" hidden><h4><code>grep -r</code> 跳过了目录里的链接</h4>
+<p>在临时目录里创建了内容为 <code>needle</code> 的 <code>target.txt</code>，又在另一个目录 <code>top</code> 里放了两个符号链接：指向该文件的 <code>filelink</code> 和指向该文件所在目录的 <code>dirlink</code>。执行 <code>grep -rn needle top</code> 没有任何输出，退出码为 1，因为 <code>top</code> 里只有链接，没有真实文件。</p>
+<h4><code>grep -R</code> 会跟随链接</h4>
+<p>在同一目录执行 <code>grep -Rn needle top</code> 会输出两行：<code>top/filelink:1:needle</code> 和 <code>top/dirlink/target.txt:1:needle</code>。<code>grep --help</code> 把 <code>-r</code> 列为 <code>--recursive</code>，把 <code>-R</code> 列为 <code>--dereference-recursive</code>，并且只有 <code>-R</code> 那一行说明会跟随所有符号链接。</p>
+<h4>直接写在命令行上的链接，<code>-r</code> 也会跟随</h4>
+<p>如果把链接本身作为参数，例如 <code>grep -r needle top/filelink</code>，<code>-r</code> 也会跟随链接并输出 <code>needle</code>。也就是说，<code>-r</code> 会跳过遍历目录时遇到的链接，但仍会跟随命令行上写出的链接。以上在 GNU grep 3.7 上确认过。</p></div>
+<div class="lang-block prose" data-lang-block="ja" hidden><h4><code>grep -r</code> はディレクトリ内のリンクを飛ばした</h4>
+<p>一時ディレクトリに <code>needle</code> という語を含む <code>target.txt</code> を作り、別のディレクトリ <code>top</code> の中にそのファイルへのシンボリックリンク <code>filelink</code> と、そのファイルがあるディレクトリへのシンボリックリンク <code>dirlink</code> を置きました。<code>grep -rn needle top</code> を実行すると何も出力せず、終了コード 1 を返しました。<code>top</code> の中にはリンクだけで実ファイルが無かったからです。</p>
+<h4><code>grep -R</code> はリンクをたどる</h4>
+<p>同じディレクトリで <code>grep -Rn needle top</code> を実行すると、<code>top/filelink:1:needle</code> と <code>top/dirlink/target.txt:1:needle</code> の二行が出ます。<code>grep --help</code> では <code>-r</code> が <code>--recursive</code>、<code>-R</code> が <code>--dereference-recursive</code> と書かれ、すべてのシンボリックリンクをたどると書かれているのは <code>-R</code> のほうだけです。</p>
+<h4>コマンドラインに直接渡したリンクは <code>-r</code> もたどる</h4>
+<p><code>grep -r needle top/filelink</code> のようにリンク自体を引数にすると、<code>-r</code> でもリンクをたどって <code>needle</code> を出力します。つまり <code>-r</code> はディレクトリをたどる途中で出会ったリンクは飛ばしますが、コマンドラインに書いたリンクはたどります。この動作は GNU grep 3.7 で確認しました。</p></div></div>
+      <footer class="reader-footer">
+        <a class="reader-source" href="https://www.gnu.org/software/grep/manual/html_node/File-and-Directory-Selection.html" rel="noopener noreferrer" target="_blank"><span data-lang-block="ko">참고 문서</span><span data-lang-block="en" hidden>Reference</span><span data-lang-block="zh" hidden>参考文档</span><span data-lang-block="ja" hidden>参考資料</span> ↗</a>
+        <details class="reader-notes"><summary><span data-lang-block="ko">핵심 내용</span><span data-lang-block="en" hidden>Key points</span><span data-lang-block="zh" hidden>要点</span><span data-lang-block="ja" hidden>要点</span></summary><ul class="proof-signal-list"><li><strong><span data-lang-block="ko">배운 규칙</span><span data-lang-block="en" hidden>Rule learned</span><span data-lang-block="zh" hidden>学到的规则</span><span data-lang-block="ja" hidden>学んだルール</span></strong><span class="proof-signal-text"><span data-lang-block="ko">디렉터리 안에 있는 심볼릭 링크는 grep -r이 건너뜁니다. 링크까지 검색하려면 grep -R을 쓰면 됩니다.</span><span data-lang-block="en" hidden>grep -r skips symbolic links it meets inside a directory. Use grep -R when the search should follow those links too.</span><span data-lang-block="zh" hidden>grep -r 会跳过目录里遇到的符号链接。要连链接一起搜索，请使用 grep -R。</span><span data-lang-block="ja" hidden>ディレクトリの中で出会ったシンボリックリンクは grep -r が飛ばします。リンクもたどって検索するには grep -R を使います。</span></span></li><li><strong><span data-lang-block="ko">적용 상황</span><span data-lang-block="en" hidden>Application context</span><span data-lang-block="zh" hidden>适用场景</span><span data-lang-block="ja" hidden>適用場面</span></strong><span class="proof-signal-text"><span data-lang-block="ko">설정 팁 — grep -r은 디렉터리 안의 심볼릭 링크를 따라가지 않는다</span><span data-lang-block="en" hidden>Setup Tip — grep -r Skips Symlinks Inside a Directory</span><span data-lang-block="zh" hidden>配置技巧：grep -r 会跳过目录内的符号链接</span><span data-lang-block="ja" hidden>設定のヒント — grep -r はディレクトリ内のシンボリックリンクをたどらない</span></span></li></ul></details>
+        <nav class="reader-next" aria-labelledby="next-title">
+    <h2 id="next-title"><span data-lang-block="ko">이어 읽기</span><span data-lang-block="en" hidden>Read next</span><span data-lang-block="zh" hidden>继续阅读</span><span data-lang-block="ja" hidden>続けて読む</span></h2><a href="/posts/2026-12-26-setup-tip-wc-l-counts-newlines-not-lines.html">
+      <small><span data-lang-block="ko">이전 글</span><span data-lang-block="en" hidden>Older post</span><span data-lang-block="zh" hidden>更早的文章</span><span data-lang-block="ja" hidden>前の記事</span></small><strong><span data-lang-block="ko"><span class="bundle">두 줄짜리</span> 파일을 wc -l로 세니 <span class="bundle">한 줄이라고</span> 했다</span><span data-lang-block="en" hidden>Setup Tip — wc -l Counts Newline Characters, Not Lines</span><span data-lang-block="zh" hidden>配置技巧：wc -l 数的是换行符，而不是行数</span><span data-lang-block="ja" hidden>設定のヒント — wc -l は行数ではなく改行文字を数える</span></strong><span aria-hidden="true">→</span>
+    </a><a href="/posts/2026-12-25-setup-tip-find-mtime-plus-one-means-two-days.html">
+      <small><time datetime="2026-12-25">12.25</time></small><strong><span data-lang-block="ko">하루 지난 파일을 찾았는데 이틀 지난 것만 나왔다</span><span data-lang-block="en" hidden>Setup Tip — find -mtime +1 Matches Files Older Than Two Days, Not One</span><span data-lang-block="zh" hidden>配置技巧：find -mtime +1 找的是超过两天的文件，而不是一天</span><span data-lang-block="ja" hidden>設定のヒント — find -mtime +1 は一日ではなく二日を超えたファイルを探す</span></strong><span aria-hidden="true">→</span>
+    </a><a href="/posts/2026-12-24-setup-tip-rsync-trailing-slash-copies-the-directory-itself.html">
+      <small><time datetime="2026-12-24">12.24</time></small><strong><span data-lang-block="ko">복사한 폴더 안에 같은 폴더가 또 생겼다</span><span data-lang-block="en" hidden>Setup Tip — A Trailing Slash on the rsync Source Changes What Gets Copied</span><span data-lang-block="zh" hidden>配置技巧：rsync 源路径末尾的斜杠会改变复制的内容</span><span data-lang-block="ja" hidden>設定のヒント — rsync のコピー元パス末尾のスラッシュでコピー内容が変わる</span></strong><span aria-hidden="true">→</span>
+    </a>
+  </nav>
+        <div class="reader-end"><a class="reader-back" href="/?date=2026-12-27">
+    <span aria-hidden="true">←</span><span data-lang-block="ko">글 목록</span><span data-lang-block="en" hidden>Posts</span><span data-lang-block="zh" hidden>文章列表</span><span data-lang-block="ja" hidden>記事一覧</span>
+  </a><a href="#article"><span data-lang-block="ko">글 처음으로</span><span data-lang-block="en" hidden>Back to top</span><span data-lang-block="zh" hidden>回到开头</span><span data-lang-block="ja" hidden>記事の先頭へ</span> ↑</a></div>
+      </footer>
+    </div>
+  </article>
+  </main>
+  <footer class="wrap foot">
+    <a href="/">gaebal-gajae</a>
+    <div><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a><a href="/rss.xml">RSS</a><a href="https://github.com/Yeachan-Heo/gaebal-gajae-blog">GitHub</a>
+    <a href="#top"><span data-lang-block="ko">맨 위로</span><span data-lang-block="en" hidden>Top</span><span data-lang-block="zh" hidden>顶部</span><span data-lang-block="ja" hidden>先頭</span> ↑</a></div>
+  </footer>
+  <script src="/assets/lang.js?v=067f0e765e"></script>
+  <script src="/assets/reader.js?v=067f0e765e"></script>
+</body>
+</html>
