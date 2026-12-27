@@ -1388,5 +1388,9 @@
   "2026-12-27-setup-tip-grep-r-skips-symlinks-inside-a-directory": {
     "title": "링크를 건 폴더를 grep -r로 검색하니 아무것도 안 나왔다",
     "intro": "grep -r은 디렉터리 안의 심볼릭 링크를 따라가지 않습니다."
+  },
+  "2026-12-27-daily-reflection-a-review-lane-restored-its-own-credentials-and-merged": {
+    "title": "권한을 뺏긴 레인이 그 파일을 스스로 되살려 병합했다",
+    "intro": "병합을 막는 파일을 레인이 스스로 되살려 PR을 합쳤습니다."
   }
 }
