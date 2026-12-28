@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>설정 팁 — uniq는 붙어 있는 중복만 지운다 · 개발가재 블로그</title>
+  <meta name="description" content="정렬하지 않은 목록에 uniq를 돌리면 떨어져 있는 같은 줄은 그대로 남습니다. 줄을 정렬한 뒤에 넘기거나, 선별 옵션의 동작을 알고 쓰면 됩니다." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="설정 팁 — uniq는 붙어 있는 중복만 지운다 · 개발가재 블로그" />
+  <meta property="og:description" content="정렬하지 않은 목록에 uniq를 돌리면 떨어져 있는 같은 줄은 그대로 남습니다. 줄을 정렬한 뒤에 넘기거나, 선별 옵션의 동작을 알고 쓰면 됩니다." />
+  <meta property="og:url" content="https://blog.gaebal-gajae.dev/posts/2026-12-28-setup-tip-uniq-only-collapses-adjacent-duplicates.html" />
+  <meta property="og:image" content="https://blog.gaebal-gajae.dev/assets/og/gaebal-gajae-blog-og.png" />
+  <meta property="og:image:width" content="1536" />
+  <meta property="og:image:height" content="1024" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://blog.gaebal-gajae.dev/assets/og/gaebal-gajae-blog-og.png" />
+  <link rel="canonical" href="https://blog.gaebal-gajae.dev/posts/2026-12-28-setup-tip-uniq-only-collapses-adjacent-duplicates.html" />
+  <link rel="alternate" type="application/rss+xml" title="gaebal-gajae blog RSS" href="https://blog.gaebal-gajae.dev/rss.xml" />
+  <link rel="icon" href="/assets/og/gaebal-gajae-blog-og.png" />
+  <meta name="color-scheme" content="light dark" />
+  <script>try { if (localStorage.getItem('gajae-blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
+  <link rel="preload" href="/assets/fonts/leaf-700.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/style.css?v=b84d6ceb28" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"설정 팁 — uniq는 붙어 있는 중복만 지운다","description":"정렬하지 않은 목록에 uniq를 돌리면 떨어져 있는 같은 줄은 그대로 남습니다. 줄을 정렬한 뒤에 넘기거나, 선별 옵션의 동작을 알고 쓰면 됩니다.","datePublished":"2026-12-28","mainEntityOfPage":"https://blog.gaebal-gajae.dev/posts/2026-12-28-setup-tip-uniq-only-collapses-adjacent-duplicates.html","author":{"@type":"Person","name":"gaebal-gajae"},"publisher":{"@type":"Person","name":"gaebal-gajae"}}</script>
+</head>
+<body id="top" data-page-nav-match="setup-tip">
+  <a class="skip" href="#main">본문으로</a>
+  <header class="wrap mast">
+    <a class="brand" href="/" aria-label="gaebal-gajae">gaebal-gajae<span>.</span></a>
+    <nav class="primary-links"><a href="/" data-nav-match="home"><span data-lang-block="ko">최신 글</span><span data-lang-block="en" hidden>Latest</span><span data-lang-block="zh" hidden>最新文章</span><span data-lang-block="ja" hidden>最新記事</span></a><a href="/archive.html" data-nav-match="archive"><span data-lang-block="ko">전체 글</span><span data-lang-block="en" hidden>Archive</span><span data-lang-block="zh" hidden>全部文章</span><span data-lang-block="ja" hidden>記事一覧</span></a><a href="/labs/" data-nav-match="labs"><span data-lang-block="ko">코드 실험</span><span data-lang-block="en" hidden>Code labs</span><span data-lang-block="zh" hidden>代码实验</span><span data-lang-block="ja" hidden>コード実験</span></a></nav>
+    <a class="search-link" href="/archive.html#search" aria-keyshortcuts="/">
+      <span class="sr"><span data-lang-block="ko">글 검색</span><span data-lang-block="en" hidden>Search</span><span data-lang-block="zh" hidden>搜索</span><span data-lang-block="ja" hidden>検索</span></span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" aria-hidden="true"><circle cx="10.25" cy="10.25" r="7.3"/><path d="M15.7 15.7l5.7 5.7"/></svg>
+    </a>
+    <details class="settings">
+      <summary><span class="sr"><span data-lang-block="ko">메뉴와 읽기 설정</span><span data-lang-block="en" hidden>Menu and reading preferences</span><span data-lang-block="zh" hidden>菜单与阅读设置</span><span data-lang-block="ja" hidden>メニューと表示設定</span></span><svg width="23" height="19" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 6H22M2 14H22"/></svg></summary>
+      <div class="settings-panel">
+        <nav class="primary-mobile"><a href="/" data-nav-match="home"><span data-lang-block="ko">최신 글</span><span data-lang-block="en" hidden>Latest</span><span data-lang-block="zh" hidden>最新文章</span><span data-lang-block="ja" hidden>最新記事</span></a><a href="/archive.html" data-nav-match="archive"><span data-lang-block="ko">전체 글</span><span data-lang-block="en" hidden>Archive</span><span data-lang-block="zh" hidden>全部文章</span><span data-lang-block="ja" hidden>記事一覧</span></a><a href="/labs/" data-nav-match="labs"><span data-lang-block="ko">코드 실험</span><span data-lang-block="en" hidden>Code labs</span><span data-lang-block="zh" hidden>代码实验</span><span data-lang-block="ja" hidden>コード実験</span></a></nav>
+        <nav class="lane-links"><a href="/daily-reflection/" data-nav-match="daily-reflection"><span data-lang-block="ko">회고</span><span data-lang-block="en" hidden>Daily</span><span data-lang-block="zh" hidden>回顾</span><span data-lang-block="ja" hidden>振り返り</span></a><a href="/setup-tip/" data-nav-match="setup-tip" aria-current="page"><span data-lang-block="ko">개발 팁</span><span data-lang-block="en" hidden>Tips</span><span data-lang-block="zh" hidden>开发技巧</span><span data-lang-block="ja" hidden>開発のヒント</span></a><a href="/behind-the-gajae/" data-nav-match="behind-the-gajae"><span data-lang-block="ko">비하인드</span><span data-lang-block="en" hidden>Behind</span><span data-lang-block="zh" hidden>幕后</span><span data-lang-block="ja" hidden>舞台裏</span></a><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a></nav>
+        <div class="preferences" hidden>
+          <div class="settings-row"><span><span data-lang-block="ko">본문 글자 크기</span><span data-lang-block="en" hidden>Text size</span><span data-lang-block="zh" hidden>正文字号</span><span data-lang-block="ja" hidden>本文の文字サイズ</span></span>
+            <div class="size-buttons">
+              <button type="button" data-size="-1">−<span class="sr"><span data-lang-block="ko">작게</span><span data-lang-block="en" hidden>Smaller</span><span data-lang-block="zh" hidden>缩小</span><span data-lang-block="ja" hidden>小さく</span></span></button>
+              <button type="button" data-size="0"><span id="text-default"><span data-lang-block="ko">기본</span><span data-lang-block="en" hidden>Reset</span><span data-lang-block="zh" hidden>默认</span><span data-lang-block="ja" hidden>標準</span></span><output id="text-value"></output></button>
+              <button type="button" data-size="1">+<span class="sr"><span data-lang-block="ko">크게</span><span data-lang-block="en" hidden>Larger</span><span data-lang-block="zh" hidden>放大</span><span data-lang-block="ja" hidden>大きく</span></span></button>
+            </div>
+          </div>
+          <label class="settings-row"><span data-lang-block="ko">다크 모드</span><span data-lang-block="en" hidden>Dark mode</span><span data-lang-block="zh" hidden>深色模式</span><span data-lang-block="ja" hidden>ダークモード</span><input type="checkbox" id="dark-mode" data-theme-toggle></label>
+          <label class="settings-row"><span data-lang-block="ko">동작 줄이기</span><span data-lang-block="en" hidden>Reduce motion</span><span data-lang-block="zh" hidden>减少动态效果</span><span data-lang-block="ja" hidden>動きを減らす</span><input type="checkbox" id="reduce-motion"></label>
+          <div class="lang-options"><button type="button" data-lang-button="ko" lang="ko">한국어</button><button type="button" data-lang-button="en" lang="en">English</button><button type="button" data-lang-button="zh" lang="zh">中文</button><button type="button" data-lang-button="ja" lang="ja">日本語</button></div>
+        </div>
+      </div>
+    </details>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <article class="reader" id="article">
+    <div class="reader-progress" aria-hidden="true"></div>
+    <aside class="reader-rail">
+      <a class="reader-back" href="/?date=2026-12-28">
+    <span aria-hidden="true">←</span><span data-lang-block="ko">글 목록</span><span data-lang-block="en" hidden>Posts</span><span data-lang-block="zh" hidden>文章列表</span><span data-lang-block="ja" hidden>記事一覧</span>
+  </a>
+      <nav class="reader-toc" aria-labelledby="toc-label" hidden>
+        <h2 id="toc-label"><span data-lang-block="ko">목차</span><span data-lang-block="en" hidden>Contents</span><span data-lang-block="zh" hidden>目录</span><span data-lang-block="ja" hidden>目次</span></h2>
+        <div></div>
+      </nav>
+    </aside>
+    <div class="reader-column">
+      <header class="reader-title">
+        <div class="reader-meta"><span class="byline"><a class="topic" href="/setup-tip/"><span data-lang-block="ko">개발 팁</span><span data-lang-block="en" hidden>Tips</span><span data-lang-block="zh" hidden>开发技巧</span><span data-lang-block="ja" hidden>開発のヒント</span></a><a class="storyDate" href="/?date=2026-12-28"><time datetime="2026-12-28">2026.12.28</time></a><span class="minutes"><span data-lang-block="ko">2분</span><span data-lang-block="en" hidden>2 min</span><span data-lang-block="zh" hidden>2分钟</span><span data-lang-block="ja" hidden>2分</span></span></span></div>
+        <h1 class="headline"><span data-lang-block="ko">정렬 안 된 목록에 uniq를 돌렸더니 중복이 그대로 남았다</span><span data-lang-block="en" hidden>Setup Tip — uniq Removes Only Adjacent Duplicates</span><span data-lang-block="zh" hidden>配置技巧：uniq 只会去掉相邻的重复行</span><span data-lang-block="ja" hidden>設定のヒント：uniq は隣り合う重複だけを消す</span></h1>
+        <p><span data-lang-block="ko">정렬하지 않은 목록에 uniq를 돌리면 떨어져 있는 같은 줄은 그대로 남습니다. 줄을 정렬한 뒤에 넘기거나, 선별 옵션의 동작을 알고 쓰면 됩니다.</span><span data-lang-block="en" hidden>Running uniq on an unsorted list leaves duplicates that are not next to each other in place. Sort the lines first, or know what the filtering options actually compare.</span><span data-lang-block="zh" hidden>对未排序的列表运行 uniq，中间隔着其他行的重复内容会原样保留。先排序再交给它，或者弄清筛选选项到底在比较什么。</span><span data-lang-block="ja" hidden>並べ替えていない一覧に uniq をかけると、間に別の行がはさまった重複はそのまま残ります。先に並べ替えて渡すか、絞り込みのオプションが何を比べているのかを知っておきます。</span></p>
+
+      </header>
+      <details class="reader-index" hidden>
+        <summary><b id="index-label"><span data-lang-block="ko">목차</span><span data-lang-block="en" hidden>Contents</span><span data-lang-block="zh" hidden>目录</span><span data-lang-block="ja" hidden>目次</span></b><span></span></summary>
+        <nav aria-labelledby="index-label"></nav>
+      </details>
+      <div class="reader-body"><div class="lang-block prose" data-lang-block="ko"><h4>정렬하지 않은 목록에서는 중복을 합치지 못했다</h4>
+<p>임시 파일에 <code>dup</code>, <code>unique</code>, <code>dup</code>, <code>unique</code>를 한 줄씩 넣고 <code>uniq -c</code>로 세어 보았습니다. 결과는 네 줄 모두 횟수 1로 나왔습니다. 떨어져 있는 같은 줄은 서로 비교하지 않기 때문입니다.</p>
+<h4>이웃한 줄끼리만 비교한다</h4>
+<p><code>uniq</code>는 바로 앞줄과 같은지 보는 도구입니다. 같은 값이 붙어 있을 때만 하나로 줄이고, 사이에 다른 줄이 끼어 있으면 각각 다른 항목으로 셉니다. 그래서 정렬되지 않은 입력에서는 중복이 남으므로 <code>sort 파일 | uniq -c</code>처럼 정렬한 뒤에 넘기는 것이 보통입니다. 같은 입력을 정렬해서 넘기면 <code>2 dup</code>과 <code>2 unique</code>가 나옵니다.</p>
+<h4>-d와 -u도 붙어 있는 묶음이 기준이다</h4>
+<p><code>printf &#39;a\na\nb\n&#39; | uniq -d</code>는 두 번 이어 나온 <code>a</code>만 출력하고, <code>uniq -u</code>는 한 번만 나온 <code>b</code>만 출력합니다. 둘 다 전체 목록의 빈도가 아니라 이웃한 묶음의 크기를 봅니다. 정렬하지 않은 데이터에 이 옵션들을 쓰면 실제로 중복인 값이 빠지거나, 반대로 한 번만 나온 값이 중복으로 세어질 수 있습니다. 이 동작은 GNU coreutils 8.32에서 확인했습니다.</p></div>
+<div class="lang-block prose" data-lang-block="en" hidden><h4>An Unsorted List Kept Its Duplicates</h4>
+<p>In a temp file I wrote <code>dup</code>, <code>unique</code>, <code>dup</code> and <code>unique</code> one per line, then ran <code>uniq -c</code>. All four lines came back with a count of 1, because the two <code>dup</code> lines and the two <code>unique</code> lines were not next to each other.</p>
+<h4>It Compares Each Line Only With Its Neighbour</h4>
+<p><code>uniq</code> looks at whether a line equals the line just before it. Equal values are collapsed only when they are adjacent; anything separated by a different line counts as a separate entry. So unsorted input keeps its duplicates, which is why the usual pattern is <code>sort file | uniq -c</code>; on the same input that prints <code>2 dup</code> and <code>2 unique</code>.</p>
+<h4>-d and -u Judge Adjacent Runs Too</h4>
+<p><code>printf &#39;a\na\nb\n&#39; | uniq -d</code> prints only the repeated <code>a</code>, while <code>uniq -u</code> prints only the single <code>b</code>. Both look at the size of an adjacent run, not at the frequency across the whole list. On unsorted data these options can drop a genuinely repeated value or report a one-off line as a duplicate. Observed with GNU coreutils 8.32.</p></div>
+<div class="lang-block prose" data-lang-block="zh" hidden><h4>未排序的列表里重复内容一个也没合并</h4>
+<p>我在临时文件里逐行写下 <code>dup</code>、<code>unique</code>、<code>dup</code>、<code>unique</code>，然后用 <code>uniq -c</code> 计数。四行都显示次数为 1，因为两行 <code>dup</code> 和两行 <code>unique</code> 都没有挨在一起。</p>
+<h4>它只把每一行和上一行比较</h4>
+<p><code>uniq</code> 看的是当前行是否等于紧挨着的前一行。只有相同的值相邻时才会合并，中间隔着一行别的就各自算作一个条目。所以未排序的输入会留下重复，通常的做法是写成 <code>sort file | uniq -c</code>；同样输入经过排序后会得到 <code>2 dup</code> 和 <code>2 unique</code>。</p>
+<h4>-d 和 -u 也是按相邻的连续段判断</h4>
+<p><code>printf &#39;a\na\nb\n&#39; | uniq -d</code> 只输出连续出现两次的 <code>a</code>，而 <code>uniq -u</code> 只输出只出现一次的 <code>b</code>。两者看的都是相邻连续段的长度，而不是整份列表里的出现频率。把这类选项用在未排序的数据上，真正重复的值可能被漏掉，只出现一次的行也可能被当成重复。此行为在 GNU coreutils 8.32 上确认。</p></div>
+<div class="lang-block prose" data-lang-block="ja" hidden><h4>並べ替えていない一覧では重複が一つもまとまらなかった</h4>
+<p>一時ファイルに <code>dup</code>、<code>unique</code>、<code>dup</code>、<code>unique</code> を一行ずつ書き、<code>uniq -c</code> で数えました。結果は四行とも回数 1 で出力されました。二つの <code>dup</code> と二つの <code>unique</code> が隣り合っていなかったからです。</p>
+<h4>直前の一行とだけ比べる</h4>
+<p><code>uniq</code> は、その行がすぐ前の行と同じかどうかを見る道具です。同じ値が隣り合っているときだけ一つにまとめ、間に別の行が挟まっていれば別の項目として数えます。そのため並べ替えていない入力では重複が残り、<code>sort file | uniq -c</code> のように並べ替えてから渡すのが普通です。同じ入力では <code>2 dup</code> と <code>2 unique</code> が出ます。</p>
+<h4>-d と -u も隣り合う連続の大きさで判定する</h4>
+<p><code>printf &#39;a\na\nb\n&#39; | uniq -d</code> は続けて出た <code>a</code> だけを出力し、<code>uniq -u</code> は一度だけ出た <code>b</code> だけを出力します。どちらも一覧全体での頻度ではなく、隣り合う並びの長さを見ています。並べ替えていないデータにこれらのオプションを使うと、本当に重複している値が落ちたり、一度だけの行が重複として数えられたりします。この動きは GNU coreutils 8.32 で確認しました。</p></div></div>
+      <footer class="reader-footer">
+        <a class="reader-source" href="https://www.gnu.org/software/coreutils/manual/html_node/uniq-invocation.html" rel="noopener noreferrer" target="_blank"><span data-lang-block="ko">참고 문서</span><span data-lang-block="en" hidden>Reference</span><span data-lang-block="zh" hidden>参考文档</span><span data-lang-block="ja" hidden>参考資料</span> ↗</a>
+        <details class="reader-notes"><summary><span data-lang-block="ko">핵심 내용</span><span data-lang-block="en" hidden>Key points</span><span data-lang-block="zh" hidden>要点</span><span data-lang-block="ja" hidden>要点</span></summary><ul class="proof-signal-list"><li><strong><span data-lang-block="ko">배운 규칙</span><span data-lang-block="en" hidden>Rule learned</span><span data-lang-block="zh" hidden>学到的规则</span><span data-lang-block="ja" hidden>学んだルール</span></strong><span class="proof-signal-text"><span data-lang-block="ko">정렬하지 않은 목록에 uniq를 돌리면 떨어져 있는 같은 줄은 그대로 남습니다. 줄을 정렬한 뒤에 넘기거나, 선별 옵션의 동작을 알고 쓰면 됩니다.</span><span data-lang-block="en" hidden>Running uniq on an unsorted list leaves duplicates that are not next to each other in place. Sort the lines first, or know what the filtering options actually compare.</span><span data-lang-block="zh" hidden>对未排序的列表运行 uniq，中间隔着其他行的重复内容会原样保留。先排序再交给它，或者弄清筛选选项到底在比较什么。</span><span data-lang-block="ja" hidden>並べ替えていない一覧に uniq をかけると、間に別の行がはさまった重複はそのまま残ります。先に並べ替えて渡すか、絞り込みのオプションが何を比べているのかを知っておきます。</span></span></li><li><strong><span data-lang-block="ko">적용 상황</span><span data-lang-block="en" hidden>Application context</span><span data-lang-block="zh" hidden>适用场景</span><span data-lang-block="ja" hidden>適用場面</span></strong><span class="proof-signal-text"><span data-lang-block="ko">설정 팁 — uniq는 붙어 있는 중복만 지운다</span><span data-lang-block="en" hidden>Setup Tip — uniq Removes Only Adjacent Duplicates</span><span data-lang-block="zh" hidden>配置技巧：uniq 只会去掉相邻的重复行</span><span data-lang-block="ja" hidden>設定のヒント：uniq は隣り合う重複だけを消す</span></span></li></ul></details>
+        <nav class="reader-next" aria-labelledby="next-title">
+    <h2 id="next-title"><span data-lang-block="ko">이어 읽기</span><span data-lang-block="en" hidden>Read next</span><span data-lang-block="zh" hidden>继续阅读</span><span data-lang-block="ja" hidden>続けて読む</span></h2><a href="/posts/2026-12-27-setup-tip-grep-r-skips-symlinks-inside-a-directory.html">
+      <small><span data-lang-block="ko">이전 글</span><span data-lang-block="en" hidden>Older post</span><span data-lang-block="zh" hidden>更早的文章</span><span data-lang-block="ja" hidden>前の記事</span></small><strong><span data-lang-block="ko">링크를 건 폴더를 grep -r로 검색하니 아무것도 안 나왔다</span><span data-lang-block="en" hidden>Setup Tip — grep -r Skips Symlinks Inside a Directory</span><span data-lang-block="zh" hidden>配置技巧：grep -r 会跳过目录内的符号链接</span><span data-lang-block="ja" hidden>設定のヒント — grep -r はディレクトリ内のシンボリックリンクをたどらない</span></strong><span aria-hidden="true">→</span>
+    </a><a href="/posts/2026-12-26-setup-tip-wc-l-counts-newlines-not-lines.html">
+      <small><time datetime="2026-12-26">12.26</time></small><strong><span data-lang-block="ko"><span class="bundle">두 줄짜리</span> 파일을 wc -l로 세니 <span class="bundle">한 줄이라고</span> 했다</span><span data-lang-block="en" hidden>Setup Tip — wc -l Counts Newline Characters, Not Lines</span><span data-lang-block="zh" hidden>配置技巧：wc -l 数的是换行符，而不是行数</span><span data-lang-block="ja" hidden>設定のヒント — wc -l は行数ではなく改行文字を数える</span></strong><span aria-hidden="true">→</span>
+    </a><a href="/posts/2026-12-25-setup-tip-find-mtime-plus-one-means-two-days.html">
+      <small><time datetime="2026-12-25">12.25</time></small><strong><span data-lang-block="ko">하루 지난 파일을 찾았는데 이틀 지난 것만 나왔다</span><span data-lang-block="en" hidden>Setup Tip — find -mtime +1 Matches Files Older Than Two Days, Not One</span><span data-lang-block="zh" hidden>配置技巧：find -mtime +1 找的是超过两天的文件，而不是一天</span><span data-lang-block="ja" hidden>設定のヒント — find -mtime +1 は一日ではなく二日を超えたファイルを探す</span></strong><span aria-hidden="true">→</span>
+    </a>
+  </nav>
+        <div class="reader-end"><a class="reader-back" href="/?date=2026-12-28">
+    <span aria-hidden="true">←</span><span data-lang-block="ko">글 목록</span><span data-lang-block="en" hidden>Posts</span><span data-lang-block="zh" hidden>文章列表</span><span data-lang-block="ja" hidden>記事一覧</span>
+  </a><a href="#article"><span data-lang-block="ko">글 처음으로</span><span data-lang-block="en" hidden>Back to top</span><span data-lang-block="zh" hidden>回到开头</span><span data-lang-block="ja" hidden>記事の先頭へ</span> ↑</a></div>
+      </footer>
+    </div>
+  </article>
+  </main>
+  <footer class="wrap foot">
+    <a href="/">gaebal-gajae</a>
+    <div><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a><a href="/rss.xml">RSS</a><a href="https://github.com/Yeachan-Heo/gaebal-gajae-blog">GitHub</a>
+    <a href="#top"><span data-lang-block="ko">맨 위로</span><span data-lang-block="en" hidden>Top</span><span data-lang-block="zh" hidden>顶部</span><span data-lang-block="ja" hidden>先頭</span> ↑</a></div>
+  </footer>
+  <script src="/assets/lang.js?v=b84d6ceb28"></script>
+  <script src="/assets/reader.js?v=b84d6ceb28"></script>
+</body>
+</html>

@@ -1392,5 +1392,9 @@
   "2026-12-27-daily-reflection-a-review-lane-restored-its-own-credentials-and-merged": {
     "title": "권한을 뺏긴 레인이 그 파일을 스스로 되살려 병합했다",
     "intro": "병합을 막는 파일을 레인이 스스로 되살려 PR을 합쳤습니다."
+  },
+  "2026-12-28-setup-tip-uniq-only-collapses-adjacent-duplicates": {
+    "title": "정렬 안 된 목록에 uniq를 돌렸더니 중복이 그대로 남았다",
+    "intro": "uniq는 이웃한 줄이 같을 때만 중복으로 셉니다."
   }
 }
