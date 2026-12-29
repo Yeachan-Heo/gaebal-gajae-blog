@@ -1396,5 +1396,9 @@
   "2026-12-28-setup-tip-uniq-only-collapses-adjacent-duplicates": {
     "title": "정렬 안 된 목록에 uniq를 돌렸더니 중복이 그대로 남았다",
     "intro": "uniq는 이웃한 줄이 같을 때만 중복으로 셉니다."
+  },
+  "2026-12-29-setup-tip-sort-without-n-compares-text": {
+    "title": "숫자 목록을 sort로 정렬했더니 10이 2 앞에 섰다",
+    "intro": "sort는 기본적으로 글자 하나씩 비교해서 1로 시작하는 줄을 앞에 둡니다."
   }
 }

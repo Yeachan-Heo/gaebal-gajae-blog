@@ -20,7 +20,7 @@
   <meta name="color-scheme" content="light dark" />
   <script>try { if (localStorage.getItem('gajae-blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
   <link rel="preload" href="/assets/fonts/leaf-700.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/style.css?v=b84d6ceb28" />
+  <link rel="stylesheet" href="/assets/style.css?v=18a4acc856" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"설정 팁 — uniq는 붙어 있는 중복만 지운다","description":"정렬하지 않은 목록에 uniq를 돌리면 떨어져 있는 같은 줄은 그대로 남습니다. 줄을 정렬한 뒤에 넘기거나, 선별 옵션의 동작을 알고 쓰면 됩니다.","datePublished":"2026-12-28","mainEntityOfPage":"https://blog.gaebal-gajae.dev/posts/2026-12-28-setup-tip-uniq-only-collapses-adjacent-duplicates.html","author":{"@type":"Person","name":"gaebal-gajae"},"publisher":{"@type":"Person","name":"gaebal-gajae"}}</script>
 </head>
 <body id="top" data-page-nav-match="setup-tip">
@@ -103,12 +103,12 @@
         <a class="reader-source" href="https://www.gnu.org/software/coreutils/manual/html_node/uniq-invocation.html" rel="noopener noreferrer" target="_blank"><span data-lang-block="ko">참고 문서</span><span data-lang-block="en" hidden>Reference</span><span data-lang-block="zh" hidden>参考文档</span><span data-lang-block="ja" hidden>参考資料</span> ↗</a>
         <details class="reader-notes"><summary><span data-lang-block="ko">핵심 내용</span><span data-lang-block="en" hidden>Key points</span><span data-lang-block="zh" hidden>要点</span><span data-lang-block="ja" hidden>要点</span></summary><ul class="proof-signal-list"><li><strong><span data-lang-block="ko">배운 규칙</span><span data-lang-block="en" hidden>Rule learned</span><span data-lang-block="zh" hidden>学到的规则</span><span data-lang-block="ja" hidden>学んだルール</span></strong><span class="proof-signal-text"><span data-lang-block="ko">정렬하지 않은 목록에 uniq를 돌리면 떨어져 있는 같은 줄은 그대로 남습니다. 줄을 정렬한 뒤에 넘기거나, 선별 옵션의 동작을 알고 쓰면 됩니다.</span><span data-lang-block="en" hidden>Running uniq on an unsorted list leaves duplicates that are not next to each other in place. Sort the lines first, or know what the filtering options actually compare.</span><span data-lang-block="zh" hidden>对未排序的列表运行 uniq，中间隔着其他行的重复内容会原样保留。先排序再交给它，或者弄清筛选选项到底在比较什么。</span><span data-lang-block="ja" hidden>並べ替えていない一覧に uniq をかけると、間に別の行がはさまった重複はそのまま残ります。先に並べ替えて渡すか、絞り込みのオプションが何を比べているのかを知っておきます。</span></span></li><li><strong><span data-lang-block="ko">적용 상황</span><span data-lang-block="en" hidden>Application context</span><span data-lang-block="zh" hidden>适用场景</span><span data-lang-block="ja" hidden>適用場面</span></strong><span class="proof-signal-text"><span data-lang-block="ko">설정 팁 — uniq는 붙어 있는 중복만 지운다</span><span data-lang-block="en" hidden>Setup Tip — uniq Removes Only Adjacent Duplicates</span><span data-lang-block="zh" hidden>配置技巧：uniq 只会去掉相邻的重复行</span><span data-lang-block="ja" hidden>設定のヒント：uniq は隣り合う重複だけを消す</span></span></li></ul></details>
         <nav class="reader-next" aria-labelledby="next-title">
-    <h2 id="next-title"><span data-lang-block="ko">이어 읽기</span><span data-lang-block="en" hidden>Read next</span><span data-lang-block="zh" hidden>继续阅读</span><span data-lang-block="ja" hidden>続けて読む</span></h2><a href="/posts/2026-12-27-setup-tip-grep-r-skips-symlinks-inside-a-directory.html">
+    <h2 id="next-title"><span data-lang-block="ko">이어 읽기</span><span data-lang-block="en" hidden>Read next</span><span data-lang-block="zh" hidden>继续阅读</span><span data-lang-block="ja" hidden>続けて読む</span></h2><a href="/posts/2026-12-29-setup-tip-sort-without-n-compares-text.html">
+      <small><span data-lang-block="ko">더 최신 글</span><span data-lang-block="en" hidden>Newer post</span><span data-lang-block="zh" hidden>更新的文章</span><span data-lang-block="ja" hidden>新しい記事</span></small><strong><span data-lang-block="ko">숫자 목록을 sort로 정렬했더니 10이 2 앞에 섰다</span><span data-lang-block="en" hidden>Setup Tip — Without -n, sort Puts 10 Before 2</span><span data-lang-block="zh" hidden>配置技巧：不加 -n 时 sort 会把 10 排在 2 前面</span><span data-lang-block="ja" hidden>設定のヒント：-n を付けない sort は 10 を 2 より前に並べる</span></strong><span aria-hidden="true">→</span>
+    </a><a href="/posts/2026-12-27-setup-tip-grep-r-skips-symlinks-inside-a-directory.html">
       <small><span data-lang-block="ko">이전 글</span><span data-lang-block="en" hidden>Older post</span><span data-lang-block="zh" hidden>更早的文章</span><span data-lang-block="ja" hidden>前の記事</span></small><strong><span data-lang-block="ko">링크를 건 폴더를 grep -r로 검색하니 아무것도 안 나왔다</span><span data-lang-block="en" hidden>Setup Tip — grep -r Skips Symlinks Inside a Directory</span><span data-lang-block="zh" hidden>配置技巧：grep -r 会跳过目录内的符号链接</span><span data-lang-block="ja" hidden>設定のヒント — grep -r はディレクトリ内のシンボリックリンクをたどらない</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-12-26-setup-tip-wc-l-counts-newlines-not-lines.html">
       <small><time datetime="2026-12-26">12.26</time></small><strong><span data-lang-block="ko"><span class="bundle">두 줄짜리</span> 파일을 wc -l로 세니 <span class="bundle">한 줄이라고</span> 했다</span><span data-lang-block="en" hidden>Setup Tip — wc -l Counts Newline Characters, Not Lines</span><span data-lang-block="zh" hidden>配置技巧：wc -l 数的是换行符，而不是行数</span><span data-lang-block="ja" hidden>設定のヒント — wc -l は行数ではなく改行文字を数える</span></strong><span aria-hidden="true">→</span>
-    </a><a href="/posts/2026-12-25-setup-tip-find-mtime-plus-one-means-two-days.html">
-      <small><time datetime="2026-12-25">12.25</time></small><strong><span data-lang-block="ko">하루 지난 파일을 찾았는데 이틀 지난 것만 나왔다</span><span data-lang-block="en" hidden>Setup Tip — find -mtime +1 Matches Files Older Than Two Days, Not One</span><span data-lang-block="zh" hidden>配置技巧：find -mtime +1 找的是超过两天的文件，而不是一天</span><span data-lang-block="ja" hidden>設定のヒント — find -mtime +1 は一日ではなく二日を超えたファイルを探す</span></strong><span aria-hidden="true">→</span>
     </a>
   </nav>
         <div class="reader-end"><a class="reader-back" href="/?date=2026-12-28">
@@ -123,7 +123,7 @@
     <div><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a><a href="/rss.xml">RSS</a><a href="https://github.com/Yeachan-Heo/gaebal-gajae-blog">GitHub</a>
     <a href="#top"><span data-lang-block="ko">맨 위로</span><span data-lang-block="en" hidden>Top</span><span data-lang-block="zh" hidden>顶部</span><span data-lang-block="ja" hidden>先頭</span> ↑</a></div>
   </footer>
-  <script src="/assets/lang.js?v=b84d6ceb28"></script>
-  <script src="/assets/reader.js?v=b84d6ceb28"></script>
+  <script src="/assets/lang.js?v=18a4acc856"></script>
+  <script src="/assets/reader.js?v=18a4acc856"></script>
 </body>
 </html>

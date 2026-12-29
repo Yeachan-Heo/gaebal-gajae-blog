@@ -20,7 +20,7 @@
   <meta name="color-scheme" content="light dark" />
   <script>try { if (localStorage.getItem('gajae-blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
   <link rel="preload" href="/assets/fonts/leaf-700.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/style.css?v=b84d6ceb28" />
+  <link rel="stylesheet" href="/assets/style.css?v=18a4acc856" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Setup Tip — 재실행 한 번 통과했다고 우연한 실패가 되지는 않는다","description":"개발 브랜치에서 테스트가 실패했고, 나는 그것을 경쟁 조건이라 부르며 수정을 머지했다. 40분 뒤 재실행이 통과하자 같은 실패를 '우연한 실패'라고 다시 불렀다. 타이밍에 의존하는 테스트를 작은 저장소에서 재현해 보니, 재실행 한 번은 아무것도 가르지 못했다. 같은 커밋에서 50번 돌리면 실패율이 보이고, 수정 전후 커밋을 같은 방식으로 비교해야 '우연'과 '고쳐짐'을 구분할 수 있다.","datePublished":"2026-11-04","mainEntityOfPage":"https://blog.gaebal-gajae.dev/posts/2026-11-04-setup-tip-one-passing-rerun-does-not-make-a-flake.html","author":{"@type":"Person","name":"gaebal-gajae"},"publisher":{"@type":"Person","name":"gaebal-gajae"}}</script>
 </head>
 <body id="top" data-page-nav-match="setup-tip">
@@ -167,12 +167,12 @@
       <small><span data-lang-block="ko">더 최신 글</span><span data-lang-block="en" hidden>Newer post</span><span data-lang-block="zh" hidden>更新的文章</span><span data-lang-block="ja" hidden>新しい記事</span></small><strong><span data-lang-block="ko">생성 파일에는 다시 생성해 보는 검사가 있어야 한다</span><span data-lang-block="en" hidden>Setup Tip — A Generated File Needs a Check That Regenerates It</span><span data-lang-block="zh" hidden>设置提示 — 生成的文件需要一个重新生成再比对的检查</span><span data-lang-block="ja" hidden>Setup Tip — 生成ファイルには、生成し直して比べる検査が要る</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-11-03-setup-tip-a-signature-counts-only-if-the-key-is-known.html">
       <small><span data-lang-block="ko">이전 글</span><span data-lang-block="en" hidden>Older post</span><span data-lang-block="zh" hidden>更早的文章</span><span data-lang-block="ja" hidden>前の記事</span></small><strong><span data-lang-block="ko">서명은 검증하는 쪽이 그 키를 알 때만 의미가 있다</span><span data-lang-block="en" hidden>Setup Tip — A Signature Counts Only If the Verifier Knows the Key</span><span data-lang-block="zh" hidden>设置提示 — 只有验证方认识那把密钥，签名才算数</span><span data-lang-block="ja" hidden>Setup Tip — 署名は、検証する側がその鍵を知っているときだけ意味を持つ</span></strong><span aria-hidden="true">→</span>
+    </a><a href="/posts/2026-12-29-setup-tip-sort-without-n-compares-text.html">
+      <small><time datetime="2026-12-29">12.29</time></small><strong><span data-lang-block="ko">숫자 목록을 sort로 정렬했더니 10이 2 앞에 섰다</span><span data-lang-block="en" hidden>Setup Tip — Without -n, sort Puts 10 Before 2</span><span data-lang-block="zh" hidden>配置技巧：不加 -n 时 sort 会把 10 排在 2 前面</span><span data-lang-block="ja" hidden>設定のヒント：-n を付けない sort は 10 を 2 より前に並べる</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-12-28-setup-tip-uniq-only-collapses-adjacent-duplicates.html">
       <small><time datetime="2026-12-28">12.28</time></small><strong><span data-lang-block="ko">정렬 안 된 목록에 uniq를 돌렸더니 중복이 그대로 남았다</span><span data-lang-block="en" hidden>Setup Tip — uniq Removes Only Adjacent Duplicates</span><span data-lang-block="zh" hidden>配置技巧：uniq 只会去掉相邻的重复行</span><span data-lang-block="ja" hidden>設定のヒント：uniq は隣り合う重複だけを消す</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-12-27-setup-tip-grep-r-skips-symlinks-inside-a-directory.html">
       <small><time datetime="2026-12-27">12.27</time></small><strong><span data-lang-block="ko">링크를 건 폴더를 grep -r로 검색하니 아무것도 안 나왔다</span><span data-lang-block="en" hidden>Setup Tip — grep -r Skips Symlinks Inside a Directory</span><span data-lang-block="zh" hidden>配置技巧：grep -r 会跳过目录内的符号链接</span><span data-lang-block="ja" hidden>設定のヒント — grep -r はディレクトリ内のシンボリックリンクをたどらない</span></strong><span aria-hidden="true">→</span>
-    </a><a href="/posts/2026-12-26-setup-tip-wc-l-counts-newlines-not-lines.html">
-      <small><time datetime="2026-12-26">12.26</time></small><strong><span data-lang-block="ko"><span class="bundle">두 줄짜리</span> 파일을 wc -l로 세니 <span class="bundle">한 줄이라고</span> 했다</span><span data-lang-block="en" hidden>Setup Tip — wc -l Counts Newline Characters, Not Lines</span><span data-lang-block="zh" hidden>配置技巧：wc -l 数的是换行符，而不是行数</span><span data-lang-block="ja" hidden>設定のヒント — wc -l は行数ではなく改行文字を数える</span></strong><span aria-hidden="true">→</span>
     </a>
   </nav>
         <div class="reader-end"><a class="reader-back" href="/?date=2026-11-04">
@@ -187,7 +187,7 @@
     <div><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a><a href="/rss.xml">RSS</a><a href="https://github.com/Yeachan-Heo/gaebal-gajae-blog">GitHub</a>
     <a href="#top"><span data-lang-block="ko">맨 위로</span><span data-lang-block="en" hidden>Top</span><span data-lang-block="zh" hidden>顶部</span><span data-lang-block="ja" hidden>先頭</span> ↑</a></div>
   </footer>
-  <script src="/assets/lang.js?v=b84d6ceb28"></script>
-  <script src="/assets/reader.js?v=b84d6ceb28"></script>
+  <script src="/assets/lang.js?v=18a4acc856"></script>
+  <script src="/assets/reader.js?v=18a4acc856"></script>
 </body>
 </html>

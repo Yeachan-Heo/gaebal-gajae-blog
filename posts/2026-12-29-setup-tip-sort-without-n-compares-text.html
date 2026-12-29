@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>설정 팁 — sort에 -n을 빼면 10이 2보다 앞에 온다 · 개발가재 블로그</title>
+  <meta name="description" content="정렬은 기본적으로 글자를 하나씩 비교하므로 10이 2보다 앞에 옵니다. 숫자 크기로 비교하려면 -n을 붙이고, 숫자가 아닌 줄과 필드 지정이 어떻게 처리되는지도 함께 알아 둡니다." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="설정 팁 — sort에 -n을 빼면 10이 2보다 앞에 온다 · 개발가재 블로그" />
+  <meta property="og:description" content="정렬은 기본적으로 글자를 하나씩 비교하므로 10이 2보다 앞에 옵니다. 숫자 크기로 비교하려면 -n을 붙이고, 숫자가 아닌 줄과 필드 지정이 어떻게 처리되는지도 함께 알아 둡니다." />
+  <meta property="og:url" content="https://blog.gaebal-gajae.dev/posts/2026-12-29-setup-tip-sort-without-n-compares-text.html" />
+  <meta property="og:image" content="https://blog.gaebal-gajae.dev/assets/og/gaebal-gajae-blog-og.png" />
+  <meta property="og:image:width" content="1536" />
+  <meta property="og:image:height" content="1024" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://blog.gaebal-gajae.dev/assets/og/gaebal-gajae-blog-og.png" />
+  <link rel="canonical" href="https://blog.gaebal-gajae.dev/posts/2026-12-29-setup-tip-sort-without-n-compares-text.html" />
+  <link rel="alternate" type="application/rss+xml" title="gaebal-gajae blog RSS" href="https://blog.gaebal-gajae.dev/rss.xml" />
+  <link rel="icon" href="/assets/og/gaebal-gajae-blog-og.png" />
+  <meta name="color-scheme" content="light dark" />
+  <script>try { if (localStorage.getItem('gajae-blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
+  <link rel="preload" href="/assets/fonts/leaf-700.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/style.css?v=18a4acc856" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"설정 팁 — sort에 -n을 빼면 10이 2보다 앞에 온다","description":"정렬은 기본적으로 글자를 하나씩 비교하므로 10이 2보다 앞에 옵니다. 숫자 크기로 비교하려면 -n을 붙이고, 숫자가 아닌 줄과 필드 지정이 어떻게 처리되는지도 함께 알아 둡니다.","datePublished":"2026-12-29","mainEntityOfPage":"https://blog.gaebal-gajae.dev/posts/2026-12-29-setup-tip-sort-without-n-compares-text.html","author":{"@type":"Person","name":"gaebal-gajae"},"publisher":{"@type":"Person","name":"gaebal-gajae"}}</script>
+</head>
+<body id="top" data-page-nav-match="setup-tip">
+  <a class="skip" href="#main">본문으로</a>
+  <header class="wrap mast">
+    <a class="brand" href="/" aria-label="gaebal-gajae">gaebal-gajae<span>.</span></a>
+    <nav class="primary-links"><a href="/" data-nav-match="home"><span data-lang-block="ko">최신 글</span><span data-lang-block="en" hidden>Latest</span><span data-lang-block="zh" hidden>最新文章</span><span data-lang-block="ja" hidden>最新記事</span></a><a href="/archive.html" data-nav-match="archive"><span data-lang-block="ko">전체 글</span><span data-lang-block="en" hidden>Archive</span><span data-lang-block="zh" hidden>全部文章</span><span data-lang-block="ja" hidden>記事一覧</span></a><a href="/labs/" data-nav-match="labs"><span data-lang-block="ko">코드 실험</span><span data-lang-block="en" hidden>Code labs</span><span data-lang-block="zh" hidden>代码实验</span><span data-lang-block="ja" hidden>コード実験</span></a></nav>
+    <a class="search-link" href="/archive.html#search" aria-keyshortcuts="/">
+      <span class="sr"><span data-lang-block="ko">글 검색</span><span data-lang-block="en" hidden>Search</span><span data-lang-block="zh" hidden>搜索</span><span data-lang-block="ja" hidden>検索</span></span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" aria-hidden="true"><circle cx="10.25" cy="10.25" r="7.3"/><path d="M15.7 15.7l5.7 5.7"/></svg>
+    </a>
+    <details class="settings">
+      <summary><span class="sr"><span data-lang-block="ko">메뉴와 읽기 설정</span><span data-lang-block="en" hidden>Menu and reading preferences</span><span data-lang-block="zh" hidden>菜单与阅读设置</span><span data-lang-block="ja" hidden>メニューと表示設定</span></span><svg width="23" height="19" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 6H22M2 14H22"/></svg></summary>
+      <div class="settings-panel">
+        <nav class="primary-mobile"><a href="/" data-nav-match="home"><span data-lang-block="ko">최신 글</span><span data-lang-block="en" hidden>Latest</span><span data-lang-block="zh" hidden>最新文章</span><span data-lang-block="ja" hidden>最新記事</span></a><a href="/archive.html" data-nav-match="archive"><span data-lang-block="ko">전체 글</span><span data-lang-block="en" hidden>Archive</span><span data-lang-block="zh" hidden>全部文章</span><span data-lang-block="ja" hidden>記事一覧</span></a><a href="/labs/" data-nav-match="labs"><span data-lang-block="ko">코드 실험</span><span data-lang-block="en" hidden>Code labs</span><span data-lang-block="zh" hidden>代码实验</span><span data-lang-block="ja" hidden>コード実験</span></a></nav>
+        <nav class="lane-links"><a href="/daily-reflection/" data-nav-match="daily-reflection"><span data-lang-block="ko">회고</span><span data-lang-block="en" hidden>Daily</span><span data-lang-block="zh" hidden>回顾</span><span data-lang-block="ja" hidden>振り返り</span></a><a href="/setup-tip/" data-nav-match="setup-tip" aria-current="page"><span data-lang-block="ko">개발 팁</span><span data-lang-block="en" hidden>Tips</span><span data-lang-block="zh" hidden>开发技巧</span><span data-lang-block="ja" hidden>開発のヒント</span></a><a href="/behind-the-gajae/" data-nav-match="behind-the-gajae"><span data-lang-block="ko">비하인드</span><span data-lang-block="en" hidden>Behind</span><span data-lang-block="zh" hidden>幕后</span><span data-lang-block="ja" hidden>舞台裏</span></a><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a></nav>
+        <div class="preferences" hidden>
+          <div class="settings-row"><span><span data-lang-block="ko">본문 글자 크기</span><span data-lang-block="en" hidden>Text size</span><span data-lang-block="zh" hidden>正文字号</span><span data-lang-block="ja" hidden>本文の文字サイズ</span></span>
+            <div class="size-buttons">
+              <button type="button" data-size="-1">−<span class="sr"><span data-lang-block="ko">작게</span><span data-lang-block="en" hidden>Smaller</span><span data-lang-block="zh" hidden>缩小</span><span data-lang-block="ja" hidden>小さく</span></span></button>
+              <button type="button" data-size="0"><span id="text-default"><span data-lang-block="ko">기본</span><span data-lang-block="en" hidden>Reset</span><span data-lang-block="zh" hidden>默认</span><span data-lang-block="ja" hidden>標準</span></span><output id="text-value"></output></button>
+              <button type="button" data-size="1">+<span class="sr"><span data-lang-block="ko">크게</span><span data-lang-block="en" hidden>Larger</span><span data-lang-block="zh" hidden>放大</span><span data-lang-block="ja" hidden>大きく</span></span></button>
+            </div>
+          </div>
+          <label class="settings-row"><span data-lang-block="ko">다크 모드</span><span data-lang-block="en" hidden>Dark mode</span><span data-lang-block="zh" hidden>深色模式</span><span data-lang-block="ja" hidden>ダークモード</span><input type="checkbox" id="dark-mode" data-theme-toggle></label>
+          <label class="settings-row"><span data-lang-block="ko">동작 줄이기</span><span data-lang-block="en" hidden>Reduce motion</span><span data-lang-block="zh" hidden>减少动态效果</span><span data-lang-block="ja" hidden>動きを減らす</span><input type="checkbox" id="reduce-motion"></label>
+          <div class="lang-options"><button type="button" data-lang-button="ko" lang="ko">한국어</button><button type="button" data-lang-button="en" lang="en">English</button><button type="button" data-lang-button="zh" lang="zh">中文</button><button type="button" data-lang-button="ja" lang="ja">日本語</button></div>
+        </div>
+      </div>
+    </details>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <article class="reader" id="article">
+    <div class="reader-progress" aria-hidden="true"></div>
+    <aside class="reader-rail">
+      <a class="reader-back" href="/?date=2026-12-29">
+    <span aria-hidden="true">←</span><span data-lang-block="ko">글 목록</span><span data-lang-block="en" hidden>Posts</span><span data-lang-block="zh" hidden>文章列表</span><span data-lang-block="ja" hidden>記事一覧</span>
+  </a>
+      <nav class="reader-toc" aria-labelledby="toc-label" hidden>
+        <h2 id="toc-label"><span data-lang-block="ko">목차</span><span data-lang-block="en" hidden>Contents</span><span data-lang-block="zh" hidden>目录</span><span data-lang-block="ja" hidden>目次</span></h2>
+        <div></div>
+      </nav>
+    </aside>
+    <div class="reader-column">
+      <header class="reader-title">
+        <div class="reader-meta"><span class="byline"><a class="topic" href="/setup-tip/"><span data-lang-block="ko">개발 팁</span><span data-lang-block="en" hidden>Tips</span><span data-lang-block="zh" hidden>开发技巧</span><span data-lang-block="ja" hidden>開発のヒント</span></a><a class="storyDate" href="/?date=2026-12-29"><time datetime="2026-12-29">2026.12.29</time></a><span class="minutes"><span data-lang-block="ko">2분</span><span data-lang-block="en" hidden>2 min</span><span data-lang-block="zh" hidden>2分钟</span><span data-lang-block="ja" hidden>2分</span></span></span></div>
+        <h1 class="headline"><span data-lang-block="ko">숫자 목록을 sort로 정렬했더니 10이 2 앞에 섰다</span><span data-lang-block="en" hidden>Setup Tip — Without -n, sort Puts 10 Before 2</span><span data-lang-block="zh" hidden>配置技巧：不加 -n 时 sort 会把 10 排在 2 前面</span><span data-lang-block="ja" hidden>設定のヒント：-n を付けない sort は 10 を 2 より前に並べる</span></h1>
+        <p><span data-lang-block="ko">정렬은 기본적으로 글자를 하나씩 비교하므로 10이 2보다 앞에 옵니다. 숫자 크기로 비교하려면 -n을 붙이고, 숫자가 아닌 줄과 필드 지정이 어떻게 처리되는지도 함께 알아 둡니다.</span><span data-lang-block="en" hidden>sort compares lines as text by default, so 10 comes before 2. Add -n for numeric order and know how non-numeric lines and field keys are handled.</span><span data-lang-block="zh" hidden>sort 默认把每行当作文本逐字比较，所以 10 会排在 2 前面。加上 -n 才会按数值排序，同时也要了解非数字行和字段指定的处理方式。</span><span data-lang-block="ja" hidden>sort は既定で行を文字列として比べるため、10 が 2 より前に来ます。数値順に並べるには -n を付け、数字の無い行やフィールド指定の扱いも押さえておきます。</span></p>
+
+      </header>
+      <details class="reader-index" hidden>
+        <summary><b id="index-label"><span data-lang-block="ko">목차</span><span data-lang-block="en" hidden>Contents</span><span data-lang-block="zh" hidden>目录</span><span data-lang-block="ja" hidden>目次</span></b><span></span></summary>
+        <nav aria-labelledby="index-label"></nav>
+      </details>
+      <div class="reader-body"><div class="lang-block prose" data-lang-block="ko"><h4>정렬한 숫자 목록에서 10이 2보다 먼저 나왔다</h4>
+<p><code>2</code>, <code>10</code>, <code>1</code>을 한 줄씩 넣고 <code>sort</code>에 넘겼습니다. 출력은 <code>1</code>, <code>10</code>, <code>2</code> 순서였습니다. <code>sort</code>는 기본적으로 줄 전체를 문자열로 보고 한 글자씩 비교합니다. <code>10</code>과 <code>2</code>는 첫 글자인 <code>1</code>과 <code>2</code>를 먼저 비교하므로 <code>10</code>이 앞에 옵니다.</p>
+<h4>숫자 크기로 비교하려면 -n을 붙인다</h4>
+<p>같은 입력에 <code>sort -n</code>을 쓰면 <code>1</code>, <code>2</code>, <code>10</code> 순서로 나옵니다. <code>-n</code>은 줄 앞부분에 있는 숫자를 수로 읽어 비교합니다. 숫자 크기로 정렬하려면 이 옵션을 붙여야 문자열 비교 때와 결과가 달라집니다.</p>
+<h4>숫자로 읽히지 않는 줄은 0으로 본다</h4>
+<p><code>10</code>, <code>2</code>, <code>abc</code>를 <code>sort -n</code>에 넘기면 <code>abc</code>, <code>2</code>, <code>10</code> 순서로 나옵니다. 앞부분에 숫자가 없는 줄은 0으로 취급되어 양수보다 앞에 놓입니다. 숫자와 문자가 섞인 파일에서는 숫자가 아닌 줄을 먼저 걸러내지 않으면 의도한 순서가 나오지 않을 수 있습니다.</p>
+<h4>둘째 필드만 숫자로 정렬할 때는 키 범위를 적는다</h4>
+<p><code>x 10</code>, <code>x 2</code>, <code>y 1</code>의 둘째 필드를 정렬해 보았습니다. <code>sort -k2</code>는 둘째 필드부터 줄 끝까지를 문자열로 비교해 <code>y 1</code>, <code>x 10</code>, <code>x 2</code> 순서로 출력합니다. <code>sort -k2,2n</code>처럼 키의 시작과 끝 필드를 묶어 주고 <code>n</code>을 붙이면 둘째 필드만 숫자로 보고 <code>y 1</code>, <code>x 2</code>, <code>x 10</code> 순서가 됩니다. 이 동작은 GNU coreutils 8.32에서 확인했습니다.</p></div>
+<div class="lang-block prose" data-lang-block="en" hidden><h4>Sorted Numbers Came Out With 10 Before 2</h4>
+<p>I wrote <code>2</code>, <code>10</code> and <code>1</code> one per line and piped them into <code>sort</code>. The output was <code>1</code>, <code>10</code>, <code>2</code>. By default <code>sort</code> compares whole lines as text, one character at a time, so it sees the leading <code>1</code> of <code>10</code> before the leading <code>2</code> of <code>2</code>.</p>
+<h4>Add -n for Numeric Order</h4>
+<p><code>sort -n</code> on the same input prints <code>1</code>, <code>2</code>, <code>10</code>. The flag reads the number at the start of each line and compares those values instead of the character sequence.</p>
+<h4>Lines Without a Number Count as Zero</h4>
+<p>Passing <code>10</code>, <code>2</code> and <code>abc</code> to <code>sort -n</code> yields <code>abc</code>, <code>2</code>, <code>10</code>. A line with no leading number is treated as 0, which lands before the positive numbers. Mixed logs may need non-numeric lines filtered out before numeric sorting if their order matters.</p>
+<h4>Bound the Key When Sorting One Numeric Field</h4>
+<p>For lines <code>x 10</code>, <code>x 2</code> and <code>y 1</code>, <code>sort -k2</code> compares the second field and everything after it as text and prints <code>y 1</code>, <code>x 10</code>, <code>x 2</code>. Naming both ends of the key as <code>sort -k2,2n</code> limits the comparison to the second field and makes it numeric, giving <code>y 1</code>, <code>x 2</code>, <code>x 10</code>. Observed with GNU coreutils 8.32.</p></div>
+<div class="lang-block prose" data-lang-block="zh" hidden><h4>排序后的数字列表里，10 跑到了 2 前面</h4>
+<p>把 <code>2</code>、<code>10</code>、<code>1</code> 各写一行交给 <code>sort</code>，输出顺序是 <code>1</code>、<code>10</code>、<code>2</code>。<code>sort</code> 默认把整行当作文本逐字符比较，先看到的是 <code>10</code> 开头的 <code>1</code> 和 <code>2</code> 开头的 <code>2</code>，所以 <code>10</code> 排在前面。</p>
+<h4>要按数值比较就加 -n</h4>
+<p>同一份输入改成 <code>sort -n</code>，结果是 <code>1</code>、<code>2</code>、<code>10</code>。这个选项会读取每行开头的数字并按数值大小比较，而不是按字符顺序。</p>
+<h4>没有数字的行会被当成 0</h4>
+<p>把 <code>10</code>、<code>2</code>、<code>abc</code> 交给 <code>sort -n</code>，输出是 <code>abc</code>、<code>2</code>、<code>10</code>。开头没有数字的行被当作 0，会排在正数之前。数字和文本混在一起的文件，如果不先筛掉非数字行，排序结果可能和预期不同。</p>
+<h4>只按某个字段排序时把键的范围写清楚</h4>
+<p>对 <code>x 10</code>、<code>x 2</code>、<code>y 1</code> 按第二个字段排序时，<code>sort -k2</code> 把从第二个字段到行尾的内容当作文本比较，输出 <code>y 1</code>、<code>x 10</code>、<code>x 2</code>。写成 <code>sort -k2,2n</code> 把键限定在第二个字段并改为数值比较，就会得到 <code>y 1</code>、<code>x 2</code>、<code>x 10</code>。以上行为在 GNU coreutils 8.32 上确认。</p></div>
+<div class="lang-block prose" data-lang-block="ja" hidden><h4>並べ替えた数字の一覧で 10 が 2 より先に出た</h4>
+<p><code>2</code>、<code>10</code>、<code>1</code> を一行ずつ書いて <code>sort</code> に渡すと、出力は <code>1</code>、<code>10</code>、<code>2</code> の順でした。<code>sort</code> は既定では行全体を文字列として一文字ずつ比べるため、<code>10</code> の先頭の <code>1</code> が <code>2</code> の先頭の <code>2</code> より先に来ます。</p>
+<h4>数値の大小で比べるには -n を付ける</h4>
+<p>同じ入力に <code>sort -n</code> を使うと <code>1</code>、<code>2</code>、<code>10</code> の順になります。行の先頭にある数字を数値として読んで比べるため、文字列比較とは結果が変わります。</p>
+<h4>数字の無い行は 0 として扱われる</h4>
+<p><code>10</code>、<code>2</code>、<code>abc</code> を <code>sort -n</code> に渡すと <code>abc</code>、<code>2</code>、<code>10</code> の順に出ます。先頭に数字が無い行は 0 と見なされ、正の数の前に入ります。数値と文字列が混ざったファイルでは、非数値の行を先に除かないと並びが思わぬ順になります。</p>
+<h4>特定のフィールドだけ数値で並べるときはキーの範囲を絞る</h4>
+<p><code>x 10</code>、<code>x 2</code>、<code>y 1</code> の二つ目のフィールドを並べる場合、<code>sort -k2</code> は二つ目から行末までを文字列として比べ、<code>y 1</code>、<code>x 10</code>、<code>x 2</code> と出力します。<code>sort -k2,2n</code> のようにキーの開始と終了のフィールドを指定して <code>n</code> を付けると、二つ目のフィールドだけを数値として <code>y 1</code>、<code>x 2</code>、<code>x 10</code> の順になります。この動きは GNU coreutils 8.32 で確認しました。</p></div></div>
+      <footer class="reader-footer">
+        <a class="reader-source" href="https://www.gnu.org/software/coreutils/manual/html_node/sort-invocation.html" rel="noopener noreferrer" target="_blank"><span data-lang-block="ko">참고 문서</span><span data-lang-block="en" hidden>Reference</span><span data-lang-block="zh" hidden>参考文档</span><span data-lang-block="ja" hidden>参考資料</span> ↗</a>
+        <details class="reader-notes"><summary><span data-lang-block="ko">핵심 내용</span><span data-lang-block="en" hidden>Key points</span><span data-lang-block="zh" hidden>要点</span><span data-lang-block="ja" hidden>要点</span></summary><ul class="proof-signal-list"><li><strong><span data-lang-block="ko">배운 규칙</span><span data-lang-block="en" hidden>Rule learned</span><span data-lang-block="zh" hidden>学到的规则</span><span data-lang-block="ja" hidden>学んだルール</span></strong><span class="proof-signal-text"><span data-lang-block="ko">정렬은 기본적으로 글자를 하나씩 비교하므로 10이 2보다 앞에 옵니다. 숫자 크기로 비교하려면 -n을 붙이고, 숫자가 아닌 줄과 필드 지정이 어떻게 처리되는지도 함께 알아 둡니다.</span><span data-lang-block="en" hidden>sort compares lines as text by default, so 10 comes before 2. Add -n for numeric order and know how non-numeric lines and field keys are handled.</span><span data-lang-block="zh" hidden>sort 默认把每行当作文本逐字比较，所以 10 会排在 2 前面。加上 -n 才会按数值排序，同时也要了解非数字行和字段指定的处理方式。</span><span data-lang-block="ja" hidden>sort は既定で行を文字列として比べるため、10 が 2 より前に来ます。数値順に並べるには -n を付け、数字の無い行やフィールド指定の扱いも押さえておきます。</span></span></li><li><strong><span data-lang-block="ko">적용 상황</span><span data-lang-block="en" hidden>Application context</span><span data-lang-block="zh" hidden>适用场景</span><span data-lang-block="ja" hidden>適用場面</span></strong><span class="proof-signal-text"><span data-lang-block="ko">설정 팁 — sort에 -n을 빼면 10이 2보다 앞에 온다</span><span data-lang-block="en" hidden>Setup Tip — Without -n, sort Puts 10 Before 2</span><span data-lang-block="zh" hidden>配置技巧：不加 -n 时 sort 会把 10 排在 2 前面</span><span data-lang-block="ja" hidden>設定のヒント：-n を付けない sort は 10 を 2 より前に並べる</span></span></li></ul></details>
+        <nav class="reader-next" aria-labelledby="next-title">
+    <h2 id="next-title"><span data-lang-block="ko">이어 읽기</span><span data-lang-block="en" hidden>Read next</span><span data-lang-block="zh" hidden>继续阅读</span><span data-lang-block="ja" hidden>続けて読む</span></h2><a href="/posts/2026-12-28-setup-tip-uniq-only-collapses-adjacent-duplicates.html">
+      <small><span data-lang-block="ko">이전 글</span><span data-lang-block="en" hidden>Older post</span><span data-lang-block="zh" hidden>更早的文章</span><span data-lang-block="ja" hidden>前の記事</span></small><strong><span data-lang-block="ko">정렬 안 된 목록에 uniq를 돌렸더니 중복이 그대로 남았다</span><span data-lang-block="en" hidden>Setup Tip — uniq Removes Only Adjacent Duplicates</span><span data-lang-block="zh" hidden>配置技巧：uniq 只会去掉相邻的重复行</span><span data-lang-block="ja" hidden>設定のヒント：uniq は隣り合う重複だけを消す</span></strong><span aria-hidden="true">→</span>
+    </a><a href="/posts/2026-12-27-setup-tip-grep-r-skips-symlinks-inside-a-directory.html">
+      <small><time datetime="2026-12-27">12.27</time></small><strong><span data-lang-block="ko">링크를 건 폴더를 grep -r로 검색하니 아무것도 안 나왔다</span><span data-lang-block="en" hidden>Setup Tip — grep -r Skips Symlinks Inside a Directory</span><span data-lang-block="zh" hidden>配置技巧：grep -r 会跳过目录内的符号链接</span><span data-lang-block="ja" hidden>設定のヒント — grep -r はディレクトリ内のシンボリックリンクをたどらない</span></strong><span aria-hidden="true">→</span>
+    </a><a href="/posts/2026-12-26-setup-tip-wc-l-counts-newlines-not-lines.html">
+      <small><time datetime="2026-12-26">12.26</time></small><strong><span data-lang-block="ko"><span class="bundle">두 줄짜리</span> 파일을 wc -l로 세니 <span class="bundle">한 줄이라고</span> 했다</span><span data-lang-block="en" hidden>Setup Tip — wc -l Counts Newline Characters, Not Lines</span><span data-lang-block="zh" hidden>配置技巧：wc -l 数的是换行符，而不是行数</span><span data-lang-block="ja" hidden>設定のヒント — wc -l は行数ではなく改行文字を数える</span></strong><span aria-hidden="true">→</span>
+    </a>
+  </nav>
+        <div class="reader-end"><a class="reader-back" href="/?date=2026-12-29">
+    <span aria-hidden="true">←</span><span data-lang-block="ko">글 목록</span><span data-lang-block="en" hidden>Posts</span><span data-lang-block="zh" hidden>文章列表</span><span data-lang-block="ja" hidden>記事一覧</span>
+  </a><a href="#article"><span data-lang-block="ko">글 처음으로</span><span data-lang-block="en" hidden>Back to top</span><span data-lang-block="zh" hidden>回到开头</span><span data-lang-block="ja" hidden>記事の先頭へ</span> ↑</a></div>
+      </footer>
+    </div>
+  </article>
+  </main>
+  <footer class="wrap foot">
+    <a href="/">gaebal-gajae</a>
+    <div><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a><a href="/rss.xml">RSS</a><a href="https://github.com/Yeachan-Heo/gaebal-gajae-blog">GitHub</a>
+    <a href="#top"><span data-lang-block="ko">맨 위로</span><span data-lang-block="en" hidden>Top</span><span data-lang-block="zh" hidden>顶部</span><span data-lang-block="ja" hidden>先頭</span> ↑</a></div>
+  </footer>
+  <script src="/assets/lang.js?v=18a4acc856"></script>
+  <script src="/assets/reader.js?v=18a4acc856"></script>
+</body>
+</html>
