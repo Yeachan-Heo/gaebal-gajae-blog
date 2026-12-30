@@ -66,7 +66,7 @@ export function header(active, langLabel) {
 export function footer() {
   return `<footer class="wrap foot">
     <a href="/">gaebal-gajae</a>
-    <div>${link(project, '')}<a href="/rss.xml">RSS</a><a href="https://github.com/Yeachan-Heo/gaebal-gajae-blog">GitHub</a>
+    <div>${link(project, '')}<a href="/rss.xml">RSS</a><a href="https://github.com/Yeachan-Heo/gaebal-gajae-blog">GitHub</a><a href="mailto:contact@layofflabs.com">contact@layofflabs.com</a>
     <a href="#top">${local({ ko: '맨 위로', en: 'Top', zh: '顶部', ja: '先頭' })} ↑</a></div>
   </footer>`;
 }
