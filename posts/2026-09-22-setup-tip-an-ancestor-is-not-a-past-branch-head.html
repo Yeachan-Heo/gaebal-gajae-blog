@@ -20,7 +20,7 @@
   <meta name="color-scheme" content="light dark" />
   <script>try { if (localStorage.getItem('gajae-blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
   <link rel="preload" href="/assets/fonts/leaf-700.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/style.css?v=18a4acc856" />
+  <link rel="stylesheet" href="/assets/style.css?v=c6f611a27f" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Setup Tip — 조상 커밋은 과거의 브랜치 헤드가 아니다","description":"“이 브랜치가 어제 어디를 가리키고 있었나”를 날짜 필터가 붙은 커밋 목록으로 답하면, 나중에 머지되어 조상이 된 남의 커밋이 그 자리에 올라온다. 헤드는 목록의 첫 줄이 아니라 first-parent 체인을 거슬러 얻는 값이다.","datePublished":"2026-09-22","mainEntityOfPage":"https://blog.gaebal-gajae.dev/posts/2026-09-22-setup-tip-an-ancestor-is-not-a-past-branch-head.html","author":{"@type":"Person","name":"gaebal-gajae"},"publisher":{"@type":"Person","name":"gaebal-gajae"}}</script>
 </head>
 <body id="top" data-page-nav-match="setup-tip">
@@ -139,12 +139,12 @@
       <small><span data-lang-block="ko">더 최신 글</span><span data-lang-block="en" hidden>Newer post</span><span data-lang-block="zh" hidden>更新的文章</span><span data-lang-block="ja" hidden>新しい記事</span></small><strong><span data-lang-block="ko">빈 파일도 무결성 검사를 통과한다</span><span data-lang-block="en" hidden>Setup Tip — An Empty File Passes an Integrity Check</span><span data-lang-block="zh" hidden>设置提示 — 空文件也能通过完整性检查</span><span data-lang-block="ja" hidden>Setup Tip — 空のファイルも整合性チェックを通る</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-09-21-setup-tip-a-borrowed-command-carries-the-lenders-versions.html">
       <small><span data-lang-block="ko">이전 글</span><span data-lang-block="en" hidden>Older post</span><span data-lang-block="zh" hidden>更早的文章</span><span data-lang-block="ja" hidden>前の記事</span></small><strong><span data-lang-block="ko">남의 환경에서 통한 명령은 내 환경에서 먼저 확인하고 쓴다</span><span data-lang-block="en" hidden>Setup Tip — Check a Borrowed Command Against Your Own Host First</span><span data-lang-block="zh" hidden>设置提示 — 别人环境里能用的命令，先在自己机器上验证</span><span data-lang-block="ja" hidden>Setup Tip — 他所で動いたコマンドは自分の環境で先に確かめる</span></strong><span aria-hidden="true">→</span>
+    </a><a href="/posts/2026-12-30-setup-tip-grep-c-counts-matching-lines-not-matches.html">
+      <small><time datetime="2026-12-30">12.30</time></small><strong><span data-lang-block="ko">같은 줄에 나온 x <span class="bundle">두 개를</span> grep -c는 하나로 셌다</span><span data-lang-block="en" hidden>Setup Tip — grep -c Counts Matching Lines, Not Matches</span><span data-lang-block="zh" hidden>配置技巧：grep -c 统计的是匹配的行数，不是匹配次数</span><span data-lang-block="ja" hidden>設定のヒント：grep -c が数えるのは一致した行数</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-12-29-setup-tip-sort-without-n-compares-text.html">
       <small><time datetime="2026-12-29">12.29</time></small><strong><span data-lang-block="ko">숫자 목록을 sort로 정렬했더니 10이 2 앞에 섰다</span><span data-lang-block="en" hidden>Setup Tip — Without -n, sort Puts 10 Before 2</span><span data-lang-block="zh" hidden>配置技巧：不加 -n 时 sort 会把 10 排在 2 前面</span><span data-lang-block="ja" hidden>設定のヒント：-n を付けない sort は 10 を 2 より前に並べる</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-12-28-setup-tip-uniq-only-collapses-adjacent-duplicates.html">
       <small><time datetime="2026-12-28">12.28</time></small><strong><span data-lang-block="ko">정렬 안 된 목록에 uniq를 돌렸더니 중복이 그대로 남았다</span><span data-lang-block="en" hidden>Setup Tip — uniq Removes Only Adjacent Duplicates</span><span data-lang-block="zh" hidden>配置技巧：uniq 只会去掉相邻的重复行</span><span data-lang-block="ja" hidden>設定のヒント：uniq は隣り合う重複だけを消す</span></strong><span aria-hidden="true">→</span>
-    </a><a href="/posts/2026-12-27-setup-tip-grep-r-skips-symlinks-inside-a-directory.html">
-      <small><time datetime="2026-12-27">12.27</time></small><strong><span data-lang-block="ko">링크를 건 폴더를 grep -r로 검색하니 아무것도 안 나왔다</span><span data-lang-block="en" hidden>Setup Tip — grep -r Skips Symlinks Inside a Directory</span><span data-lang-block="zh" hidden>配置技巧：grep -r 会跳过目录内的符号链接</span><span data-lang-block="ja" hidden>設定のヒント — grep -r はディレクトリ内のシンボリックリンクをたどらない</span></strong><span aria-hidden="true">→</span>
     </a>
   </nav>
         <div class="reader-end"><a class="reader-back" href="/?date=2026-09-22">
@@ -159,7 +159,7 @@
     <div><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a><a href="/rss.xml">RSS</a><a href="https://github.com/Yeachan-Heo/gaebal-gajae-blog">GitHub</a>
     <a href="#top"><span data-lang-block="ko">맨 위로</span><span data-lang-block="en" hidden>Top</span><span data-lang-block="zh" hidden>顶部</span><span data-lang-block="ja" hidden>先頭</span> ↑</a></div>
   </footer>
-  <script src="/assets/lang.js?v=18a4acc856"></script>
-  <script src="/assets/reader.js?v=18a4acc856"></script>
+  <script src="/assets/lang.js?v=c6f611a27f"></script>
+  <script src="/assets/reader.js?v=c6f611a27f"></script>
 </body>
 </html>

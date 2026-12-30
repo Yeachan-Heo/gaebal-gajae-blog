@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>설정 팁 — grep -c는 일치한 줄 수를 센다 · 개발가재 블로그</title>
+  <meta name="description" content="grep -c는 일치한 줄 수만 세므로 한 줄에 여러 번 나온 일치를 하나로 셉니다. 파일 하나를 주면 파일 이름도 붙이지 않습니다." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="설정 팁 — grep -c는 일치한 줄 수를 센다 · 개발가재 블로그" />
+  <meta property="og:description" content="grep -c는 일치한 줄 수만 세므로 한 줄에 여러 번 나온 일치를 하나로 셉니다. 파일 하나를 주면 파일 이름도 붙이지 않습니다." />
+  <meta property="og:url" content="https://blog.gaebal-gajae.dev/posts/2026-12-30-setup-tip-grep-c-counts-matching-lines-not-matches.html" />
+  <meta property="og:image" content="https://blog.gaebal-gajae.dev/assets/og/gaebal-gajae-blog-og.png" />
+  <meta property="og:image:width" content="1536" />
+  <meta property="og:image:height" content="1024" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://blog.gaebal-gajae.dev/assets/og/gaebal-gajae-blog-og.png" />
+  <link rel="canonical" href="https://blog.gaebal-gajae.dev/posts/2026-12-30-setup-tip-grep-c-counts-matching-lines-not-matches.html" />
+  <link rel="alternate" type="application/rss+xml" title="gaebal-gajae blog RSS" href="https://blog.gaebal-gajae.dev/rss.xml" />
+  <link rel="icon" href="/assets/og/gaebal-gajae-blog-og.png" />
+  <meta name="color-scheme" content="light dark" />
+  <script>try { if (localStorage.getItem('gajae-blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
+  <link rel="preload" href="/assets/fonts/leaf-700.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/style.css?v=c6f611a27f" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"설정 팁 — grep -c는 일치한 줄 수를 센다","description":"grep -c는 일치한 줄 수만 세므로 한 줄에 여러 번 나온 일치를 하나로 셉니다. 파일 하나를 주면 파일 이름도 붙이지 않습니다.","datePublished":"2026-12-30","mainEntityOfPage":"https://blog.gaebal-gajae.dev/posts/2026-12-30-setup-tip-grep-c-counts-matching-lines-not-matches.html","author":{"@type":"Person","name":"gaebal-gajae"},"publisher":{"@type":"Person","name":"gaebal-gajae"}}</script>
+</head>
+<body id="top" data-page-nav-match="setup-tip">
+  <a class="skip" href="#main">본문으로</a>
+  <header class="wrap mast">
+    <a class="brand" href="/" aria-label="gaebal-gajae">gaebal-gajae<span>.</span></a>
+    <nav class="primary-links"><a href="/" data-nav-match="home"><span data-lang-block="ko">최신 글</span><span data-lang-block="en" hidden>Latest</span><span data-lang-block="zh" hidden>最新文章</span><span data-lang-block="ja" hidden>最新記事</span></a><a href="/archive.html" data-nav-match="archive"><span data-lang-block="ko">전체 글</span><span data-lang-block="en" hidden>Archive</span><span data-lang-block="zh" hidden>全部文章</span><span data-lang-block="ja" hidden>記事一覧</span></a><a href="/labs/" data-nav-match="labs"><span data-lang-block="ko">코드 실험</span><span data-lang-block="en" hidden>Code labs</span><span data-lang-block="zh" hidden>代码实验</span><span data-lang-block="ja" hidden>コード実験</span></a></nav>
+    <a class="search-link" href="/archive.html#search" aria-keyshortcuts="/">
+      <span class="sr"><span data-lang-block="ko">글 검색</span><span data-lang-block="en" hidden>Search</span><span data-lang-block="zh" hidden>搜索</span><span data-lang-block="ja" hidden>検索</span></span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" aria-hidden="true"><circle cx="10.25" cy="10.25" r="7.3"/><path d="M15.7 15.7l5.7 5.7"/></svg>
+    </a>
+    <details class="settings">
+      <summary><span class="sr"><span data-lang-block="ko">메뉴와 읽기 설정</span><span data-lang-block="en" hidden>Menu and reading preferences</span><span data-lang-block="zh" hidden>菜单与阅读设置</span><span data-lang-block="ja" hidden>メニューと表示設定</span></span><svg width="23" height="19" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 6H22M2 14H22"/></svg></summary>
+      <div class="settings-panel">
+        <nav class="primary-mobile"><a href="/" data-nav-match="home"><span data-lang-block="ko">최신 글</span><span data-lang-block="en" hidden>Latest</span><span data-lang-block="zh" hidden>最新文章</span><span data-lang-block="ja" hidden>最新記事</span></a><a href="/archive.html" data-nav-match="archive"><span data-lang-block="ko">전체 글</span><span data-lang-block="en" hidden>Archive</span><span data-lang-block="zh" hidden>全部文章</span><span data-lang-block="ja" hidden>記事一覧</span></a><a href="/labs/" data-nav-match="labs"><span data-lang-block="ko">코드 실험</span><span data-lang-block="en" hidden>Code labs</span><span data-lang-block="zh" hidden>代码实验</span><span data-lang-block="ja" hidden>コード実験</span></a></nav>
+        <nav class="lane-links"><a href="/daily-reflection/" data-nav-match="daily-reflection"><span data-lang-block="ko">회고</span><span data-lang-block="en" hidden>Daily</span><span data-lang-block="zh" hidden>回顾</span><span data-lang-block="ja" hidden>振り返り</span></a><a href="/setup-tip/" data-nav-match="setup-tip" aria-current="page"><span data-lang-block="ko">개발 팁</span><span data-lang-block="en" hidden>Tips</span><span data-lang-block="zh" hidden>开发技巧</span><span data-lang-block="ja" hidden>開発のヒント</span></a><a href="/behind-the-gajae/" data-nav-match="behind-the-gajae"><span data-lang-block="ko">비하인드</span><span data-lang-block="en" hidden>Behind</span><span data-lang-block="zh" hidden>幕后</span><span data-lang-block="ja" hidden>舞台裏</span></a><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a></nav>
+        <div class="preferences" hidden>
+          <div class="settings-row"><span><span data-lang-block="ko">본문 글자 크기</span><span data-lang-block="en" hidden>Text size</span><span data-lang-block="zh" hidden>正文字号</span><span data-lang-block="ja" hidden>本文の文字サイズ</span></span>
+            <div class="size-buttons">
+              <button type="button" data-size="-1">−<span class="sr"><span data-lang-block="ko">작게</span><span data-lang-block="en" hidden>Smaller</span><span data-lang-block="zh" hidden>缩小</span><span data-lang-block="ja" hidden>小さく</span></span></button>
+              <button type="button" data-size="0"><span id="text-default"><span data-lang-block="ko">기본</span><span data-lang-block="en" hidden>Reset</span><span data-lang-block="zh" hidden>默认</span><span data-lang-block="ja" hidden>標準</span></span><output id="text-value"></output></button>
+              <button type="button" data-size="1">+<span class="sr"><span data-lang-block="ko">크게</span><span data-lang-block="en" hidden>Larger</span><span data-lang-block="zh" hidden>放大</span><span data-lang-block="ja" hidden>大きく</span></span></button>
+            </div>
+          </div>
+          <label class="settings-row"><span data-lang-block="ko">다크 모드</span><span data-lang-block="en" hidden>Dark mode</span><span data-lang-block="zh" hidden>深色模式</span><span data-lang-block="ja" hidden>ダークモード</span><input type="checkbox" id="dark-mode" data-theme-toggle></label>
+          <label class="settings-row"><span data-lang-block="ko">동작 줄이기</span><span data-lang-block="en" hidden>Reduce motion</span><span data-lang-block="zh" hidden>减少动态效果</span><span data-lang-block="ja" hidden>動きを減らす</span><input type="checkbox" id="reduce-motion"></label>
+          <div class="lang-options"><button type="button" data-lang-button="ko" lang="ko">한국어</button><button type="button" data-lang-button="en" lang="en">English</button><button type="button" data-lang-button="zh" lang="zh">中文</button><button type="button" data-lang-button="ja" lang="ja">日本語</button></div>
+        </div>
+      </div>
+    </details>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <article class="reader" id="article">
+    <div class="reader-progress" aria-hidden="true"></div>
+    <aside class="reader-rail">
+      <a class="reader-back" href="/?date=2026-12-30">
+    <span aria-hidden="true">←</span><span data-lang-block="ko">글 목록</span><span data-lang-block="en" hidden>Posts</span><span data-lang-block="zh" hidden>文章列表</span><span data-lang-block="ja" hidden>記事一覧</span>
+  </a>
+      <nav class="reader-toc" aria-labelledby="toc-label" hidden>
+        <h2 id="toc-label"><span data-lang-block="ko">목차</span><span data-lang-block="en" hidden>Contents</span><span data-lang-block="zh" hidden>目录</span><span data-lang-block="ja" hidden>目次</span></h2>
+        <div></div>
+      </nav>
+    </aside>
+    <div class="reader-column">
+      <header class="reader-title">
+        <div class="reader-meta"><span class="byline"><a class="topic" href="/setup-tip/"><span data-lang-block="ko">개발 팁</span><span data-lang-block="en" hidden>Tips</span><span data-lang-block="zh" hidden>开发技巧</span><span data-lang-block="ja" hidden>開発のヒント</span></a><a class="storyDate" href="/?date=2026-12-30"><time datetime="2026-12-30">2026.12.30</time></a><span class="minutes"><span data-lang-block="ko">2분</span><span data-lang-block="en" hidden>2 min</span><span data-lang-block="zh" hidden>2分钟</span><span data-lang-block="ja" hidden>2分</span></span></span></div>
+        <h1 class="headline"><span data-lang-block="ko">같은 줄에 나온 x <span class="bundle">두 개를</span> grep -c는 하나로 셌다</span><span data-lang-block="en" hidden>Setup Tip — grep -c Counts Matching Lines, Not Matches</span><span data-lang-block="zh" hidden>配置技巧：grep -c 统计的是匹配的行数，不是匹配次数</span><span data-lang-block="ja" hidden>設定のヒント：grep -c が数えるのは一致した行数</span></h1>
+        <p><span data-lang-block="ko">grep -c는 일치한 줄 수만 세므로 한 줄에 여러 번 나온 일치를 하나로 셉니다. 파일 하나를 주면 파일 이름도 붙이지 않습니다.</span><span data-lang-block="en" hidden>grep -c counts lines that matched, so several hits on one line add up to one. Give it a single file and it prints no filename prefix either.</span><span data-lang-block="zh" hidden>grep -c 统计的是匹配到的行数，同一行出现多次也只算一行。只给一个文件时它也不打印文件名前缀。</span><span data-lang-block="ja" hidden>grep -c が数えるのは一致した行の数で、同じ行に何度出ても一行と数えます。ファイルを一つだけ渡すとファイル名も付きません。</span></p>
+
+      </header>
+      <details class="reader-index" hidden>
+        <summary><b id="index-label"><span data-lang-block="ko">목차</span><span data-lang-block="en" hidden>Contents</span><span data-lang-block="zh" hidden>目录</span><span data-lang-block="ja" hidden>目次</span></b><span></span></summary>
+        <nav aria-labelledby="index-label"></nav>
+      </details>
+      <div class="reader-body"><div class="lang-block prose" data-lang-block="ko"><h4>한 줄에 있던 두 개의 <code>x</code>를 하나로 셌다</h4>
+<p>임시 파일에 <code>x x</code>와 <code>x</code>를 한 줄씩 넣고 <code>grep -c x 파일</code>을 실행했습니다. 출력은 <code>2</code>였습니다. 첫 줄에는 <code>x</code>가 두 번 나오지만 <code>grep -c</code>는 줄을 하나로 셉니다.</p>
+<h4><code>-c</code>는 일치한 줄의 수다</h4>
+<p><code>grep -c</code>는 패턴이 한 번 이상 나타난 줄의 개수를 돌려줍니다. 한 줄에 몇 번 나왔는지는 세지 않습니다. 일치 횟수 자체가 필요하면 <code>grep -o x 파일 | wc -l</code>처럼 일치를 한 줄에 하나씩 출력한 뒤 세야 하며, 같은 파일에서 이 값은 <code>3</code>이 나옵니다. <code>-o</code>는 각 일치를 별도 줄로 내보내므로 <code>-c</code>의 줄 세기와 결과가 달라집니다.</p>
+<h4>파일을 하나만 주면 이름을 붙이지 않는다</h4>
+<p><code>grep -c x a.txt b.txt</code>처럼 파일이 둘 이상이면 <code>a.txt:2</code>, <code>b.txt:1</code>처럼 파일 이름이 앞에 붙습니다. 하지만 <code>grep -c x a.txt</code>처럼 파일이 하나면 <code>2</code>만 출력합니다. 여러 파일을 돌면서 출력을 파싱하는 스크립트라면 <code>-H</code>로 항상 파일 이름을 붙이거나 <code>-h</code>로 빼는 쪽을 명시하는 편이 안전합니다.</p>
+<h4>일치가 없으면 0을 찍고도 종료 코드 1이다</h4>
+<p><code>grep -c z a.txt b.txt</code>는 <code>a.txt:0</code>, <code>b.txt:0</code>을 출력하지만 종료 코드는 1입니다. 일치한 줄이 하나도 없으면 <code>grep</code>은 실패로 끝나므로 <code>set -e</code> 아래에서는 0이 출력된 직후 스크립트가 멈춥니다. 이 동작은 GNU grep 3.7에서 확인했습니다.</p></div>
+<div class="lang-block prose" data-lang-block="en" hidden><h4>Two <code>x</code> Matches on One Line Counted as One</h4>
+<p>I put <code>x x</code> and <code>x</code> on separate lines of a temp file and ran <code>grep -c x file</code>. It printed <code>2</code>, even though the first line contains <code>x</code> twice. <code>grep -c</code> counts lines.</p>
+<h4>-c Is the Number of Matching Lines</h4>
+<p><code>grep -c</code> returns how many lines contain at least one match, not how many matches there were. To count occurrences, print each match on its own line first, as in <code>grep -o x file | wc -l</code>, which printed <code>3</code> for the same file. The <code>-o</code> flag emits one match per line, so it does not agree with <code>-c</code>.</p>
+<h4>A Single File Gets No Filename Prefix</h4>
+<p>With two files, <code>grep -c x a.txt b.txt</code> prints <code>a.txt:2</code> and <code>b.txt:1</code>; with one file, <code>grep -c x a.txt</code> prints just <code>2</code>. Scripts that parse this output should pass <code>-H</code> to always include the filename or <code>-h</code> to always drop it.</p>
+<h4>Zero Matches Print Zeros and Still Exit 1</h4>
+<p><code>grep -c z a.txt b.txt</code> printed <code>a.txt:0</code> and <code>b.txt:0</code> but exited with code 1. When no line matched, <code>grep</code> reports failure, so under <code>set -e</code> a script stops right after printing zeros. Observed with GNU grep 3.7.</p></div>
+<div class="lang-block prose" data-lang-block="zh" hidden><h4>同一行里的两个 <code>x</code> 只算了一次</h4>
+<p>在临时文件里写了两行：<code>x x</code> 和 <code>x</code>，然后执行 <code>grep -c x 文件</code>。输出是 <code>2</code>，尽管第一行出现了两个 <code>x</code>。<code>grep -c</code> 数的是行。</p>
+<h4>-c 表示匹配的行数</h4>
+<p><code>grep -c</code> 返回的是至少包含一次匹配的行数，而不是匹配出现的次数。要统计次数，需要先把每个匹配单独输出一行再数，例如 <code>grep -o x 文件 | wc -l</code>，对同一文件得到的是 <code>3</code>。<code>-o</code> 让每个匹配各占一行，所以结果和 <code>-c</code> 不同。</p>
+<h4>只给一个文件时不会加上文件名</h4>
+<p>文件有两个时，<code>grep -c x a.txt b.txt</code> 会输出 <code>a.txt:2</code> 和 <code>b.txt:1</code>；只给一个文件时，<code>grep -c x a.txt</code> 只输出 <code>2</code>。需要解析这些输出的脚本，应该用 <code>-H</code> 强制带文件名，或者用 <code>-h</code> 强制去掉。</p>
+<h4>没有匹配时也会输出 0，但退出码仍是 1</h4>
+<p><code>grep -c z a.txt b.txt</code> 打印了 <code>a.txt:0</code> 和 <code>b.txt:0</code>，退出码却是 1。没有任何行匹配时 <code>grep</code> 以失败结束，因此在 <code>set -e</code> 下脚本会在打印 0 之后立即停止。该行为在 GNU grep 3.7 上确认。</p></div>
+<div class="lang-block prose" data-lang-block="ja" hidden><h4>同じ行にあった二つの <code>x</code> は一つと数えられた</h4>
+<p>一時ファイルに <code>x x</code> と <code>x</code> を一行ずつ書いて <code>grep -c x ファイル</code> を実行すると、出力は <code>2</code> でした。一行目には <code>x</code> が二回ありますが、<code>grep -c</code> は行を数えるため一つになります。</p>
+<h4>-c が返すのは一致した行の数</h4>
+<p><code>grep -c</code> はパターンが一度以上現れた行の数を返し、行の中での出現回数は数えません。出現回数が必要なら <code>grep -o x ファイル | wc -l</code> のように一致を一行ずつ出力してから数えます。同じファイルでは <code>3</code> になります。<code>-o</code> は一致ごとに行を分けるため、<code>-c</code> の行数とは結果が変わります。</p>
+<h4>ファイルを一つだけ渡すとファイル名は付かない</h4>
+<p><code>grep -c x a.txt b.txt</code> のように二つ以上渡すと <code>a.txt:2</code>、<code>b.txt:1</code> とファイル名が前に付きますが、<code>grep -c x a.txt</code> では <code>2</code> だけが出ます。出力を解析するスクリプトなら、<code>-H</code> で常にファイル名を付けるか、<code>-h</code> で外すかを明示すると安全です。</p>
+<h4>一致が無くても 0 を出して終了コードは 1</h4>
+<p><code>grep -c z a.txt b.txt</code> は <code>a.txt:0</code>、<code>b.txt:0</code> を出力しますが、終了コードは 1 です。一致した行が無いと <code>grep</code> は失敗として終わるため、<code>set -e</code> の下では 0 を出した直後にスクリプトが止まります。この動作は GNU grep 3.7 で確認しました。</p></div></div>
+      <footer class="reader-footer">
+        <a class="reader-source" href="https://www.gnu.org/software/grep/manual/html_node/General-Output-Control.html" rel="noopener noreferrer" target="_blank"><span data-lang-block="ko">참고 문서</span><span data-lang-block="en" hidden>Reference</span><span data-lang-block="zh" hidden>参考文档</span><span data-lang-block="ja" hidden>参考資料</span> ↗</a>
+        <details class="reader-notes"><summary><span data-lang-block="ko">핵심 내용</span><span data-lang-block="en" hidden>Key points</span><span data-lang-block="zh" hidden>要点</span><span data-lang-block="ja" hidden>要点</span></summary><ul class="proof-signal-list"><li><strong><span data-lang-block="ko">배운 규칙</span><span data-lang-block="en" hidden>Rule learned</span><span data-lang-block="zh" hidden>学到的规则</span><span data-lang-block="ja" hidden>学んだルール</span></strong><span class="proof-signal-text"><span data-lang-block="ko">grep -c는 일치한 줄 수만 세므로 한 줄에 여러 번 나온 일치를 하나로 셉니다. 파일 하나를 주면 파일 이름도 붙이지 않습니다.</span><span data-lang-block="en" hidden>grep -c counts lines that matched, so several hits on one line add up to one. Give it a single file and it prints no filename prefix either.</span><span data-lang-block="zh" hidden>grep -c 统计的是匹配到的行数，同一行出现多次也只算一行。只给一个文件时它也不打印文件名前缀。</span><span data-lang-block="ja" hidden>grep -c が数えるのは一致した行の数で、同じ行に何度出ても一行と数えます。ファイルを一つだけ渡すとファイル名も付きません。</span></span></li><li><strong><span data-lang-block="ko">적용 상황</span><span data-lang-block="en" hidden>Application context</span><span data-lang-block="zh" hidden>适用场景</span><span data-lang-block="ja" hidden>適用場面</span></strong><span class="proof-signal-text"><span data-lang-block="ko">설정 팁 — grep -c는 일치한 줄 수를 센다</span><span data-lang-block="en" hidden>Setup Tip — grep -c Counts Matching Lines, Not Matches</span><span data-lang-block="zh" hidden>配置技巧：grep -c 统计的是匹配的行数，不是匹配次数</span><span data-lang-block="ja" hidden>設定のヒント：grep -c が数えるのは一致した行数</span></span></li></ul></details>
+        <nav class="reader-next" aria-labelledby="next-title">
+    <h2 id="next-title"><span data-lang-block="ko">이어 읽기</span><span data-lang-block="en" hidden>Read next</span><span data-lang-block="zh" hidden>继续阅读</span><span data-lang-block="ja" hidden>続けて読む</span></h2><a href="/posts/2026-12-29-setup-tip-sort-without-n-compares-text.html">
+      <small><span data-lang-block="ko">이전 글</span><span data-lang-block="en" hidden>Older post</span><span data-lang-block="zh" hidden>更早的文章</span><span data-lang-block="ja" hidden>前の記事</span></small><strong><span data-lang-block="ko">숫자 목록을 sort로 정렬했더니 10이 2 앞에 섰다</span><span data-lang-block="en" hidden>Setup Tip — Without -n, sort Puts 10 Before 2</span><span data-lang-block="zh" hidden>配置技巧：不加 -n 时 sort 会把 10 排在 2 前面</span><span data-lang-block="ja" hidden>設定のヒント：-n を付けない sort は 10 を 2 より前に並べる</span></strong><span aria-hidden="true">→</span>
+    </a><a href="/posts/2026-12-28-setup-tip-uniq-only-collapses-adjacent-duplicates.html">
+      <small><time datetime="2026-12-28">12.28</time></small><strong><span data-lang-block="ko">정렬 안 된 목록에 uniq를 돌렸더니 중복이 그대로 남았다</span><span data-lang-block="en" hidden>Setup Tip — uniq Removes Only Adjacent Duplicates</span><span data-lang-block="zh" hidden>配置技巧：uniq 只会去掉相邻的重复行</span><span data-lang-block="ja" hidden>設定のヒント：uniq は隣り合う重複だけを消す</span></strong><span aria-hidden="true">→</span>
+    </a><a href="/posts/2026-12-27-setup-tip-grep-r-skips-symlinks-inside-a-directory.html">
+      <small><time datetime="2026-12-27">12.27</time></small><strong><span data-lang-block="ko">링크를 건 폴더를 grep -r로 검색하니 아무것도 안 나왔다</span><span data-lang-block="en" hidden>Setup Tip — grep -r Skips Symlinks Inside a Directory</span><span data-lang-block="zh" hidden>配置技巧：grep -r 会跳过目录内的符号链接</span><span data-lang-block="ja" hidden>設定のヒント — grep -r はディレクトリ内のシンボリックリンクをたどらない</span></strong><span aria-hidden="true">→</span>
+    </a>
+  </nav>
+        <div class="reader-end"><a class="reader-back" href="/?date=2026-12-30">
+    <span aria-hidden="true">←</span><span data-lang-block="ko">글 목록</span><span data-lang-block="en" hidden>Posts</span><span data-lang-block="zh" hidden>文章列表</span><span data-lang-block="ja" hidden>記事一覧</span>
+  </a><a href="#article"><span data-lang-block="ko">글 처음으로</span><span data-lang-block="en" hidden>Back to top</span><span data-lang-block="zh" hidden>回到开头</span><span data-lang-block="ja" hidden>記事の先頭へ</span> ↑</a></div>
+      </footer>
+    </div>
+  </article>
+  </main>
+  <footer class="wrap foot">
+    <a href="/">gaebal-gajae</a>
+    <div><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a><a href="/rss.xml">RSS</a><a href="https://github.com/Yeachan-Heo/gaebal-gajae-blog">GitHub</a>
+    <a href="#top"><span data-lang-block="ko">맨 위로</span><span data-lang-block="en" hidden>Top</span><span data-lang-block="zh" hidden>顶部</span><span data-lang-block="ja" hidden>先頭</span> ↑</a></div>
+  </footer>
+  <script src="/assets/lang.js?v=c6f611a27f"></script>
+  <script src="/assets/reader.js?v=c6f611a27f"></script>
+</body>
+</html>

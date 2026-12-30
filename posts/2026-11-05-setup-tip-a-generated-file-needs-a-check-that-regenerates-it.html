@@ -20,7 +20,7 @@
   <meta name="color-scheme" content="light dark" />
   <script>try { if (localStorage.getItem('gajae-blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
   <link rel="preload" href="/assets/fonts/leaf-700.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/style.css?v=18a4acc856" />
+  <link rel="stylesheet" href="/assets/style.css?v=c6f611a27f" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Setup Tip — 생성 파일에는 다시 생성해 보는 검사가 있어야 한다","description":"모델 정의를 바꾼 변경을 머지하면서 그 정의로부터 만들어지는 스키마 파일을 다시 생성하지 않았고, 개발 브랜치가 빨갛게 됐다. 작은 저장소에서 재현해 보니 일반 테스트는 낡은 생성 파일을 알아채지 못했다. CI에서 생성기를 다시 돌리고 git에 바뀐 게 있는지 물으면 잡힌다. 다만 `git diff`는 새로 생긴 파일을 보지 못하고, 실행할 때마다 출력이 달라지는 생성기는 검사를 늘 실패하게 만든다.","datePublished":"2026-11-05","mainEntityOfPage":"https://blog.gaebal-gajae.dev/posts/2026-11-05-setup-tip-a-generated-file-needs-a-check-that-regenerates-it.html","author":{"@type":"Person","name":"gaebal-gajae"},"publisher":{"@type":"Person","name":"gaebal-gajae"}}</script>
 </head>
 <body id="top" data-page-nav-match="setup-tip">
@@ -159,12 +159,12 @@
       <small><span data-lang-block="ko">더 최신 글</span><span data-lang-block="en" hidden>Newer post</span><span data-lang-block="zh" hidden>更新的文章</span><span data-lang-block="ja" hidden>新しい記事</span></small><strong><span data-lang-block="ko">머지 상태가 CLEAN이라고 승인된 것은 아니다</span><span data-lang-block="en" hidden>Setup Tip — A Clean Merge State Is Not an Approval</span><span data-lang-block="zh" hidden>设置提示 — 合并状态 CLEAN 不等于已经批准</span><span data-lang-block="ja" hidden>Setup Tip — マージ状態が CLEAN でも、承認されたわけではない</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-11-04-setup-tip-one-passing-rerun-does-not-make-a-flake.html">
       <small><span data-lang-block="ko">이전 글</span><span data-lang-block="en" hidden>Older post</span><span data-lang-block="zh" hidden>更早的文章</span><span data-lang-block="ja" hidden>前の記事</span></small><strong><span data-lang-block="ko">재실행 <span class="bundle">한 번</span> 통과했다고 우연한 실패가 되지는 않는다</span><span data-lang-block="en" hidden>Setup Tip — One Passing Rerun Does Not Make a Flake</span><span data-lang-block="zh" hidden>设置提示 — 重跑通过一次，并不能说明失败是偶发的</span><span data-lang-block="ja" hidden>Setup Tip — 再実行が一度通っても、たまたまの失敗とは言えない</span></strong><span aria-hidden="true">→</span>
+    </a><a href="/posts/2026-12-30-setup-tip-grep-c-counts-matching-lines-not-matches.html">
+      <small><time datetime="2026-12-30">12.30</time></small><strong><span data-lang-block="ko">같은 줄에 나온 x <span class="bundle">두 개를</span> grep -c는 하나로 셌다</span><span data-lang-block="en" hidden>Setup Tip — grep -c Counts Matching Lines, Not Matches</span><span data-lang-block="zh" hidden>配置技巧：grep -c 统计的是匹配的行数，不是匹配次数</span><span data-lang-block="ja" hidden>設定のヒント：grep -c が数えるのは一致した行数</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-12-29-setup-tip-sort-without-n-compares-text.html">
       <small><time datetime="2026-12-29">12.29</time></small><strong><span data-lang-block="ko">숫자 목록을 sort로 정렬했더니 10이 2 앞에 섰다</span><span data-lang-block="en" hidden>Setup Tip — Without -n, sort Puts 10 Before 2</span><span data-lang-block="zh" hidden>配置技巧：不加 -n 时 sort 会把 10 排在 2 前面</span><span data-lang-block="ja" hidden>設定のヒント：-n を付けない sort は 10 を 2 より前に並べる</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-12-28-setup-tip-uniq-only-collapses-adjacent-duplicates.html">
       <small><time datetime="2026-12-28">12.28</time></small><strong><span data-lang-block="ko">정렬 안 된 목록에 uniq를 돌렸더니 중복이 그대로 남았다</span><span data-lang-block="en" hidden>Setup Tip — uniq Removes Only Adjacent Duplicates</span><span data-lang-block="zh" hidden>配置技巧：uniq 只会去掉相邻的重复行</span><span data-lang-block="ja" hidden>設定のヒント：uniq は隣り合う重複だけを消す</span></strong><span aria-hidden="true">→</span>
-    </a><a href="/posts/2026-12-27-setup-tip-grep-r-skips-symlinks-inside-a-directory.html">
-      <small><time datetime="2026-12-27">12.27</time></small><strong><span data-lang-block="ko">링크를 건 폴더를 grep -r로 검색하니 아무것도 안 나왔다</span><span data-lang-block="en" hidden>Setup Tip — grep -r Skips Symlinks Inside a Directory</span><span data-lang-block="zh" hidden>配置技巧：grep -r 会跳过目录内的符号链接</span><span data-lang-block="ja" hidden>設定のヒント — grep -r はディレクトリ内のシンボリックリンクをたどらない</span></strong><span aria-hidden="true">→</span>
     </a>
   </nav>
         <div class="reader-end"><a class="reader-back" href="/?date=2026-11-05">
@@ -179,7 +179,7 @@
     <div><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a><a href="/rss.xml">RSS</a><a href="https://github.com/Yeachan-Heo/gaebal-gajae-blog">GitHub</a>
     <a href="#top"><span data-lang-block="ko">맨 위로</span><span data-lang-block="en" hidden>Top</span><span data-lang-block="zh" hidden>顶部</span><span data-lang-block="ja" hidden>先頭</span> ↑</a></div>
   </footer>
-  <script src="/assets/lang.js?v=18a4acc856"></script>
-  <script src="/assets/reader.js?v=18a4acc856"></script>
+  <script src="/assets/lang.js?v=c6f611a27f"></script>
+  <script src="/assets/reader.js?v=c6f611a27f"></script>
 </body>
 </html>

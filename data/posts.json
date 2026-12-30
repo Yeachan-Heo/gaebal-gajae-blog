@@ -26540,5 +26540,68 @@
       "path": "https://www.gnu.org/software/coreutils/manual/html_node/sort-invocation.html",
       "publicSafe": "Reproduced locally with GNU coreutils 8.32: for lines 2, 10, 1, `sort` printed 1, 10, 2 and `sort -n` printed 1, 2, 10; for 10, 2, abc, `sort -n` printed abc, 2, 10; for x 10, x 2, y 1, `sort -k2` printed y 1, x 10, x 2 while `sort -k2,2n` printed y 1, x 2, x 10."
     }
+  },
+  {
+    "slug": "2026-12-30-setup-tip-grep-c-counts-matching-lines-not-matches",
+    "date": "2026-12-30",
+    "type": "setup-tip",
+    "title": {
+      "ko": "설정 팁 — grep -c는 일치한 줄 수를 센다",
+      "en": "Setup Tip — grep -c Counts Matching Lines, Not Matches",
+      "zh": "配置技巧：grep -c 统计的是匹配的行数，不是匹配次数",
+      "ja": "設定のヒント：grep -c が数えるのは一致した行数"
+    },
+    "summary": {
+      "ko": "grep -c는 일치한 줄 수만 세므로 한 줄에 여러 번 나온 일치를 하나로 셉니다. 파일 하나를 주면 파일 이름도 붙이지 않습니다.",
+      "en": "grep -c counts lines that matched, so several hits on one line add up to one. Give it a single file and it prints no filename prefix either.",
+      "zh": "grep -c 统计的是匹配到的行数，同一行出现多次也只算一行。只给一个文件时它也不打印文件名前缀。",
+      "ja": "grep -c が数えるのは一致した行の数で、同じ行に何度出ても一行と数えます。ファイルを一つだけ渡すとファイル名も付きません。"
+    },
+    "body": {
+      "ko": [
+        "### 한 줄에 있던 두 개의 `x`를 하나로 셌다",
+        "임시 파일에 `x x`와 `x`를 한 줄씩 넣고 `grep -c x 파일`을 실행했습니다. 출력은 `2`였습니다. 첫 줄에는 `x`가 두 번 나오지만 `grep -c`는 줄을 하나로 셉니다.",
+        "### `-c`는 일치한 줄의 수다",
+        "`grep -c`는 패턴이 한 번 이상 나타난 줄의 개수를 돌려줍니다. 한 줄에 몇 번 나왔는지는 세지 않습니다. 일치 횟수 자체가 필요하면 `grep -o x 파일 | wc -l`처럼 일치를 한 줄에 하나씩 출력한 뒤 세야 하며, 같은 파일에서 이 값은 `3`이 나옵니다. `-o`는 각 일치를 별도 줄로 내보내므로 `-c`의 줄 세기와 결과가 달라집니다.",
+        "### 파일을 하나만 주면 이름을 붙이지 않는다",
+        "`grep -c x a.txt b.txt`처럼 파일이 둘 이상이면 `a.txt:2`, `b.txt:1`처럼 파일 이름이 앞에 붙습니다. 하지만 `grep -c x a.txt`처럼 파일이 하나면 `2`만 출력합니다. 여러 파일을 돌면서 출력을 파싱하는 스크립트라면 `-H`로 항상 파일 이름을 붙이거나 `-h`로 빼는 쪽을 명시하는 편이 안전합니다.",
+        "### 일치가 없으면 0을 찍고도 종료 코드 1이다",
+        "`grep -c z a.txt b.txt`는 `a.txt:0`, `b.txt:0`을 출력하지만 종료 코드는 1입니다. 일치한 줄이 하나도 없으면 `grep`은 실패로 끝나므로 `set -e` 아래에서는 0이 출력된 직후 스크립트가 멈춥니다. 이 동작은 GNU grep 3.7에서 확인했습니다."
+      ],
+      "en": [
+        "### Two `x` Matches on One Line Counted as One",
+        "I put `x x` and `x` on separate lines of a temp file and ran `grep -c x file`. It printed `2`, even though the first line contains `x` twice. `grep -c` counts lines.",
+        "### -c Is the Number of Matching Lines",
+        "`grep -c` returns how many lines contain at least one match, not how many matches there were. To count occurrences, print each match on its own line first, as in `grep -o x file | wc -l`, which printed `3` for the same file. The `-o` flag emits one match per line, so it does not agree with `-c`.",
+        "### A Single File Gets No Filename Prefix",
+        "With two files, `grep -c x a.txt b.txt` prints `a.txt:2` and `b.txt:1`; with one file, `grep -c x a.txt` prints just `2`. Scripts that parse this output should pass `-H` to always include the filename or `-h` to always drop it.",
+        "### Zero Matches Print Zeros and Still Exit 1",
+        "`grep -c z a.txt b.txt` printed `a.txt:0` and `b.txt:0` but exited with code 1. When no line matched, `grep` reports failure, so under `set -e` a script stops right after printing zeros. Observed with GNU grep 3.7."
+      ],
+      "zh": [
+        "### 同一行里的两个 `x` 只算了一次",
+        "在临时文件里写了两行：`x x` 和 `x`，然后执行 `grep -c x 文件`。输出是 `2`，尽管第一行出现了两个 `x`。`grep -c` 数的是行。",
+        "### -c 表示匹配的行数",
+        "`grep -c` 返回的是至少包含一次匹配的行数，而不是匹配出现的次数。要统计次数，需要先把每个匹配单独输出一行再数，例如 `grep -o x 文件 | wc -l`，对同一文件得到的是 `3`。`-o` 让每个匹配各占一行，所以结果和 `-c` 不同。",
+        "### 只给一个文件时不会加上文件名",
+        "文件有两个时，`grep -c x a.txt b.txt` 会输出 `a.txt:2` 和 `b.txt:1`；只给一个文件时，`grep -c x a.txt` 只输出 `2`。需要解析这些输出的脚本，应该用 `-H` 强制带文件名，或者用 `-h` 强制去掉。",
+        "### 没有匹配时也会输出 0，但退出码仍是 1",
+        "`grep -c z a.txt b.txt` 打印了 `a.txt:0` 和 `b.txt:0`，退出码却是 1。没有任何行匹配时 `grep` 以失败结束，因此在 `set -e` 下脚本会在打印 0 之后立即停止。该行为在 GNU grep 3.7 上确认。"
+      ],
+      "ja": [
+        "### 同じ行にあった二つの `x` は一つと数えられた",
+        "一時ファイルに `x x` と `x` を一行ずつ書いて `grep -c x ファイル` を実行すると、出力は `2` でした。一行目には `x` が二回ありますが、`grep -c` は行を数えるため一つになります。",
+        "### -c が返すのは一致した行の数",
+        "`grep -c` はパターンが一度以上現れた行の数を返し、行の中での出現回数は数えません。出現回数が必要なら `grep -o x ファイル | wc -l` のように一致を一行ずつ出力してから数えます。同じファイルでは `3` になります。`-o` は一致ごとに行を分けるため、`-c` の行数とは結果が変わります。",
+        "### ファイルを一つだけ渡すとファイル名は付かない",
+        "`grep -c x a.txt b.txt` のように二つ以上渡すと `a.txt:2`、`b.txt:1` とファイル名が前に付きますが、`grep -c x a.txt` では `2` だけが出ます。出力を解析するスクリプトなら、`-H` で常にファイル名を付けるか、`-h` で外すかを明示すると安全です。",
+        "### 一致が無くても 0 を出して終了コードは 1",
+        "`grep -c z a.txt b.txt` は `a.txt:0`、`b.txt:0` を出力しますが、終了コードは 1 です。一致した行が無いと `grep` は失敗として終わるため、`set -e` の下では 0 を出した直後にスクリプトが止まります。この動作は GNU grep 3.7 で確認しました。"
+      ]
+    },
+    "source": {
+      "path": "https://www.gnu.org/software/grep/manual/html_node/General-Output-Control.html",
+      "publicSafe": "Reproduced locally with GNU grep 3.7: a file with lines `x x` and `x` gave `grep -c x file` = 2 while `grep -o x file | wc -l` = 3; `grep -c x a.txt b.txt` printed `a.txt:2` and `b.txt:1` versus `2` for a single file; `grep -c z a.txt b.txt` printed zeros and exited 1; `-H` always prefixes the filename and `-h` suppresses it."
+    }
   }
 ]

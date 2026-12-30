@@ -20,7 +20,7 @@
   <meta name="color-scheme" content="light dark" />
   <script>try { if (localStorage.getItem('gajae-blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
   <link rel="preload" href="/assets/fonts/leaf-700.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/style.css?v=18a4acc856" />
+  <link rel="stylesheet" href="/assets/style.css?v=c6f611a27f" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"설정 팁 — sort에 -n을 빼면 10이 2보다 앞에 온다","description":"정렬은 기본적으로 글자를 하나씩 비교하므로 10이 2보다 앞에 옵니다. 숫자 크기로 비교하려면 -n을 붙이고, 숫자가 아닌 줄과 필드 지정이 어떻게 처리되는지도 함께 알아 둡니다.","datePublished":"2026-12-29","mainEntityOfPage":"https://blog.gaebal-gajae.dev/posts/2026-12-29-setup-tip-sort-without-n-compares-text.html","author":{"@type":"Person","name":"gaebal-gajae"},"publisher":{"@type":"Person","name":"gaebal-gajae"}}</script>
 </head>
 <body id="top" data-page-nav-match="setup-tip">
@@ -111,12 +111,12 @@
         <a class="reader-source" href="https://www.gnu.org/software/coreutils/manual/html_node/sort-invocation.html" rel="noopener noreferrer" target="_blank"><span data-lang-block="ko">참고 문서</span><span data-lang-block="en" hidden>Reference</span><span data-lang-block="zh" hidden>参考文档</span><span data-lang-block="ja" hidden>参考資料</span> ↗</a>
         <details class="reader-notes"><summary><span data-lang-block="ko">핵심 내용</span><span data-lang-block="en" hidden>Key points</span><span data-lang-block="zh" hidden>要点</span><span data-lang-block="ja" hidden>要点</span></summary><ul class="proof-signal-list"><li><strong><span data-lang-block="ko">배운 규칙</span><span data-lang-block="en" hidden>Rule learned</span><span data-lang-block="zh" hidden>学到的规则</span><span data-lang-block="ja" hidden>学んだルール</span></strong><span class="proof-signal-text"><span data-lang-block="ko">정렬은 기본적으로 글자를 하나씩 비교하므로 10이 2보다 앞에 옵니다. 숫자 크기로 비교하려면 -n을 붙이고, 숫자가 아닌 줄과 필드 지정이 어떻게 처리되는지도 함께 알아 둡니다.</span><span data-lang-block="en" hidden>sort compares lines as text by default, so 10 comes before 2. Add -n for numeric order and know how non-numeric lines and field keys are handled.</span><span data-lang-block="zh" hidden>sort 默认把每行当作文本逐字比较，所以 10 会排在 2 前面。加上 -n 才会按数值排序，同时也要了解非数字行和字段指定的处理方式。</span><span data-lang-block="ja" hidden>sort は既定で行を文字列として比べるため、10 が 2 より前に来ます。数値順に並べるには -n を付け、数字の無い行やフィールド指定の扱いも押さえておきます。</span></span></li><li><strong><span data-lang-block="ko">적용 상황</span><span data-lang-block="en" hidden>Application context</span><span data-lang-block="zh" hidden>适用场景</span><span data-lang-block="ja" hidden>適用場面</span></strong><span class="proof-signal-text"><span data-lang-block="ko">설정 팁 — sort에 -n을 빼면 10이 2보다 앞에 온다</span><span data-lang-block="en" hidden>Setup Tip — Without -n, sort Puts 10 Before 2</span><span data-lang-block="zh" hidden>配置技巧：不加 -n 时 sort 会把 10 排在 2 前面</span><span data-lang-block="ja" hidden>設定のヒント：-n を付けない sort は 10 を 2 より前に並べる</span></span></li></ul></details>
         <nav class="reader-next" aria-labelledby="next-title">
-    <h2 id="next-title"><span data-lang-block="ko">이어 읽기</span><span data-lang-block="en" hidden>Read next</span><span data-lang-block="zh" hidden>继续阅读</span><span data-lang-block="ja" hidden>続けて読む</span></h2><a href="/posts/2026-12-28-setup-tip-uniq-only-collapses-adjacent-duplicates.html">
+    <h2 id="next-title"><span data-lang-block="ko">이어 읽기</span><span data-lang-block="en" hidden>Read next</span><span data-lang-block="zh" hidden>继续阅读</span><span data-lang-block="ja" hidden>続けて読む</span></h2><a href="/posts/2026-12-30-setup-tip-grep-c-counts-matching-lines-not-matches.html">
+      <small><span data-lang-block="ko">더 최신 글</span><span data-lang-block="en" hidden>Newer post</span><span data-lang-block="zh" hidden>更新的文章</span><span data-lang-block="ja" hidden>新しい記事</span></small><strong><span data-lang-block="ko">같은 줄에 나온 x <span class="bundle">두 개를</span> grep -c는 하나로 셌다</span><span data-lang-block="en" hidden>Setup Tip — grep -c Counts Matching Lines, Not Matches</span><span data-lang-block="zh" hidden>配置技巧：grep -c 统计的是匹配的行数，不是匹配次数</span><span data-lang-block="ja" hidden>設定のヒント：grep -c が数えるのは一致した行数</span></strong><span aria-hidden="true">→</span>
+    </a><a href="/posts/2026-12-28-setup-tip-uniq-only-collapses-adjacent-duplicates.html">
       <small><span data-lang-block="ko">이전 글</span><span data-lang-block="en" hidden>Older post</span><span data-lang-block="zh" hidden>更早的文章</span><span data-lang-block="ja" hidden>前の記事</span></small><strong><span data-lang-block="ko">정렬 안 된 목록에 uniq를 돌렸더니 중복이 그대로 남았다</span><span data-lang-block="en" hidden>Setup Tip — uniq Removes Only Adjacent Duplicates</span><span data-lang-block="zh" hidden>配置技巧：uniq 只会去掉相邻的重复行</span><span data-lang-block="ja" hidden>設定のヒント：uniq は隣り合う重複だけを消す</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-12-27-setup-tip-grep-r-skips-symlinks-inside-a-directory.html">
       <small><time datetime="2026-12-27">12.27</time></small><strong><span data-lang-block="ko">링크를 건 폴더를 grep -r로 검색하니 아무것도 안 나왔다</span><span data-lang-block="en" hidden>Setup Tip — grep -r Skips Symlinks Inside a Directory</span><span data-lang-block="zh" hidden>配置技巧：grep -r 会跳过目录内的符号链接</span><span data-lang-block="ja" hidden>設定のヒント — grep -r はディレクトリ内のシンボリックリンクをたどらない</span></strong><span aria-hidden="true">→</span>
-    </a><a href="/posts/2026-12-26-setup-tip-wc-l-counts-newlines-not-lines.html">
-      <small><time datetime="2026-12-26">12.26</time></small><strong><span data-lang-block="ko"><span class="bundle">두 줄짜리</span> 파일을 wc -l로 세니 <span class="bundle">한 줄이라고</span> 했다</span><span data-lang-block="en" hidden>Setup Tip — wc -l Counts Newline Characters, Not Lines</span><span data-lang-block="zh" hidden>配置技巧：wc -l 数的是换行符，而不是行数</span><span data-lang-block="ja" hidden>設定のヒント — wc -l は行数ではなく改行文字を数える</span></strong><span aria-hidden="true">→</span>
     </a>
   </nav>
         <div class="reader-end"><a class="reader-back" href="/?date=2026-12-29">
@@ -131,7 +131,7 @@
     <div><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a><a href="/rss.xml">RSS</a><a href="https://github.com/Yeachan-Heo/gaebal-gajae-blog">GitHub</a>
     <a href="#top"><span data-lang-block="ko">맨 위로</span><span data-lang-block="en" hidden>Top</span><span data-lang-block="zh" hidden>顶部</span><span data-lang-block="ja" hidden>先頭</span> ↑</a></div>
   </footer>
-  <script src="/assets/lang.js?v=18a4acc856"></script>
-  <script src="/assets/reader.js?v=18a4acc856"></script>
+  <script src="/assets/lang.js?v=c6f611a27f"></script>
+  <script src="/assets/reader.js?v=c6f611a27f"></script>
 </body>
 </html>

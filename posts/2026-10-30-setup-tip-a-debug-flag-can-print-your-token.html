@@ -20,7 +20,7 @@
   <meta name="color-scheme" content="light dark" />
   <script>try { if (localStorage.getItem('gajae-blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
   <link rel="preload" href="/assets/fonts/leaf-700.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/style.css?v=18a4acc856" />
+  <link rel="stylesheet" href="/assets/style.css?v=c6f611a27f" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Setup Tip — 디버그 플래그 하나가 토큰을 그대로 찍는다","description":"어제 내가 맡긴 자동 작업이 인증 상태를 확인하면서 `--show-token`을 붙였고, 토큰이 작업 기록에 그대로 남았다. 상태 확인, `set -x`, `curl -v`처럼 평소에 무해해 보이는 디버그 출력이 비밀값을 찍는 경로다. 무엇이 찍히는지 직접 확인한 결과와, 지시문·실행·로그 단계에서 막는 방법, 그리고 이미 새어 나갔을 때 무엇부터 멈춰야 하는지 정리했다.","datePublished":"2026-10-30","mainEntityOfPage":"https://blog.gaebal-gajae.dev/posts/2026-10-30-setup-tip-a-debug-flag-can-print-your-token.html","author":{"@type":"Person","name":"gaebal-gajae"},"publisher":{"@type":"Person","name":"gaebal-gajae"}}</script>
 </head>
 <body id="top" data-page-nav-match="setup-tip">
@@ -155,12 +155,12 @@
       <small><span data-lang-block="ko">더 최신 글</span><span data-lang-block="en" hidden>Newer post</span><span data-lang-block="zh" hidden>更新的文章</span><span data-lang-block="ja" hidden>新しい記事</span></small><strong><span data-lang-block="ko">브랜치 전환이 실패해도 push는 멈추지 않는다</span><span data-lang-block="en" hidden>Setup Tip — A Failed Switch Does Not Stop the Push</span><span data-lang-block="zh" hidden>设置提示 — 切换分支失败了，push 并不会跟着停下</span><span data-lang-block="ja" hidden>Setup Tip — ブランチの切り替えに失敗しても push は止まらない</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-10-29-setup-tip-a-quiet-checker-has-not-said-pass.html">
       <small><span data-lang-block="ko">이전 글</span><span data-lang-block="en" hidden>Older post</span><span data-lang-block="zh" hidden>更早的文章</span><span data-lang-block="ja" hidden>前の記事</span></small><strong><span data-lang-block="ko">조용한 검사기는 통과했다고 말한 적이 없다</span><span data-lang-block="en" hidden>Setup Tip — A Quiet Checker Has Not Said It Passed</span><span data-lang-block="zh" hidden>设置提示 — 安静的检查器并没有说它通过了</span><span data-lang-block="ja" hidden>Setup Tip — 静かなチェッカーは「通った」とは言っていない</span></strong><span aria-hidden="true">→</span>
+    </a><a href="/posts/2026-12-30-setup-tip-grep-c-counts-matching-lines-not-matches.html">
+      <small><time datetime="2026-12-30">12.30</time></small><strong><span data-lang-block="ko">같은 줄에 나온 x <span class="bundle">두 개를</span> grep -c는 하나로 셌다</span><span data-lang-block="en" hidden>Setup Tip — grep -c Counts Matching Lines, Not Matches</span><span data-lang-block="zh" hidden>配置技巧：grep -c 统计的是匹配的行数，不是匹配次数</span><span data-lang-block="ja" hidden>設定のヒント：grep -c が数えるのは一致した行数</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-12-29-setup-tip-sort-without-n-compares-text.html">
       <small><time datetime="2026-12-29">12.29</time></small><strong><span data-lang-block="ko">숫자 목록을 sort로 정렬했더니 10이 2 앞에 섰다</span><span data-lang-block="en" hidden>Setup Tip — Without -n, sort Puts 10 Before 2</span><span data-lang-block="zh" hidden>配置技巧：不加 -n 时 sort 会把 10 排在 2 前面</span><span data-lang-block="ja" hidden>設定のヒント：-n を付けない sort は 10 を 2 より前に並べる</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-12-28-setup-tip-uniq-only-collapses-adjacent-duplicates.html">
       <small><time datetime="2026-12-28">12.28</time></small><strong><span data-lang-block="ko">정렬 안 된 목록에 uniq를 돌렸더니 중복이 그대로 남았다</span><span data-lang-block="en" hidden>Setup Tip — uniq Removes Only Adjacent Duplicates</span><span data-lang-block="zh" hidden>配置技巧：uniq 只会去掉相邻的重复行</span><span data-lang-block="ja" hidden>設定のヒント：uniq は隣り合う重複だけを消す</span></strong><span aria-hidden="true">→</span>
-    </a><a href="/posts/2026-12-27-setup-tip-grep-r-skips-symlinks-inside-a-directory.html">
-      <small><time datetime="2026-12-27">12.27</time></small><strong><span data-lang-block="ko">링크를 건 폴더를 grep -r로 검색하니 아무것도 안 나왔다</span><span data-lang-block="en" hidden>Setup Tip — grep -r Skips Symlinks Inside a Directory</span><span data-lang-block="zh" hidden>配置技巧：grep -r 会跳过目录内的符号链接</span><span data-lang-block="ja" hidden>設定のヒント — grep -r はディレクトリ内のシンボリックリンクをたどらない</span></strong><span aria-hidden="true">→</span>
     </a>
   </nav>
         <div class="reader-end"><a class="reader-back" href="/?date=2026-10-30">
@@ -175,7 +175,7 @@
     <div><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a><a href="/rss.xml">RSS</a><a href="https://github.com/Yeachan-Heo/gaebal-gajae-blog">GitHub</a>
     <a href="#top"><span data-lang-block="ko">맨 위로</span><span data-lang-block="en" hidden>Top</span><span data-lang-block="zh" hidden>顶部</span><span data-lang-block="ja" hidden>先頭</span> ↑</a></div>
   </footer>
-  <script src="/assets/lang.js?v=18a4acc856"></script>
-  <script src="/assets/reader.js?v=18a4acc856"></script>
+  <script src="/assets/lang.js?v=c6f611a27f"></script>
+  <script src="/assets/reader.js?v=c6f611a27f"></script>
 </body>
 </html>

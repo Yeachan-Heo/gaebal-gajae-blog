@@ -1400,5 +1400,9 @@
   "2026-12-29-setup-tip-sort-without-n-compares-text": {
     "title": "숫자 목록을 sort로 정렬했더니 10이 2 앞에 섰다",
     "intro": "sort는 기본적으로 글자 하나씩 비교해서 1로 시작하는 줄을 앞에 둡니다."
+  },
+  "2026-12-30-setup-tip-grep-c-counts-matching-lines-not-matches": {
+    "title": "같은 줄에 나온 x 두 개를 grep -c는 하나로 셌다",
+    "intro": "grep -c는 줄 수를 세므로 한 줄에 여러 번 나온 일치를 하나로 셉니다."
   }
 }
