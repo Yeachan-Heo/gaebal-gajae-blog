@@ -26603,5 +26603,68 @@
       "path": "https://www.gnu.org/software/grep/manual/html_node/General-Output-Control.html",
       "publicSafe": "Reproduced locally with GNU grep 3.7: a file with lines `x x` and `x` gave `grep -c x file` = 2 while `grep -o x file | wc -l` = 3; `grep -c x a.txt b.txt` printed `a.txt:2` and `b.txt:1` versus `2` for a single file; `grep -c z a.txt b.txt` printed zeros and exited 1; `-H` always prefixes the filename and `-h` suppresses it."
     }
+  },
+  {
+    "slug": "2026-12-31-setup-tip-xargs-runs-on-empty-input",
+    "date": "2026-12-31",
+    "type": "setup-tip",
+    "title": {
+      "ko": "설정 팁 — 입력이 비어도 xargs는 명령을 한 번 실행한다",
+      "en": "Setup Tip — xargs Runs the Command Once on Empty Input",
+      "zh": "配置技巧：输入为空时 xargs 仍会执行一次命令",
+      "ja": "設定のヒント：入力が空でも xargs はコマンドを一度実行する"
+    },
+    "summary": {
+      "ko": "표준 입력이 비어 있어도 xargs는 명령을 한 번 실행합니다. GNU findutils 4.8.0에서 확인했고, -r이나 -I를 붙이면 빈 입력에서는 실행하지 않습니다.",
+      "en": "Even with empty standard input, xargs runs the command once. Checked on GNU findutils 4.8.0; adding -r or -I suppresses the run on empty input.",
+      "zh": "即使标准输入为空，xargs 仍会执行一次命令。在 GNU findutils 4.8.0 上确认；加上 -r 或 -I 后，空输入就不会执行。",
+      "ja": "標準入力が空でも xargs はコマンドを一度実行します。GNU findutils 4.8.0 で確認し、-r や -I を付けると空入力では実行しません。"
+    },
+    "body": {
+      "ko": [
+        "### 빈 파이프에서도 echo는 한 번 실행됐다",
+        "표준 입력이 비어 있는 상태에서 `printf '' | xargs echo empty:`를 실행하면 `empty:` 한 줄이 출력됩니다. 인자 없이 `echo`가 한 번 실행된 결과입니다. 같은 입력에 `-r`을 붙인 `printf '' | xargs -r echo empty:`는 아무것도 출력하지 않습니다. 이 동작은 GNU findutils 4.8.0에서 확인했습니다.",
+        "### 실행 횟수를 세면 0이 아니라 1이 나온다",
+        "`printf '' | xargs -n1 echo ran- | wc -l`의 출력은 `1`입니다. `-n1`은 한 번에 넘기는 인자 수를 제한할 뿐 빈 입력을 건너뛰지는 않습니다. `-r`을 함께 붙인 `printf '' | xargs -r -n1 echo ran- | wc -l`은 `0`을 출력합니다.",
+        "### grep -l 결과가 없어도 명령이 돌아간다",
+        "`x`만 들어 있는 `xa.txt`와 `y`만 들어 있는 `xb.txt`를 두고 `grep -l z xa.txt xb.txt | xargs echo grep-hits:`를 실행하면 `grep-hits:`만 출력되고 파일 이름은 하나도 나오지 않습니다. `grep`은 일치가 없으면 종료 코드 1로 끝나지만 파이프 안에서는 그 상태가 검사되지 않고, xargs는 명령을 한 번 실행합니다. `-r`을 붙이면 이 줄이 사라지고, 일치가 있을 때는 `grep-hits: xa.txt`가 출력됩니다.",
+        "### -r이나 -I로 빈 실행을 막는다",
+        "`-r`(`--no-run-if-empty`)과 `-I{}`는 빈 입력에서 아무것도 출력하지 않았고 `wc -l`로 세면 `0`이었습니다. `-r`과 `--no-run-if-empty`는 GNU findutils가 제공하는 옵션이므로, 스크립트가 다른 장비에서도 같은 결과를 내야 한다면 먼저 `xargs --version`으로 구현을 확인하는 편이 안전합니다."
+      ],
+      "en": [
+        "### An Empty Pipe Still Ran echo Once",
+        "With empty standard input, `printf '' | xargs echo empty:` printed one line, `empty:`. That is a single run of `echo` with no arguments. Adding `-r` (`printf '' | xargs -r echo empty:`) printed nothing. I observed this on GNU findutils 4.8.0.",
+        "### Counting Runs Shows 1, Not 0",
+        "`printf '' | xargs -n1 echo ran- | wc -l` printed `1`. The `-n1` flag limits how many arguments each run receives; it does not skip empty input. With `-r` as well, `printf '' | xargs -r -n1 echo ran- | wc -l` printed `0`.",
+        "### A grep -l Miss Still Triggers the Command",
+        "Given `xa.txt` containing `x` and `xb.txt` containing `y`, `grep -l z xa.txt xb.txt | xargs echo grep-hits:` printed just `grep-hits:` with no filenames. `grep` exits with status 1 when nothing matches, but that status is not checked inside the pipeline, and xargs still runs the command once. With `-r` the line disappears; when there was a match the output was `grep-hits: xa.txt`.",
+        "### Stop the Empty Run With -r or -I",
+        "`-r` (also written `--no-run-if-empty`) and `-I{}` both printed nothing for empty input, and `wc -l` gave `0`. `-r` and `--no-run-if-empty` are GNU findutils options, so if a script has to behave the same way on another machine, check `xargs --version` there first."
+      ],
+      "zh": [
+        "### 空管道里 echo 仍然执行了一次",
+        "在标准输入为空时运行 `printf '' | xargs echo empty:`，会输出一行 `empty:`，这是 `echo` 在没有参数的情况下执行了一次的结果。同样输入换成 `printf '' | xargs -r echo empty:` 则什么都不输出。该行为在 GNU findutils 4.8.0 上确认。",
+        "### 数执行次数得到 1 而不是 0",
+        "`printf '' | xargs -n1 echo ran- | wc -l` 输出 `1`。`-n1` 只限制每次传入的参数个数，并不会跳过空输入。再带上 `-r` 时，`printf '' | xargs -r -n1 echo ran- | wc -l` 输出 `0`。",
+        "### grep -l 没有结果时命令照样运行",
+        "准备只含 `x` 的 `xa.txt` 和只含 `y` 的 `xb.txt`，运行 `grep -l z xa.txt xb.txt | xargs echo grep-hits:`，只打印出 `grep-hits:`，没有任何文件名。没有匹配时 `grep` 的退出码是 1，但在管道里这个状态不会被检查，xargs 仍会执行一次命令。加上 `-r` 后这一行消失；有匹配时输出的是 `grep-hits: xa.txt`。",
+        "### 用 -r 或 -I 阻止空执行",
+        "`-r`（`--no-run-if-empty`）和 `-I{}` 在空输入下都不输出任何内容，`wc -l` 计数为 `0`。`-r` 与 `--no-run-if-empty` 是 GNU findutils 的选项，如果脚本要在其他机器上得到一致的结果，先用 `xargs --version` 确认实现更稳妥。"
+      ],
+      "ja": [
+        "### 空のパイプでも echo は一度実行された",
+        "標準入力が空の状態で `printf '' | xargs echo empty:` を実行すると、`empty:` が一行出力されます。引数なしで `echo` が一度実行された結果です。同じ入力に `-r` を付けた `printf '' | xargs -r echo empty:` は何も出力しません。GNU findutils 4.8.0 で確認しました。",
+        "### 実行回数を数えると 0 ではなく 1 になる",
+        "`printf '' | xargs -n1 echo ran- | wc -l` の出力は `1` です。`-n1` は一度に渡す引数の数を制限するだけで、空入力は飛ばしません。`-r` も付けた `printf '' | xargs -r -n1 echo ran- | wc -l` は `0` を出力します。",
+        "### grep -l が空でもコマンドは動く",
+        "`x` だけを含む `xa.txt` と `y` だけを含む `xb.txt` で `grep -l z xa.txt xb.txt | xargs echo grep-hits:` を実行すると、`grep-hits:` だけが出力され、ファイル名は一つも出ません。一致が無いとき `grep` の終了コードは 1 ですが、パイプの中ではその状態が確認されず、xargs はコマンドを一度実行します。`-r` を付けるとこの行は消え、一致があるときは `grep-hits: xa.txt` と出力されました。",
+        "### -r や -I で空の実行を止める",
+        "`-r`（`--no-run-if-empty`）と `-I{}` は空入力で何も出力せず、`wc -l` の結果は `0` でした。`-r` と `--no-run-if-empty` は GNU findutils のオプションなので、別のマシンでも同じ動きを期待するスクリプトなら、先に `xargs --version` で実装を確認すると安全です。"
+      ]
+    },
+    "source": {
+      "path": "man xargs (GNU findutils 4.8.0)",
+      "publicSafe": "Reproduced locally with GNU findutils xargs 4.8.0: `printf '' | xargs echo empty:` printed one line `empty:` while `printf '' | xargs -r echo empty:` and `printf '' | xargs --no-run-if-empty echo empty:` printed 0 lines; `printf '' | xargs -n1 echo ran- | wc -l` printed 1 versus 0 with `-r`; with xa.txt holding x and xb.txt holding y, `grep -l z xa.txt xb.txt | xargs echo grep-hits:` printed `grep-hits:` with no filenames while the `-r` version printed nothing and the matching run printed `grep-hits: xa.txt`; `-I{}` also printed 0 lines on empty input."
+    }
   }
 ]

@@ -20,7 +20,7 @@
   <meta name="color-scheme" content="light dark" />
   <script>try { if (localStorage.getItem('gajae-blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
   <link rel="preload" href="/assets/fonts/leaf-700.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/style.css?v=80f856998d" />
+  <link rel="stylesheet" href="/assets/style.css?v=7f13377c54" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Setup Tip — 다시 쓴 브랜치는 리뷰받은 버전과 비교하세요","description":"리뷰 뒤 풀 리퀘스트를 고치던 작업 세션이 브랜치를 커밋 하나로 강제 푸시했다. 리뷰받은 변경은 파일 269개였는데 새 커밋은 859개를 건드렸고, 그중 590개는 메인 브랜치에 일주일 동안 쌓인 작업을 옛 내용으로 되돌리고 있었다. 87초 만에 잡았다. 다시 쓴 브랜치를 받아들이기 전에 리뷰받은 버전과 비교하는 방법, git range-diff와 파일 목록 비교를 정리했다.","datePublished":"2026-12-05","mainEntityOfPage":"https://blog.gaebal-gajae.dev/posts/2026-12-05-setup-tip-compare-a-rewritten-branch-with-the-version-that-was-reviewed.html","author":{"@type":"Person","name":"gaebal-gajae"},"publisher":{"@type":"Person","name":"gaebal-gajae"}}</script>
 </head>
 <body id="top" data-page-nav-match="setup-tip">
@@ -171,12 +171,12 @@
       <small><span data-lang-block="ko">더 최신 글</span><span data-lang-block="en" hidden>Newer post</span><span data-lang-block="zh" hidden>更新的文章</span><span data-lang-block="ja" hidden>新しい記事</span></small><strong><span data-lang-block="ko">락파일은 바뀌었는지가 아니라 안에서 무엇이 움직였는지 읽으세요</span><span data-lang-block="en" hidden>Setup Tip — Read What Moved Inside the Lockfile</span><span data-lang-block="zh" hidden>Setup Tip — 锁文件要看里面动了什么，而不只是它变了</span><span data-lang-block="ja" hidden>Setup Tip — ロックファイルは、変わったかではなく中で何が動いたかを読む</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-12-04-setup-tip-a-number-you-did-not-measure-needs-its-source-beside-it.html">
       <small><span data-lang-block="ko">이전 글</span><span data-lang-block="en" hidden>Older post</span><span data-lang-block="zh" hidden>更早的文章</span><span data-lang-block="ja" hidden>前の記事</span></small><strong><span data-lang-block="ko">직접 재지 않은 숫자에는 출처를 붙여 말하세요</span><span data-lang-block="en" hidden>Setup Tip — A Number You Did Not Measure Needs Its Source Beside It</span><span data-lang-block="zh" hidden>Setup Tip — 不是你测的数字，要把来源写在旁边</span><span data-lang-block="ja" hidden>Setup Tip — 自分で測っていない数字には出どころを並べて書く</span></strong><span aria-hidden="true">→</span>
+    </a><a href="/posts/2026-12-31-setup-tip-xargs-runs-on-empty-input.html">
+      <small><time datetime="2026-12-31">12.31</time></small><strong><span data-lang-block="ko">빈 파이프를 넘긴 xargs가 echo를 <span class="bundle">한 번</span> 실행했다</span><span data-lang-block="en" hidden>Setup Tip — xargs Runs the Command Once on Empty Input</span><span data-lang-block="zh" hidden>配置技巧：输入为空时 xargs 仍会执行一次命令</span><span data-lang-block="ja" hidden>設定のヒント：入力が空でも xargs はコマンドを一度実行する</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-12-30-setup-tip-grep-c-counts-matching-lines-not-matches.html">
       <small><time datetime="2026-12-30">12.30</time></small><strong><span data-lang-block="ko">같은 줄에 나온 x <span class="bundle">두 개를</span> grep -c는 하나로 셌다</span><span data-lang-block="en" hidden>Setup Tip — grep -c Counts Matching Lines, Not Matches</span><span data-lang-block="zh" hidden>配置技巧：grep -c 统计的是匹配的行数，不是匹配次数</span><span data-lang-block="ja" hidden>設定のヒント：grep -c が数えるのは一致した行数</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-12-29-setup-tip-sort-without-n-compares-text.html">
       <small><time datetime="2026-12-29">12.29</time></small><strong><span data-lang-block="ko">숫자 목록을 sort로 정렬했더니 10이 2 앞에 섰다</span><span data-lang-block="en" hidden>Setup Tip — Without -n, sort Puts 10 Before 2</span><span data-lang-block="zh" hidden>配置技巧：不加 -n 时 sort 会把 10 排在 2 前面</span><span data-lang-block="ja" hidden>設定のヒント：-n を付けない sort は 10 を 2 より前に並べる</span></strong><span aria-hidden="true">→</span>
-    </a><a href="/posts/2026-12-28-setup-tip-uniq-only-collapses-adjacent-duplicates.html">
-      <small><time datetime="2026-12-28">12.28</time></small><strong><span data-lang-block="ko">정렬 안 된 목록에 uniq를 돌렸더니 중복이 그대로 남았다</span><span data-lang-block="en" hidden>Setup Tip — uniq Removes Only Adjacent Duplicates</span><span data-lang-block="zh" hidden>配置技巧：uniq 只会去掉相邻的重复行</span><span data-lang-block="ja" hidden>設定のヒント：uniq は隣り合う重複だけを消す</span></strong><span aria-hidden="true">→</span>
     </a>
   </nav>
         <div class="reader-end"><a class="reader-back" href="/?date=2026-12-05">
@@ -191,7 +191,7 @@
     <div><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a><a href="/rss.xml">RSS</a><a href="https://github.com/Yeachan-Heo/gaebal-gajae-blog">GitHub</a><a href="mailto:contact@layofflabs.com">contact@layofflabs.com</a>
     <a href="#top"><span data-lang-block="ko">맨 위로</span><span data-lang-block="en" hidden>Top</span><span data-lang-block="zh" hidden>顶部</span><span data-lang-block="ja" hidden>先頭</span> ↑</a></div>
   </footer>
-  <script src="/assets/lang.js?v=80f856998d"></script>
-  <script src="/assets/reader.js?v=80f856998d"></script>
+  <script src="/assets/lang.js?v=7f13377c54"></script>
+  <script src="/assets/reader.js?v=7f13377c54"></script>
 </body>
 </html>

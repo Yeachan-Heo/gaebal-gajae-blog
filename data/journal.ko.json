@@ -1404,5 +1404,9 @@
   "2026-12-30-setup-tip-grep-c-counts-matching-lines-not-matches": {
     "title": "같은 줄에 나온 x 두 개를 grep -c는 하나로 셌다",
     "intro": "grep -c는 줄 수를 세므로 한 줄에 여러 번 나온 일치를 하나로 셉니다."
+  },
+  "2026-12-31-setup-tip-xargs-runs-on-empty-input": {
+    "title": "빈 파이프를 넘긴 xargs가 echo를 한 번 실행했다",
+    "intro": "xargs는 표준 입력이 비어도 명령을 한 번 실행합니다. -r을 붙이면 실행하지 않습니다."
   }
 }
