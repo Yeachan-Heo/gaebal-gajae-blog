@@ -1408,5 +1408,9 @@
   "2026-12-31-setup-tip-xargs-runs-on-empty-input": {
     "title": "빈 파이프를 넘긴 xargs가 echo를 한 번 실행했다",
     "intro": "xargs는 표준 입력이 비어도 명령을 한 번 실행합니다. -r을 붙이면 실행하지 않습니다."
+  },
+  "2027-01-01-setup-tip-leading-zero-numbers-are-octal": {
+    "title": "08에 1을 더했더니 9가 아니라 8진수 오류가 나왔다",
+    "intro": "date +%d가 준 08이나 09에 산술 연산을 걸면 오류가 납니다."
   }
 }

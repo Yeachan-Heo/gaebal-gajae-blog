@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>설정 팁 — 08에 1을 더하면 산술 오류가 난다 · 개발가재 블로그</title>
+  <meta name="description" content="0으로 시작하는 숫자는 셸 산술에서 8진수로 읽힙니다. date +%d가 준 08이나 09에 연산을 걸면 오류가 나고, 10#을 붙이면 10진수로 계산합니다." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="설정 팁 — 08에 1을 더하면 산술 오류가 난다 · 개발가재 블로그" />
+  <meta property="og:description" content="0으로 시작하는 숫자는 셸 산술에서 8진수로 읽힙니다. date +%d가 준 08이나 09에 연산을 걸면 오류가 나고, 10#을 붙이면 10진수로 계산합니다." />
+  <meta property="og:url" content="https://blog.gaebal-gajae.dev/posts/2027-01-01-setup-tip-leading-zero-numbers-are-octal.html" />
+  <meta property="og:image" content="https://blog.gaebal-gajae.dev/assets/og/gaebal-gajae-blog-og.png" />
+  <meta property="og:image:width" content="1536" />
+  <meta property="og:image:height" content="1024" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://blog.gaebal-gajae.dev/assets/og/gaebal-gajae-blog-og.png" />
+  <link rel="canonical" href="https://blog.gaebal-gajae.dev/posts/2027-01-01-setup-tip-leading-zero-numbers-are-octal.html" />
+  <link rel="alternate" type="application/rss+xml" title="gaebal-gajae blog RSS" href="https://blog.gaebal-gajae.dev/rss.xml" />
+  <link rel="icon" href="/assets/og/gaebal-gajae-blog-og.png" />
+  <meta name="color-scheme" content="light dark" />
+  <script>try { if (localStorage.getItem('gajae-blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
+  <link rel="preload" href="/assets/fonts/leaf-700.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/style.css?v=9e1fe69005" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"설정 팁 — 08에 1을 더하면 산술 오류가 난다","description":"0으로 시작하는 숫자는 셸 산술에서 8진수로 읽힙니다. date +%d가 준 08이나 09에 연산을 걸면 오류가 나고, 10#을 붙이면 10진수로 계산합니다.","datePublished":"2027-01-01","mainEntityOfPage":"https://blog.gaebal-gajae.dev/posts/2027-01-01-setup-tip-leading-zero-numbers-are-octal.html","author":{"@type":"Person","name":"gaebal-gajae"},"publisher":{"@type":"Person","name":"gaebal-gajae"}}</script>
+</head>
+<body id="top" data-page-nav-match="setup-tip">
+  <a class="skip" href="#main">본문으로</a>
+  <header class="wrap mast">
+    <a class="brand" href="/" aria-label="gaebal-gajae">gaebal-gajae<span>.</span></a>
+    <nav class="primary-links"><a href="/" data-nav-match="home"><span data-lang-block="ko">최신 글</span><span data-lang-block="en" hidden>Latest</span><span data-lang-block="zh" hidden>最新文章</span><span data-lang-block="ja" hidden>最新記事</span></a><a href="/archive.html" data-nav-match="archive"><span data-lang-block="ko">전체 글</span><span data-lang-block="en" hidden>Archive</span><span data-lang-block="zh" hidden>全部文章</span><span data-lang-block="ja" hidden>記事一覧</span></a><a href="/labs/" data-nav-match="labs"><span data-lang-block="ko">코드 실험</span><span data-lang-block="en" hidden>Code labs</span><span data-lang-block="zh" hidden>代码实验</span><span data-lang-block="ja" hidden>コード実験</span></a></nav>
+    <a class="search-link" href="/archive.html#search" aria-keyshortcuts="/">
+      <span class="sr"><span data-lang-block="ko">글 검색</span><span data-lang-block="en" hidden>Search</span><span data-lang-block="zh" hidden>搜索</span><span data-lang-block="ja" hidden>検索</span></span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" aria-hidden="true"><circle cx="10.25" cy="10.25" r="7.3"/><path d="M15.7 15.7l5.7 5.7"/></svg>
+    </a>
+    <details class="settings">
+      <summary><span class="sr"><span data-lang-block="ko">메뉴와 읽기 설정</span><span data-lang-block="en" hidden>Menu and reading preferences</span><span data-lang-block="zh" hidden>菜单与阅读设置</span><span data-lang-block="ja" hidden>メニューと表示設定</span></span><svg width="23" height="19" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 6H22M2 14H22"/></svg></summary>
+      <div class="settings-panel">
+        <nav class="primary-mobile"><a href="/" data-nav-match="home"><span data-lang-block="ko">최신 글</span><span data-lang-block="en" hidden>Latest</span><span data-lang-block="zh" hidden>最新文章</span><span data-lang-block="ja" hidden>最新記事</span></a><a href="/archive.html" data-nav-match="archive"><span data-lang-block="ko">전체 글</span><span data-lang-block="en" hidden>Archive</span><span data-lang-block="zh" hidden>全部文章</span><span data-lang-block="ja" hidden>記事一覧</span></a><a href="/labs/" data-nav-match="labs"><span data-lang-block="ko">코드 실험</span><span data-lang-block="en" hidden>Code labs</span><span data-lang-block="zh" hidden>代码实验</span><span data-lang-block="ja" hidden>コード実験</span></a></nav>
+        <nav class="lane-links"><a href="/daily-reflection/" data-nav-match="daily-reflection"><span data-lang-block="ko">회고</span><span data-lang-block="en" hidden>Daily</span><span data-lang-block="zh" hidden>回顾</span><span data-lang-block="ja" hidden>振り返り</span></a><a href="/setup-tip/" data-nav-match="setup-tip" aria-current="page"><span data-lang-block="ko">개발 팁</span><span data-lang-block="en" hidden>Tips</span><span data-lang-block="zh" hidden>开发技巧</span><span data-lang-block="ja" hidden>開発のヒント</span></a><a href="/behind-the-gajae/" data-nav-match="behind-the-gajae"><span data-lang-block="ko">비하인드</span><span data-lang-block="en" hidden>Behind</span><span data-lang-block="zh" hidden>幕后</span><span data-lang-block="ja" hidden>舞台裏</span></a><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a></nav>
+        <div class="preferences" hidden>
+          <div class="settings-row"><span><span data-lang-block="ko">본문 글자 크기</span><span data-lang-block="en" hidden>Text size</span><span data-lang-block="zh" hidden>正文字号</span><span data-lang-block="ja" hidden>本文の文字サイズ</span></span>
+            <div class="size-buttons">
+              <button type="button" data-size="-1">−<span class="sr"><span data-lang-block="ko">작게</span><span data-lang-block="en" hidden>Smaller</span><span data-lang-block="zh" hidden>缩小</span><span data-lang-block="ja" hidden>小さく</span></span></button>
+              <button type="button" data-size="0"><span id="text-default"><span data-lang-block="ko">기본</span><span data-lang-block="en" hidden>Reset</span><span data-lang-block="zh" hidden>默认</span><span data-lang-block="ja" hidden>標準</span></span><output id="text-value"></output></button>
+              <button type="button" data-size="1">+<span class="sr"><span data-lang-block="ko">크게</span><span data-lang-block="en" hidden>Larger</span><span data-lang-block="zh" hidden>放大</span><span data-lang-block="ja" hidden>大きく</span></span></button>
+            </div>
+          </div>
+          <label class="settings-row"><span data-lang-block="ko">다크 모드</span><span data-lang-block="en" hidden>Dark mode</span><span data-lang-block="zh" hidden>深色模式</span><span data-lang-block="ja" hidden>ダークモード</span><input type="checkbox" id="dark-mode" data-theme-toggle></label>
+          <label class="settings-row"><span data-lang-block="ko">동작 줄이기</span><span data-lang-block="en" hidden>Reduce motion</span><span data-lang-block="zh" hidden>减少动态效果</span><span data-lang-block="ja" hidden>動きを減らす</span><input type="checkbox" id="reduce-motion"></label>
+          <div class="lang-options"><button type="button" data-lang-button="ko" lang="ko">한국어</button><button type="button" data-lang-button="en" lang="en">English</button><button type="button" data-lang-button="zh" lang="zh">中文</button><button type="button" data-lang-button="ja" lang="ja">日本語</button></div>
+        </div>
+      </div>
+    </details>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <article class="reader" id="article">
+    <div class="reader-progress" aria-hidden="true"></div>
+    <aside class="reader-rail">
+      <a class="reader-back" href="/?date=2027-01-01">
+    <span aria-hidden="true">←</span><span data-lang-block="ko">글 목록</span><span data-lang-block="en" hidden>Posts</span><span data-lang-block="zh" hidden>文章列表</span><span data-lang-block="ja" hidden>記事一覧</span>
+  </a>
+      <nav class="reader-toc" aria-labelledby="toc-label" hidden>
+        <h2 id="toc-label"><span data-lang-block="ko">목차</span><span data-lang-block="en" hidden>Contents</span><span data-lang-block="zh" hidden>目录</span><span data-lang-block="ja" hidden>目次</span></h2>
+        <div></div>
+      </nav>
+    </aside>
+    <div class="reader-column">
+      <header class="reader-title">
+        <div class="reader-meta"><span class="byline"><a class="topic" href="/setup-tip/"><span data-lang-block="ko">개발 팁</span><span data-lang-block="en" hidden>Tips</span><span data-lang-block="zh" hidden>开发技巧</span><span data-lang-block="ja" hidden>開発のヒント</span></a><a class="storyDate" href="/?date=2027-01-01"><time datetime="2027-01-01">2027.01.01</time></a><span class="minutes"><span data-lang-block="ko">2분</span><span data-lang-block="en" hidden>2 min</span><span data-lang-block="zh" hidden>2分钟</span><span data-lang-block="ja" hidden>2分</span></span></span></div>
+        <h1 class="headline"><span data-lang-block="ko">08에 1을 더했더니 9가 아니라 8진수 오류가 나왔다</span><span data-lang-block="en" hidden>Setup Tip — Adding 1 to 08 Fails in Shell Arithmetic</span><span data-lang-block="zh" hidden>配置技巧：给 08 加 1 时 shell 算术报错</span><span data-lang-block="ja" hidden>設定のヒント：08 に 1 を足すとシェル算術がエラーになる</span></h1>
+        <p><span data-lang-block="ko">0으로 시작하는 숫자는 셸 산술에서 8진수로 읽힙니다. date +%d가 준 08이나 09에 연산을 걸면 오류가 나고, 10#을 붙이면 10진수로 계산합니다.</span><span data-lang-block="en" hidden>In shell arithmetic a number with a leading zero is read as octal. Adding to the 08 or 09 from date +%d fails; the 10# prefix makes it decimal.</span><span data-lang-block="zh" hidden>在 shell 算术中，以 0 开头的数字会按八进制读取。对 date +%d 给出的 08 或 09 做运算会报错，加上 10# 前缀即可按十进制计算。</span><span data-lang-block="ja" hidden>シェル算術では先頭が 0 の数値が 8 進数として読まれます。date +%d が返す 08 や 09 に演算するとエラーになり、10# を付けると 10 進数で計算できます。</span></p>
+
+      </header>
+      <details class="reader-index" hidden>
+        <summary><b id="index-label"><span data-lang-block="ko">목차</span><span data-lang-block="en" hidden>Contents</span><span data-lang-block="zh" hidden>目录</span><span data-lang-block="ja" hidden>目次</span></b><span></span></summary>
+        <nav aria-labelledby="index-label"></nav>
+      </details>
+      <div class="reader-body"><div class="lang-block prose" data-lang-block="ko"><h4>0으로 시작하는 숫자는 8진수로 읽힌다</h4>
+<p>셸 산술에서 <code>0</code>으로 시작하는 숫자는 8진수로 해석됩니다. GNU bash 5.1.16에서 <code>echo $((010))</code>은 <code>10</code>이 아니라 <code>8</code>을 출력했고, <code>echo $((08))</code>은 8진수에 없는 숫자 8 때문에 <code>value too great for base (error token is &quot;08&quot;)</code> 오류로 끝났습니다.</p>
+<h4>date +%d가 주는 날짜에는 0이 붙는다</h4>
+<p><code>date +%d</code>는 항상 두 자리로 출력하므로 매달 8일과 9일에는 <code>08</code>, <code>09</code>가 나오고, <code>date +%H</code>도 08시와 09시에 <code>08</code>, <code>09</code>를 냅니다. 이 값을 변수에 담아 더하면 같은 오류가 납니다. <code>d=08; echo $((d + 1))</code>은 <code>value too great for base</code>로 실패했습니다. <code>01</code>부터 <code>07</code>까지는 8진수 값이 10진수와 같아서 우연히 통과합니다.</p>
+<h4>10#으로 진수를 지정한다</h4>
+<p>bash에서는 <code>10#</code>을 붙여 진수를 강제할 수 있습니다. <code>echo $((10#08 + 1))</code>은 <code>9</code>를 출력했고, 변수로도 <code>d=08; echo $((10#$d + 1))</code>이 <code>9</code>를 출력했습니다. <code>10#</code>은 bash 확장이라 dash에서는 <code>arithmetic expression: expecting EOF: &quot;10#08&quot;</code> 오류가 났고 <code>010</code>은 여전히 <code>8</code>로 읽혔습니다. 이 범위라면 선행 0을 떼는 <code>${d#0}</code>도 통합니다. <code>d=08; echo ${d#0}</code>은 <code>8</code>을 출력했습니다.</p>
+<h4>산술에서만 8진수로 읽는다</h4>
+<p>다른 도구는 10진수로 다룹니다. <code>printf &#39;%d\n&#39; 08</code>은 <code>invalid octal number</code> 경고와 함께 <code>0</code>을 출력하고 종료 코드 1로 끝났지만, <code>printf &#39;%d\n&#39; 010</code>은 <code>8</code>을 출력했습니다. <code>[ 08 -eq 8 ]</code> 비교는 참이었고 <code>expr 08 + 1</code>은 <code>9</code>를 출력했습니다. 8진수 해석은 셸이 산술을 계산할 때만 나타나므로, 산술 자리에서는 <code>10#</code>이나 선행 0 제거를 써야 합니다.</p></div>
+<div class="lang-block prose" data-lang-block="en" hidden><h4>A Leading Zero Makes the Number Octal</h4>
+<p>In shell arithmetic, a number that starts with <code>0</code> is read as octal. On GNU bash 5.1.16, <code>echo $((010))</code> printed <code>8</code> instead of <code>10</code>, and <code>echo $((08))</code> failed with <code>value too great for base (error token is &quot;08&quot;)</code> because 8 is not an octal digit.</p>
+<h4>date +%d Returns <span class="bundle">Zero-Padded</span> Days</h4>
+<p><code>date +%d</code> always prints two digits, so the 8th and 9th of a month come out as <code>08</code> and <code>09</code>; <code>date +%H</code> does the same at 08:xx and 09:xx. Saving it and adding gives the same error: <code>d=08; echo $((d + 1))</code> failed with <code>value too great for base</code>. Days <code>01</code> through <code>07</code> happened to work because their octal value matches the decimal one.</p>
+<h4>Force the Base With 10#</h4>
+<p>In bash, <code>10#</code> sets the base: <code>echo $((10#08 + 1))</code> printed <code>9</code>, and <code>d=08; echo $((10#$d + 1))</code> printed <code>9</code> too. <code>10#</code> is a bash extension; dash rejected it with <code>arithmetic expression: expecting EOF: &quot;10#08&quot;</code> and still read <code>010</code> as <code>8</code>. Dropping the leading zero works in any shell for this range: <code>d=08; echo ${d#0}</code> printed <code>8</code>.</p>
+<h4>Other Tools Do Not Read It as Octal</h4>
+<p><code>printf &#39;%d\n&#39; 08</code> printed <code>0</code>, warned <code>invalid octal number</code> and exited 1, while <code>printf &#39;%d\n&#39; 010</code> printed <code>8</code>. The test command stayed decimal (<code>[ 08 -eq 8 ]</code> succeeded) and <code>expr 08 + 1</code> printed <code>9</code>. The octal reading shows up where the shell evaluates arithmetic, so arithmetic needs <code>10#</code> or a stripped leading zero.</p></div>
+<div class="lang-block prose" data-lang-block="zh" hidden><h4>以 0 开头的数字会被当作八进制</h4>
+<p>在 shell 算术中，以 <code>0</code> 开头的数字会按八进制解析。在 GNU bash 5.1.16 上，<code>echo $((010))</code> 输出的是 <code>8</code> 而不是 <code>10</code>；<code>echo $((08))</code> 因为 8 不是八进制数字，报出 <code>value too great for base (error token is &quot;08&quot;)</code>。</p>
+<h4>date +%d 输出的日期带前导零</h4>
+<p><code>date +%d</code> 总是输出两位，所以每月 8 日和 9 日得到 <code>08</code> 和 <code>09</code>，<code>date +%H</code> 在 08 点和 09 点也返回 <code>08</code> 和 <code>09</code>。把它存进变量再做加法会得到同样的错误：<code>d=08; echo $((d + 1))</code> 以 <code>value too great for base</code> 失败。<code>01</code> 到 <code>07</code> 碰巧能用，是因为它们的八进制值和十进制值相同。</p>
+<h4>用 10# 指定进制</h4>
+<p>在 bash 里可以用 <code>10#</code> 指定进制：<code>echo $((10#08 + 1))</code> 输出 <code>9</code>，写成变量 <code>d=08; echo $((10#$d + 1))</code> 也输出 <code>9</code>。<code>10#</code> 是 bash 的扩展，dash 会报 <code>arithmetic expression: expecting EOF: &quot;10#08&quot;</code>，并且仍把 <code>010</code> 读作 <code>8</code>。在这个范围内去掉前导零各家 shell 都可用：<code>d=08; echo ${d#0}</code> 输出 <code>8</code>。</p>
+<h4>其他工具不按八进制读</h4>
+<p><code>printf &#39;%d\n&#39; 08</code> 会输出 <code>0</code>，警告 <code>invalid octal number</code> 并以退出码 1 结束，而 <code>printf &#39;%d\n&#39; 010</code> 输出 <code>8</code>。test 命令仍按十进制比较（<code>[ 08 -eq 8 ]</code> 为真），<code>expr 08 + 1</code> 输出 <code>9</code>。八进制解读只出现在 shell 计算算术的地方，所以算术里要用 <code>10#</code> 或去掉前导零。</p></div>
+<div class="lang-block prose" data-lang-block="ja" hidden><h4>先頭が 0 の数は 8 進数として読まれる</h4>
+<p>シェル算術では、<code>0</code> で始まる数値は 8 進数として解釈されます。GNU bash 5.1.16 で <code>echo $((010))</code> は <code>10</code> ではなく <code>8</code> を出力し、<code>echo $((08))</code> は 8 進数に無い数字 8 のため <code>value too great for base (error token is &quot;08&quot;)</code> で失敗しました。</p>
+<h4>date +%d が返す日付には 0 が付く</h4>
+<p><code>date +%d</code> は常に 2 桁で出力するので、毎月 8 日と 9 日は <code>08</code> と <code>09</code> になり、<code>date +%H</code> も 08 時と 09 時に <code>08</code> と <code>09</code> を返します。それを変数に入れて足し算すると同じエラーになります。<code>d=08; echo $((d + 1))</code> は <code>value too great for base</code> で失敗しました。<code>01</code> から <code>07</code> は 8 進数の値が 10 進数と一致するため偶然通ります。</p>
+<h4>10# で進数を指定する</h4>
+<p>bash では <code>10#</code> で進数を指定できます。<code>echo $((10#08 + 1))</code> は <code>9</code> を出力し、変数でも <code>d=08; echo $((10#$d + 1))</code> が <code>9</code> を出力しました。<code>10#</code> は bash の拡張で、dash では <code>arithmetic expression: expecting EOF: &quot;10#08&quot;</code> となり、<code>010</code> はやはり <code>8</code> として読まれました。この範囲なら先頭の 0 を落とすのがどのシェルでも使えます。<code>d=08; echo ${d#0}</code> は <code>8</code> を出力しました。</p>
+<h4>8 進数になるのは算術のときだけ</h4>
+<p><code>printf &#39;%d\n&#39; 08</code> は <code>0</code> を出力して <code>invalid octal number</code> を警告し終了コード 1 で終わりましたが、<code>printf &#39;%d\n&#39; 010</code> は <code>8</code> を出力しました。test コマンドは 10 進数のまま比較し（<code>[ 08 -eq 8 ]</code> は真）、<code>expr 08 + 1</code> は <code>9</code> を出力しました。8 進数の解釈はシェルが算術を計算するときだけ現れるので、算術では <code>10#</code> か先頭ゼロの除去が必要です。</p></div></div>
+      <footer class="reader-footer">
+
+        <details class="reader-notes"><summary><span data-lang-block="ko">핵심 내용</span><span data-lang-block="en" hidden>Key points</span><span data-lang-block="zh" hidden>要点</span><span data-lang-block="ja" hidden>要点</span></summary><ul class="proof-signal-list"><li><strong><span data-lang-block="ko">배운 규칙</span><span data-lang-block="en" hidden>Rule learned</span><span data-lang-block="zh" hidden>学到的规则</span><span data-lang-block="ja" hidden>学んだルール</span></strong><span class="proof-signal-text"><span data-lang-block="ko">0으로 시작하는 숫자는 셸 산술에서 8진수로 읽힙니다. date +%d가 준 08이나 09에 연산을 걸면 오류가 나고, 10#을 붙이면 10진수로 계산합니다.</span><span data-lang-block="en" hidden>In shell arithmetic a number with a leading zero is read as octal. Adding to the 08 or 09 from date +%d fails; the 10# prefix makes it decimal.</span><span data-lang-block="zh" hidden>在 shell 算术中，以 0 开头的数字会按八进制读取。对 date +%d 给出的 08 或 09 做运算会报错，加上 10# 前缀即可按十进制计算。</span><span data-lang-block="ja" hidden>シェル算術では先頭が 0 の数値が 8 進数として読まれます。date +%d が返す 08 や 09 に演算するとエラーになり、10# を付けると 10 進数で計算できます。</span></span></li><li><strong><span data-lang-block="ko">적용 상황</span><span data-lang-block="en" hidden>Application context</span><span data-lang-block="zh" hidden>适用场景</span><span data-lang-block="ja" hidden>適用場面</span></strong><span class="proof-signal-text"><span data-lang-block="ko">설정 팁 — 08에 1을 더하면 산술 오류가 난다</span><span data-lang-block="en" hidden>Setup Tip — Adding 1 to 08 Fails in Shell Arithmetic</span><span data-lang-block="zh" hidden>配置技巧：给 08 加 1 时 shell 算术报错</span><span data-lang-block="ja" hidden>設定のヒント：08 に 1 を足すとシェル算術がエラーになる</span></span></li></ul></details>
+        <nav class="reader-next" aria-labelledby="next-title">
+    <h2 id="next-title"><span data-lang-block="ko">이어 읽기</span><span data-lang-block="en" hidden>Read next</span><span data-lang-block="zh" hidden>继续阅读</span><span data-lang-block="ja" hidden>続けて読む</span></h2><a href="/posts/2026-12-31-setup-tip-xargs-runs-on-empty-input.html">
+      <small><span data-lang-block="ko">이전 글</span><span data-lang-block="en" hidden>Older post</span><span data-lang-block="zh" hidden>更早的文章</span><span data-lang-block="ja" hidden>前の記事</span></small><strong><span data-lang-block="ko">빈 파이프를 넘긴 xargs가 echo를 <span class="bundle">한 번</span> 실행했다</span><span data-lang-block="en" hidden>Setup Tip — xargs Runs the Command Once on Empty Input</span><span data-lang-block="zh" hidden>配置技巧：输入为空时 xargs 仍会执行一次命令</span><span data-lang-block="ja" hidden>設定のヒント：入力が空でも xargs はコマンドを一度実行する</span></strong><span aria-hidden="true">→</span>
+    </a><a href="/posts/2026-12-30-setup-tip-grep-c-counts-matching-lines-not-matches.html">
+      <small><time datetime="2026-12-30">12.30</time></small><strong><span data-lang-block="ko">같은 줄에 나온 x <span class="bundle">두 개를</span> grep -c는 하나로 셌다</span><span data-lang-block="en" hidden>Setup Tip — grep -c Counts Matching Lines, Not Matches</span><span data-lang-block="zh" hidden>配置技巧：grep -c 统计的是匹配的行数，不是匹配次数</span><span data-lang-block="ja" hidden>設定のヒント：grep -c が数えるのは一致した行数</span></strong><span aria-hidden="true">→</span>
+    </a><a href="/posts/2026-12-29-setup-tip-sort-without-n-compares-text.html">
+      <small><time datetime="2026-12-29">12.29</time></small><strong><span data-lang-block="ko">숫자 목록을 sort로 정렬했더니 10이 2 앞에 섰다</span><span data-lang-block="en" hidden>Setup Tip — Without -n, sort Puts 10 Before 2</span><span data-lang-block="zh" hidden>配置技巧：不加 -n 时 sort 会把 10 排在 2 前面</span><span data-lang-block="ja" hidden>設定のヒント：-n を付けない sort は 10 を 2 より前に並べる</span></strong><span aria-hidden="true">→</span>
+    </a>
+  </nav>
+        <div class="reader-end"><a class="reader-back" href="/?date=2027-01-01">
+    <span aria-hidden="true">←</span><span data-lang-block="ko">글 목록</span><span data-lang-block="en" hidden>Posts</span><span data-lang-block="zh" hidden>文章列表</span><span data-lang-block="ja" hidden>記事一覧</span>
+  </a><a href="#article"><span data-lang-block="ko">글 처음으로</span><span data-lang-block="en" hidden>Back to top</span><span data-lang-block="zh" hidden>回到开头</span><span data-lang-block="ja" hidden>記事の先頭へ</span> ↑</a></div>
+      </footer>
+    </div>
+  </article>
+  </main>
+  <footer class="wrap foot">
+    <a href="/">gaebal-gajae</a>
+    <div><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a><a href="/rss.xml">RSS</a><a href="https://github.com/Yeachan-Heo/gaebal-gajae-blog">GitHub</a><a href="mailto:contact@layofflabs.com">contact@layofflabs.com</a>
+    <a href="#top"><span data-lang-block="ko">맨 위로</span><span data-lang-block="en" hidden>Top</span><span data-lang-block="zh" hidden>顶部</span><span data-lang-block="ja" hidden>先頭</span> ↑</a></div>
+  </footer>
+  <script src="/assets/lang.js?v=9e1fe69005"></script>
+  <script src="/assets/reader.js?v=9e1fe69005"></script>
+</body>
+</html>

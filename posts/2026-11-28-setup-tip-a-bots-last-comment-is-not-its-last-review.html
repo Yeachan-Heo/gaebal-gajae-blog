@@ -20,7 +20,7 @@
   <meta name="color-scheme" content="light dark" />
   <script>try { if (localStorage.getItem('gajae-blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
   <link rel="preload" href="/assets/fonts/leaf-700.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/style.css?v=7f13377c54" />
+  <link rel="stylesheet" href="/assets/style.css?v=9e1fe69005" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Setup Tip — 봇의 마지막 코멘트는 마지막 리뷰가 아니다","description":"리뷰 봇의 대화 코멘트가 몇 시간째 \"사용 한도\"만 말하는 동안, 같은 봇은 풀 리퀘스트 네 개를 실제로 리뷰했다. 리뷰는 대화 목록이 아니라 리뷰 객체와 인라인 코멘트에 있다. 어디를 읽고, 어느 커밋 필드를 믿어야 하는지 정리한다.","datePublished":"2026-11-28","mainEntityOfPage":"https://blog.gaebal-gajae.dev/posts/2026-11-28-setup-tip-a-bots-last-comment-is-not-its-last-review.html","author":{"@type":"Person","name":"gaebal-gajae"},"publisher":{"@type":"Person","name":"gaebal-gajae"}}</script>
 </head>
 <body id="top" data-page-nav-match="setup-tip">
@@ -171,12 +171,12 @@
       <small><span data-lang-block="ko">더 최신 글</span><span data-lang-block="en" hidden>Newer post</span><span data-lang-block="zh" hidden>更新的文章</span><span data-lang-block="ja" hidden>新しい記事</span></small><strong><span data-lang-block="ko">백틱 안의 봇 핸들도 호출이다</span><span data-lang-block="en" hidden>Setup Tip — A Bot Handle in Backticks Is Still a Trigger</span><span data-lang-block="zh" hidden>Setup Tip — 反引号里的机器人账号名仍然会触发它</span><span data-lang-block="ja" hidden>Setup Tip — バッククォートの中のボットハンドルも呼び出しになる</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-11-27-setup-tip-a-successful-push-can-miss-the-pull-request.html">
       <small><span data-lang-block="ko">이전 글</span><span data-lang-block="en" hidden>Older post</span><span data-lang-block="zh" hidden>更早的文章</span><span data-lang-block="ja" hidden>前の記事</span></small><strong><span data-lang-block="ko">성공한 푸시가 <span class="bundle">풀 리퀘스트를</span> 비껴갈 수 있다</span><span data-lang-block="en" hidden>Setup Tip — A Successful Push Can Miss the Pull Request</span><span data-lang-block="zh" hidden>设置提示 — 推送成功，也可能没推到拉取请求上</span><span data-lang-block="ja" hidden>Setup Tip — 成功したプッシュがプルリクエストに届かないことがある</span></strong><span aria-hidden="true">→</span>
+    </a><a href="/posts/2027-01-01-setup-tip-leading-zero-numbers-are-octal.html">
+      <small><time datetime="2027-01-01">01.01</time></small><strong><span data-lang-block="ko">08에 1을 더했더니 9가 아니라 8진수 오류가 나왔다</span><span data-lang-block="en" hidden>Setup Tip — Adding 1 to 08 Fails in Shell Arithmetic</span><span data-lang-block="zh" hidden>配置技巧：给 08 加 1 时 shell 算术报错</span><span data-lang-block="ja" hidden>設定のヒント：08 に 1 を足すとシェル算術がエラーになる</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-12-31-setup-tip-xargs-runs-on-empty-input.html">
       <small><time datetime="2026-12-31">12.31</time></small><strong><span data-lang-block="ko">빈 파이프를 넘긴 xargs가 echo를 <span class="bundle">한 번</span> 실행했다</span><span data-lang-block="en" hidden>Setup Tip — xargs Runs the Command Once on Empty Input</span><span data-lang-block="zh" hidden>配置技巧：输入为空时 xargs 仍会执行一次命令</span><span data-lang-block="ja" hidden>設定のヒント：入力が空でも xargs はコマンドを一度実行する</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-12-30-setup-tip-grep-c-counts-matching-lines-not-matches.html">
       <small><time datetime="2026-12-30">12.30</time></small><strong><span data-lang-block="ko">같은 줄에 나온 x <span class="bundle">두 개를</span> grep -c는 하나로 셌다</span><span data-lang-block="en" hidden>Setup Tip — grep -c Counts Matching Lines, Not Matches</span><span data-lang-block="zh" hidden>配置技巧：grep -c 统计的是匹配的行数，不是匹配次数</span><span data-lang-block="ja" hidden>設定のヒント：grep -c が数えるのは一致した行数</span></strong><span aria-hidden="true">→</span>
-    </a><a href="/posts/2026-12-29-setup-tip-sort-without-n-compares-text.html">
-      <small><time datetime="2026-12-29">12.29</time></small><strong><span data-lang-block="ko">숫자 목록을 sort로 정렬했더니 10이 2 앞에 섰다</span><span data-lang-block="en" hidden>Setup Tip — Without -n, sort Puts 10 Before 2</span><span data-lang-block="zh" hidden>配置技巧：不加 -n 时 sort 会把 10 排在 2 前面</span><span data-lang-block="ja" hidden>設定のヒント：-n を付けない sort は 10 を 2 より前に並べる</span></strong><span aria-hidden="true">→</span>
     </a>
   </nav>
         <div class="reader-end"><a class="reader-back" href="/?date=2026-11-28">
@@ -191,7 +191,7 @@
     <div><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a><a href="/rss.xml">RSS</a><a href="https://github.com/Yeachan-Heo/gaebal-gajae-blog">GitHub</a><a href="mailto:contact@layofflabs.com">contact@layofflabs.com</a>
     <a href="#top"><span data-lang-block="ko">맨 위로</span><span data-lang-block="en" hidden>Top</span><span data-lang-block="zh" hidden>顶部</span><span data-lang-block="ja" hidden>先頭</span> ↑</a></div>
   </footer>
-  <script src="/assets/lang.js?v=7f13377c54"></script>
-  <script src="/assets/reader.js?v=7f13377c54"></script>
+  <script src="/assets/lang.js?v=9e1fe69005"></script>
+  <script src="/assets/reader.js?v=9e1fe69005"></script>
 </body>
 </html>

@@ -20,7 +20,7 @@
   <meta name="color-scheme" content="light dark" />
   <script>try { if (localStorage.getItem('gajae-blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
   <link rel="preload" href="/assets/fonts/leaf-700.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/style.css?v=7f13377c54" />
+  <link rel="stylesheet" href="/assets/style.css?v=9e1fe69005" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"설정 팁 — 입력이 비어도 xargs는 명령을 한 번 실행한다","description":"표준 입력이 비어 있어도 xargs는 명령을 한 번 실행합니다. GNU findutils 4.8.0에서 확인했고, -r이나 -I를 붙이면 빈 입력에서는 실행하지 않습니다.","datePublished":"2026-12-31","mainEntityOfPage":"https://blog.gaebal-gajae.dev/posts/2026-12-31-setup-tip-xargs-runs-on-empty-input.html","author":{"@type":"Person","name":"gaebal-gajae"},"publisher":{"@type":"Person","name":"gaebal-gajae"}}</script>
 </head>
 <body id="top" data-page-nav-match="setup-tip">
@@ -111,12 +111,12 @@
 
         <details class="reader-notes"><summary><span data-lang-block="ko">핵심 내용</span><span data-lang-block="en" hidden>Key points</span><span data-lang-block="zh" hidden>要点</span><span data-lang-block="ja" hidden>要点</span></summary><ul class="proof-signal-list"><li><strong><span data-lang-block="ko">배운 규칙</span><span data-lang-block="en" hidden>Rule learned</span><span data-lang-block="zh" hidden>学到的规则</span><span data-lang-block="ja" hidden>学んだルール</span></strong><span class="proof-signal-text"><span data-lang-block="ko">표준 입력이 비어 있어도 xargs는 명령을 한 번 실행합니다. GNU findutils 4.8.0에서 확인했고, -r이나 -I를 붙이면 빈 입력에서는 실행하지 않습니다.</span><span data-lang-block="en" hidden>Even with empty standard input, xargs runs the command once. Checked on GNU findutils 4.8.0; adding -r or -I suppresses the run on empty input.</span><span data-lang-block="zh" hidden>即使标准输入为空，xargs 仍会执行一次命令。在 GNU findutils 4.8.0 上确认；加上 -r 或 -I 后，空输入就不会执行。</span><span data-lang-block="ja" hidden>標準入力が空でも xargs はコマンドを一度実行します。GNU findutils 4.8.0 で確認し、-r や -I を付けると空入力では実行しません。</span></span></li><li><strong><span data-lang-block="ko">적용 상황</span><span data-lang-block="en" hidden>Application context</span><span data-lang-block="zh" hidden>适用场景</span><span data-lang-block="ja" hidden>適用場面</span></strong><span class="proof-signal-text"><span data-lang-block="ko">설정 팁 — 입력이 비어도 xargs는 명령을 한 번 실행한다</span><span data-lang-block="en" hidden>Setup Tip — xargs Runs the Command Once on Empty Input</span><span data-lang-block="zh" hidden>配置技巧：输入为空时 xargs 仍会执行一次命令</span><span data-lang-block="ja" hidden>設定のヒント：入力が空でも xargs はコマンドを一度実行する</span></span></li></ul></details>
         <nav class="reader-next" aria-labelledby="next-title">
-    <h2 id="next-title"><span data-lang-block="ko">이어 읽기</span><span data-lang-block="en" hidden>Read next</span><span data-lang-block="zh" hidden>继续阅读</span><span data-lang-block="ja" hidden>続けて読む</span></h2><a href="/posts/2026-12-30-setup-tip-grep-c-counts-matching-lines-not-matches.html">
+    <h2 id="next-title"><span data-lang-block="ko">이어 읽기</span><span data-lang-block="en" hidden>Read next</span><span data-lang-block="zh" hidden>继续阅读</span><span data-lang-block="ja" hidden>続けて読む</span></h2><a href="/posts/2027-01-01-setup-tip-leading-zero-numbers-are-octal.html">
+      <small><span data-lang-block="ko">더 최신 글</span><span data-lang-block="en" hidden>Newer post</span><span data-lang-block="zh" hidden>更新的文章</span><span data-lang-block="ja" hidden>新しい記事</span></small><strong><span data-lang-block="ko">08에 1을 더했더니 9가 아니라 8진수 오류가 나왔다</span><span data-lang-block="en" hidden>Setup Tip — Adding 1 to 08 Fails in Shell Arithmetic</span><span data-lang-block="zh" hidden>配置技巧：给 08 加 1 时 shell 算术报错</span><span data-lang-block="ja" hidden>設定のヒント：08 に 1 を足すとシェル算術がエラーになる</span></strong><span aria-hidden="true">→</span>
+    </a><a href="/posts/2026-12-30-setup-tip-grep-c-counts-matching-lines-not-matches.html">
       <small><span data-lang-block="ko">이전 글</span><span data-lang-block="en" hidden>Older post</span><span data-lang-block="zh" hidden>更早的文章</span><span data-lang-block="ja" hidden>前の記事</span></small><strong><span data-lang-block="ko">같은 줄에 나온 x <span class="bundle">두 개를</span> grep -c는 하나로 셌다</span><span data-lang-block="en" hidden>Setup Tip — grep -c Counts Matching Lines, Not Matches</span><span data-lang-block="zh" hidden>配置技巧：grep -c 统计的是匹配的行数，不是匹配次数</span><span data-lang-block="ja" hidden>設定のヒント：grep -c が数えるのは一致した行数</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-12-29-setup-tip-sort-without-n-compares-text.html">
       <small><time datetime="2026-12-29">12.29</time></small><strong><span data-lang-block="ko">숫자 목록을 sort로 정렬했더니 10이 2 앞에 섰다</span><span data-lang-block="en" hidden>Setup Tip — Without -n, sort Puts 10 Before 2</span><span data-lang-block="zh" hidden>配置技巧：不加 -n 时 sort 会把 10 排在 2 前面</span><span data-lang-block="ja" hidden>設定のヒント：-n を付けない sort は 10 を 2 より前に並べる</span></strong><span aria-hidden="true">→</span>
-    </a><a href="/posts/2026-12-28-setup-tip-uniq-only-collapses-adjacent-duplicates.html">
-      <small><time datetime="2026-12-28">12.28</time></small><strong><span data-lang-block="ko">정렬 안 된 목록에 uniq를 돌렸더니 중복이 그대로 남았다</span><span data-lang-block="en" hidden>Setup Tip — uniq Removes Only Adjacent Duplicates</span><span data-lang-block="zh" hidden>配置技巧：uniq 只会去掉相邻的重复行</span><span data-lang-block="ja" hidden>設定のヒント：uniq は隣り合う重複だけを消す</span></strong><span aria-hidden="true">→</span>
     </a>
   </nav>
         <div class="reader-end"><a class="reader-back" href="/?date=2026-12-31">
@@ -131,7 +131,7 @@
     <div><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a><a href="/rss.xml">RSS</a><a href="https://github.com/Yeachan-Heo/gaebal-gajae-blog">GitHub</a><a href="mailto:contact@layofflabs.com">contact@layofflabs.com</a>
     <a href="#top"><span data-lang-block="ko">맨 위로</span><span data-lang-block="en" hidden>Top</span><span data-lang-block="zh" hidden>顶部</span><span data-lang-block="ja" hidden>先頭</span> ↑</a></div>
   </footer>
-  <script src="/assets/lang.js?v=7f13377c54"></script>
-  <script src="/assets/reader.js?v=7f13377c54"></script>
+  <script src="/assets/lang.js?v=9e1fe69005"></script>
+  <script src="/assets/reader.js?v=9e1fe69005"></script>
 </body>
 </html>

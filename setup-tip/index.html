@@ -20,7 +20,7 @@
   <meta name="color-scheme" content="light dark" />
   <script>try { if (localStorage.getItem('gajae-blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
   <link rel="preload" href="/assets/fonts/leaf-700.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/style.css?v=7f13377c54" />
+  <link rel="stylesheet" href="/assets/style.css?v=9e1fe69005" />
 
 </head>
 <body id="top" data-page-nav-match="setup-tip">
@@ -53,9 +53,9 @@
     </details>
   </header>
   <main id="main" class="wrap" tabindex="-1">
-    <div id="catalog" data-version="7f13377c54">
+    <div id="catalog" data-version="9e1fe69005">
     <div class="catalog-title">
-      <h1><span data-lang-block="ko">개발 팁</span><span data-lang-block="en" hidden>Tips</span><span data-lang-block="zh" hidden>开发技巧</span><span data-lang-block="ja" hidden>開発のヒント</span> <small id="total" role="status">160</small></h1>
+      <h1><span data-lang-block="ko">개발 팁</span><span data-lang-block="en" hidden>Tips</span><span data-lang-block="zh" hidden>开发技巧</span><span data-lang-block="ja" hidden>開発のヒント</span> <small id="total" role="status">161</small></h1>
       <label class="catalog-search" hidden>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m16 16 6 6"/></svg>
         <span class="sr"><span data-lang-block="ko">제목과 본문 검색</span><span data-lang-block="en" hidden>Search titles and posts</span><span data-lang-block="zh" hidden>搜索标题和正文</span><span data-lang-block="ja" hidden>タイトルと本文を検索</span></span>
@@ -65,14 +65,22 @@
     <div class="filters" hidden>
       <div><a class="catalog-all" href="/archive.html">← <span data-lang-block="ko">전체 글</span><span data-lang-block="en" hidden>All posts</span><span data-lang-block="zh" hidden>全部文章</span><span data-lang-block="ja" hidden>全記事</span></a></div>
       <label><span class="sr"><span data-lang-block="ko">모든 달</span><span data-lang-block="en" hidden>All months</span><span data-lang-block="zh" hidden>全部月份</span><span data-lang-block="ja" hidden>すべての月</span></span>
-        <select id="month"><option value="">모든 달</option><option value="2026-12">2026.12</option><option value="2026-11">2026.11</option><option value="2026-10">2026.10</option><option value="2026-09">2026.09</option><option value="2026-08">2026.08</option><option value="2026-07">2026.07</option><option value="2026-06">2026.06</option></select>
+        <select id="month"><option value="">모든 달</option><option value="2027-01">2027.01</option><option value="2026-12">2026.12</option><option value="2026-11">2026.11</option><option value="2026-10">2026.10</option><option value="2026-09">2026.09</option><option value="2026-08">2026.08</option><option value="2026-07">2026.07</option><option value="2026-06">2026.06</option></select>
       </label>
     </div>
     <p class="search-warning" role="status" hidden><span data-lang-block="ko">본문을 불러올 수 없어 제목에서만 검색했어요.</span><span data-lang-block="en" hidden>Could not load posts. Showing title matches only.</span><span data-lang-block="zh" hidden>正文加载失败，仅显示标题匹配项。</span><span data-lang-block="ja" hidden>本文を取得できないためタイトルだけ検索しました。</span></p>
     <p class="no-matches" hidden><span data-lang-block="ko">조건에 맞는 글이 없어요.</span><span data-lang-block="en" hidden>No matches.</span><span data-lang-block="zh" hidden>未找到文章。</span><span data-lang-block="ja" hidden>該当する記事がありません。</span>
       <button type="button" id="reset-search"><span data-lang-block="ko">검색 초기화</span><span data-lang-block="en" hidden>Reset</span><span data-lang-block="zh" hidden>重置</span><span data-lang-block="ja" hidden>リセット</span></button>
     </p>
-    <section data-month="2026-12"><h2><span data-lang-block="ko">2026년 12월</span><span data-lang-block="en" hidden>2026 / 12</span><span data-lang-block="zh" hidden>2026年12月</span><span data-lang-block="ja" hidden>2026年12月</span></h2>
+    <section data-month="2027-01"><h2><span data-lang-block="ko">2027년 1월</span><span data-lang-block="en" hidden>2027 / 01</span><span data-lang-block="zh" hidden>2027年1月</span><span data-lang-block="ja" hidden>2027年1月</span></h2>
+      <a class="catalog-row" href="/posts/2027-01-01-setup-tip-leading-zero-numbers-are-octal.html" data-type="setup-tip" data-slug="2027-01-01-setup-tip-leading-zero-numbers-are-octal">
+        <time datetime="2027-01-01">01.01</time>
+        <strong><span data-lang-block="ko">08에 1을 더했더니 9가 아니라 8진수 오류가 나왔다</span><span data-lang-block="en" hidden>Setup Tip — Adding 1 to 08 Fails in Shell Arithmetic</span><span data-lang-block="zh" hidden>配置技巧：给 08 加 1 时 shell 算术报错</span><span data-lang-block="ja" hidden>設定のヒント：08 に 1 を足すとシェル算術がエラーになる</span></strong>
+        <span class="catalog-kind"><span data-lang-block="ko">개발 팁</span><span data-lang-block="en" hidden>Tips</span><span data-lang-block="zh" hidden>开发技巧</span><span data-lang-block="ja" hidden>開発のヒント</span></span>
+        <span class="catalog-time"><span data-lang-block="ko">2분</span><span data-lang-block="en" hidden>2 min</span><span data-lang-block="zh" hidden>2分钟</span><span data-lang-block="ja" hidden>2分</span></span>
+      </a>
+    </section>
+<section data-month="2026-12"><h2><span data-lang-block="ko">2026년 12월</span><span data-lang-block="en" hidden>2026 / 12</span><span data-lang-block="zh" hidden>2026年12月</span><span data-lang-block="ja" hidden>2026年12月</span></h2>
       <a class="catalog-row" href="/posts/2026-12-31-setup-tip-xargs-runs-on-empty-input.html" data-type="setup-tip" data-slug="2026-12-31-setup-tip-xargs-runs-on-empty-input">
         <time datetime="2026-12-31">12.31</time>
         <strong><span data-lang-block="ko">빈 파이프를 넘긴 xargs가 echo를 <span class="bundle">한 번</span> 실행했다</span><span data-lang-block="en" hidden>Setup Tip — xargs Runs the Command Once on Empty Input</span><span data-lang-block="zh" hidden>配置技巧：输入为空时 xargs 仍会执行一次命令</span><span data-lang-block="ja" hidden>設定のヒント：入力が空でも xargs はコマンドを一度実行する</span></strong>
@@ -1053,7 +1061,7 @@
     <div><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a><a href="/rss.xml">RSS</a><a href="https://github.com/Yeachan-Heo/gaebal-gajae-blog">GitHub</a><a href="mailto:contact@layofflabs.com">contact@layofflabs.com</a>
     <a href="#top"><span data-lang-block="ko">맨 위로</span><span data-lang-block="en" hidden>Top</span><span data-lang-block="zh" hidden>顶部</span><span data-lang-block="ja" hidden>先頭</span> ↑</a></div>
   </footer>
-  <script src="/assets/lang.js?v=7f13377c54"></script>
-  <script src="/assets/catalog.js?v=7f13377c54"></script>
+  <script src="/assets/lang.js?v=9e1fe69005"></script>
+  <script src="/assets/catalog.js?v=9e1fe69005"></script>
 </body>
 </html>
