@@ -26729,5 +26729,68 @@
       "path": "man bash (Shell Arithmetic, GNU bash 5.1.16)",
       "publicSafe": "Reproduced locally with GNU bash 5.1.16 and dash: `echo $((010))` printed 8 while `echo $((08))` and `d=08; echo $((d + 1))` failed with `value too great for base`; `echo $((10#08 + 1))` and `d=08; echo $((10#$d + 1))` printed 9; dash rejected `10#` with `arithmetic expression: expecting EOF` and still read 010 as 8; date +%d gave 08 and 09 for 2027-01-08 and 2027-01-09 and date +%H gave 08 at 08:00; printf '%d\\n' 08 printed 0 with an invalid octal number warning and exit 1 while printf '%d\\n' 010 printed 8; `[ 08 -eq 8 ]` succeeded and `expr 08 + 1` printed 9; `d=08; echo ${d#0}` printed 8."
     }
+  },
+  {
+    "slug": "2027-01-02-setup-tip-unmatched-glob-stays-literal",
+    "date": "2027-01-02",
+    "type": "setup-tip",
+    "title": {
+      "ko": "설정 팁 — 매치되는 파일이 없으면 글롭은 그대로 남는다",
+      "en": "Setup Tip — An Unmatched Glob Stays Literal",
+      "zh": "配置技巧：没有匹配文件时通配符会原样保留",
+      "ja": "設定のヒント：マッチするファイルがないとグロブはそのまま残る"
+    },
+    "summary": {
+      "ko": "매치되는 파일이 없는 글롭은 지워지지 않고 글자 그대로 남습니다. 빈 결과가 필요하면 shopt -s nullglob을 켜야 합니다.",
+      "en": "A glob with no matching file is not removed; it stays as literal text. An empty result needs shopt -s nullglob.",
+      "zh": "没有匹配文件的通配符不会被删除，而是原样保留。需要空结果时要开启 shopt -s nullglob。",
+      "ja": "マッチするファイルがないグロブは消えず、文字列のまま残ります。空の結果が必要なら shopt -s nullglob を有効にします。"
+    },
+    "body": {
+      "ko": [
+        "### 매치가 없으면 글롭은 글자 그대로 남는다",
+        "빈 디렉터리에서 GNU bash 5.1.16으로 `for f in *.nomatch; do echo \"loop:$f\"; done`을 실행하면 루프가 한 번 돌아 `loop:*.nomatch`를 출력했습니다. `set -- *.nomatch; echo $#`는 1을 출력했고 `echo before *.nomatch after`는 `before *.nomatch after`를 출력했습니다. 배열 `a=(*.nomatch)`의 길이도 1이었습니다.",
+        "### rm과 failglob에서 드러나는 차이",
+        "그래서 `rm *.nomatch`는 `rm: cannot remove '*.nomatch': No such file or directory`로 실패하고 종료 코드 1을 냈습니다. `shopt -s failglob`을 켜면 bash는 명령을 실행하지 않고 `no match: *.nomatch` 오류로 종료 코드 1을 냈습니다.",
+        "### nullglob로 빈 목록을 만든다",
+        "`shopt -s nullglob`을 켜면 매치 없는 글롭은 인수에서 사라집니다. 같은 `for` 루프는 아무것도 출력하지 않고 `set -- *.nomatch; echo $#`는 0을, `echo before *.nomatch after`는 `before after`를 출력했고 배열 길이도 0이었습니다. 파일이 있는 디렉터리에서는 `*.md *.nomatch`가 실제 매치만 남기고 정상 동작했습니다.",
+        "### 다른 셸과 확인 방법",
+        "dash에는 `shopt`가 없어 `dash: 1: shopt: not found`가 나왔고, 같은 루프가 `dash loop:*.nomatch`를 출력했습니다. bash에서는 `compgen -G \"*.nomatch\" | wc -l`이 0을 출력해 매치가 없음을 먼저 확인할 수 있고, 따옴표로 감싼 `\"*.nomatch\"`는 글롭으로 확장되지 않았습니다."
+      ],
+      "en": [
+        "### An Unmatched Glob Stays Literal",
+        "In an empty directory on GNU bash 5.1.16, `for f in *.nomatch; do echo \"loop:$f\"; done` ran the loop once and printed `loop:*.nomatch`. `set -- *.nomatch; echo $#` printed 1, `echo before *.nomatch after` printed `before *.nomatch after`, and the array `a=(*.nomatch)` had length 1.",
+        "### Where rm and failglob Notice",
+        "That literal also reaches commands: `rm *.nomatch` failed with `rm: cannot remove '*.nomatch': No such file or directory` and exit code 1. With `shopt -s failglob` enabled, bash refused to run the command and reported `no match: *.nomatch` with exit code 1 instead.",
+        "### Turning It Into an Empty List With nullglob",
+        "Under `shopt -s nullglob`, a glob with no matches drops out of the argument list. The same `for` loop printed nothing, `set -- *.nomatch; echo $#` printed 0, `echo before *.nomatch after` printed `before after`, and the array length was 0. In a directory with files, `*.md *.nomatch` kept only the real matches and worked as expected.",
+        "### Other Shells and a Quick Check",
+        "dash has no `shopt` (it printed `dash: 1: shopt: not found`), and the same loop printed `dash loop:*.nomatch`. In bash, `compgen -G \"*.nomatch\" | wc -l` printed 0 as a way to check for matches first, and a quoted `\"*.nomatch\"` was not expanded at all."
+      ],
+      "zh": [
+        "### 没有匹配时通配符原样保留",
+        "在空目录中用 GNU bash 5.1.16 执行 `for f in *.nomatch; do echo \"loop:$f\"; done`，循环跑了一次并输出 `loop:*.nomatch`。`set -- *.nomatch; echo $#` 输出 1，`echo before *.nomatch after` 输出 `before *.nomatch after`，数组 `a=(*.nomatch)` 的长度也是 1。",
+        "### rm 和 failglob 暴露的问题",
+        "这个原样字符串也会传给命令：`rm *.nomatch` 报 `rm: cannot remove '*.nomatch': No such file or directory` 并以退出码 1 失败。开启 `shopt -s failglob` 后，bash 不再执行命令，而是报 `no match: *.nomatch` 并以退出码 1 结束。",
+        "### 用 nullglob 得到空列表",
+        "开启 `shopt -s nullglob` 后，没有匹配的通配符会从参数列表中消失。同样的 `for` 循环什么都不输出，`set -- *.nomatch; echo $#` 输出 0，`echo before *.nomatch after` 输出 `before after`，数组长度为 0。在有文件的目录里，`*.md *.nomatch` 只保留真实匹配并正常工作。",
+        "### 其他 shell 与检查方法",
+        "dash 没有 `shopt`（报 `dash: 1: shopt: not found`），同样的循环输出 `dash loop:*.nomatch`。在 bash 里可以用 `compgen -G \"*.nomatch\" | wc -l` 先确认有没有匹配（输出 0），而被引号包住的 `\"*.nomatch\"` 根本不会被展开。"
+      ],
+      "ja": [
+        "### マッチがなければグロブは文字列のまま残る",
+        "空のディレクトリで GNU bash 5.1.16 の `for f in *.nomatch; do echo \"loop:$f\"; done` を実行すると、ループは 1 回回って `loop:*.nomatch` を出力しました。`set -- *.nomatch; echo $#` は 1、`echo before *.nomatch after` は `before *.nomatch after` を出力し、配列 `a=(*.nomatch)` の長さも 1 でした。",
+        "### rm と failglob で見える違い",
+        "そのままの文字列はコマンドにも渡ります。`rm *.nomatch` は `rm: cannot remove '*.nomatch': No such file or directory` で失敗し終了コード 1 を返しました。`shopt -s failglob` を有効にすると bash はコマンドを実行せず、`no match: *.nomatch` のエラーで終了コード 1 になりました。",
+        "### nullglob で空のリストにする",
+        "`shopt -s nullglob` を有効にすると、マッチしないグロブは引数から消えます。同じ `for` ループは何も出力せず、`set -- *.nomatch; echo $#` は 0、`echo before *.nomatch after` は `before after` を出力し、配列の長さも 0 でした。ファイルがあるディレクトリでは `*.md *.nomatch` は実際のマッチだけを残して問題なく動きました。",
+        "### 他のシェルと確認方法",
+        "dash には `shopt` がなく `dash: 1: shopt: not found` と出て、同じループは `dash loop:*.nomatch` を出力しました。bash では `compgen -G \"*.nomatch\" | wc -l` が 0 を出力してマッチの有無を先に確かめられ、引用符で囲んだ `\"*.nomatch\"` は展開されませんでした。"
+      ]
+    },
+    "source": {
+      "path": "man bash (Filename Expansion, GNU bash 5.1.16)",
+      "publicSafe": "Reproduced locally with GNU bash 5.1.16 and dash in an empty directory: `for f in *.nomatch; do echo \"loop:$f\"; done` printed `loop:*.nomatch`, `set -- *.nomatch; echo $#` printed 1, `echo before *.nomatch after` printed the literal glob, and `a=(*.nomatch)` had length 1; `rm *.nomatch` failed with `No such file or directory` and exit 1; `shopt -s failglob` made bash report `no match: *.nomatch` with exit 1; `shopt -s nullglob` made the loop print nothing, `set --` count 0, `echo` print `before after`, and the array length 0; with a.md and b.md present, `*.md *.nomatch` under nullglob printed only the two real files; dash reported `shopt: not found` and still printed `dash loop:*.nomatch` with `set --` count 1; `compgen -G \"*.nomatch\" | wc -l` printed 0; quoted `\"*.nomatch\"` stayed literal."
+    }
   }
 ]

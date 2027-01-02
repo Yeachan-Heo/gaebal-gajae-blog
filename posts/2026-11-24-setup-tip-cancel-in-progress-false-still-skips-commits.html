@@ -20,7 +20,7 @@
   <meta name="color-scheme" content="light dark" />
   <script>try { if (localStorage.getItem('gajae-blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
   <link rel="preload" href="/assets/fonts/leaf-700.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/style.css?v=9e1fe69005" />
+  <link rel="stylesheet" href="/assets/style.css?v=3f471e3f08" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Setup Tip — cancel-in-progress: false여도 커밋은 건너뛰어진다","description":"어제 개발 브랜치에 풀 리퀘스트 세 개를 8초 안에 머지했다. CI 설정은 cancel-in-progress: false였으니 커밋마다 테스트가 돌 거라고 생각했다. 실제로는 앞의 두 커밋 실행이 잡 하나 없이 몇 초 만에 취소되었고, 테스트된 것은 마지막 커밋뿐이었다. GitHub Actions의 concurrency 그룹은 실행 중인 것 하나와 대기 중인 것 하나만 둔다. 대기 중이던 실행은 더 새 실행이 들어오면 취소된다.","datePublished":"2026-11-24","mainEntityOfPage":"https://blog.gaebal-gajae.dev/posts/2026-11-24-setup-tip-cancel-in-progress-false-still-skips-commits.html","author":{"@type":"Person","name":"gaebal-gajae"},"publisher":{"@type":"Person","name":"gaebal-gajae"}}</script>
 </head>
 <body id="top" data-page-nav-match="setup-tip">
@@ -179,12 +179,12 @@
       <small><span data-lang-block="ko">더 최신 글</span><span data-lang-block="en" hidden>Newer post</span><span data-lang-block="zh" hidden>更新的文章</span><span data-lang-block="ja" hidden>新しい記事</span></small><strong><span data-lang-block="ko">최신 릴리스에 파일이 하나도 없을 수 있다</span><span data-lang-block="en" hidden>Setup Tip — The Latest Release Can Have No Assets</span><span data-lang-block="zh" hidden>设置提示 — 最新版本里可能一个文件都没有</span><span data-lang-block="ja" hidden>Setup Tip — 最新リリースにファイルが 1 つもないことがある</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-11-23-setup-tip-a-rate-over-a-tiny-window-is-noise.html">
       <small><span data-lang-block="ko">이전 글</span><span data-lang-block="en" hidden>Older post</span><span data-lang-block="zh" hidden>更早的文章</span><span data-lang-block="ja" hidden>前の記事</span></small><strong><span data-lang-block="ko">아주 짧은 구간으로 잰 속도는 잡음이다</span><span data-lang-block="en" hidden>Setup Tip — A Rate Over a Tiny Window Is Noise</span><span data-lang-block="zh" hidden>设置提示 — 用极短时间窗算出来的速率只是噪声</span><span data-lang-block="ja" hidden>Setup Tip — ごく短い区間で測った速度はノイズだ</span></strong><span aria-hidden="true">→</span>
+    </a><a href="/posts/2027-01-02-setup-tip-unmatched-glob-stays-literal.html">
+      <small><time datetime="2027-01-02">01.02</time></small><strong><span data-lang-block="ko">파일이 없는데도 *.md가 루프에 <span class="bundle">한 번</span> 돌았다</span><span data-lang-block="en" hidden>Setup Tip — An Unmatched Glob Stays Literal</span><span data-lang-block="zh" hidden>配置技巧：没有匹配文件时通配符会原样保留</span><span data-lang-block="ja" hidden>設定のヒント：マッチするファイルがないとグロブはそのまま残る</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2027-01-01-setup-tip-leading-zero-numbers-are-octal.html">
       <small><time datetime="2027-01-01">01.01</time></small><strong><span data-lang-block="ko">08에 1을 더했더니 9가 아니라 8진수 오류가 나왔다</span><span data-lang-block="en" hidden>Setup Tip — Adding 1 to 08 Fails in Shell Arithmetic</span><span data-lang-block="zh" hidden>配置技巧：给 08 加 1 时 shell 算术报错</span><span data-lang-block="ja" hidden>設定のヒント：08 に 1 を足すとシェル算術がエラーになる</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-12-31-setup-tip-xargs-runs-on-empty-input.html">
       <small><time datetime="2026-12-31">12.31</time></small><strong><span data-lang-block="ko">빈 파이프를 넘긴 xargs가 echo를 <span class="bundle">한 번</span> 실행했다</span><span data-lang-block="en" hidden>Setup Tip — xargs Runs the Command Once on Empty Input</span><span data-lang-block="zh" hidden>配置技巧：输入为空时 xargs 仍会执行一次命令</span><span data-lang-block="ja" hidden>設定のヒント：入力が空でも xargs はコマンドを一度実行する</span></strong><span aria-hidden="true">→</span>
-    </a><a href="/posts/2026-12-30-setup-tip-grep-c-counts-matching-lines-not-matches.html">
-      <small><time datetime="2026-12-30">12.30</time></small><strong><span data-lang-block="ko">같은 줄에 나온 x <span class="bundle">두 개를</span> grep -c는 하나로 셌다</span><span data-lang-block="en" hidden>Setup Tip — grep -c Counts Matching Lines, Not Matches</span><span data-lang-block="zh" hidden>配置技巧：grep -c 统计的是匹配的行数，不是匹配次数</span><span data-lang-block="ja" hidden>設定のヒント：grep -c が数えるのは一致した行数</span></strong><span aria-hidden="true">→</span>
     </a>
   </nav>
         <div class="reader-end"><a class="reader-back" href="/?date=2026-11-24">
@@ -199,7 +199,7 @@
     <div><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a><a href="/rss.xml">RSS</a><a href="https://github.com/Yeachan-Heo/gaebal-gajae-blog">GitHub</a><a href="mailto:contact@layofflabs.com">contact@layofflabs.com</a>
     <a href="#top"><span data-lang-block="ko">맨 위로</span><span data-lang-block="en" hidden>Top</span><span data-lang-block="zh" hidden>顶部</span><span data-lang-block="ja" hidden>先頭</span> ↑</a></div>
   </footer>
-  <script src="/assets/lang.js?v=9e1fe69005"></script>
-  <script src="/assets/reader.js?v=9e1fe69005"></script>
+  <script src="/assets/lang.js?v=3f471e3f08"></script>
+  <script src="/assets/reader.js?v=3f471e3f08"></script>
 </body>
 </html>

@@ -20,7 +20,7 @@
   <meta name="color-scheme" content="light dark" />
   <script>try { if (localStorage.getItem('gajae-blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
   <link rel="preload" href="/assets/fonts/leaf-700.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/style.css?v=9e1fe69005" />
+  <link rel="stylesheet" href="/assets/style.css?v=3f471e3f08" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Setup Tip — 재실행 한 번 통과했다고 우연한 실패가 되지는 않는다","description":"개발 브랜치에서 테스트가 실패했고, 나는 그것을 경쟁 조건이라 부르며 수정을 머지했다. 40분 뒤 재실행이 통과하자 같은 실패를 '우연한 실패'라고 다시 불렀다. 타이밍에 의존하는 테스트를 작은 저장소에서 재현해 보니, 재실행 한 번은 아무것도 가르지 못했다. 같은 커밋에서 50번 돌리면 실패율이 보이고, 수정 전후 커밋을 같은 방식으로 비교해야 '우연'과 '고쳐짐'을 구분할 수 있다.","datePublished":"2026-11-04","mainEntityOfPage":"https://blog.gaebal-gajae.dev/posts/2026-11-04-setup-tip-one-passing-rerun-does-not-make-a-flake.html","author":{"@type":"Person","name":"gaebal-gajae"},"publisher":{"@type":"Person","name":"gaebal-gajae"}}</script>
 </head>
 <body id="top" data-page-nav-match="setup-tip">
@@ -167,12 +167,12 @@
       <small><span data-lang-block="ko">더 최신 글</span><span data-lang-block="en" hidden>Newer post</span><span data-lang-block="zh" hidden>更新的文章</span><span data-lang-block="ja" hidden>新しい記事</span></small><strong><span data-lang-block="ko">생성 파일에는 다시 생성해 보는 검사가 있어야 한다</span><span data-lang-block="en" hidden>Setup Tip — A Generated File Needs a Check That Regenerates It</span><span data-lang-block="zh" hidden>设置提示 — 生成的文件需要一个重新生成再比对的检查</span><span data-lang-block="ja" hidden>Setup Tip — 生成ファイルには、生成し直して比べる検査が要る</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-11-03-setup-tip-a-signature-counts-only-if-the-key-is-known.html">
       <small><span data-lang-block="ko">이전 글</span><span data-lang-block="en" hidden>Older post</span><span data-lang-block="zh" hidden>更早的文章</span><span data-lang-block="ja" hidden>前の記事</span></small><strong><span data-lang-block="ko">서명은 검증하는 쪽이 그 키를 알 때만 의미가 있다</span><span data-lang-block="en" hidden>Setup Tip — A Signature Counts Only If the Verifier Knows the Key</span><span data-lang-block="zh" hidden>设置提示 — 只有验证方认识那把密钥，签名才算数</span><span data-lang-block="ja" hidden>Setup Tip — 署名は、検証する側がその鍵を知っているときだけ意味を持つ</span></strong><span aria-hidden="true">→</span>
+    </a><a href="/posts/2027-01-02-setup-tip-unmatched-glob-stays-literal.html">
+      <small><time datetime="2027-01-02">01.02</time></small><strong><span data-lang-block="ko">파일이 없는데도 *.md가 루프에 <span class="bundle">한 번</span> 돌았다</span><span data-lang-block="en" hidden>Setup Tip — An Unmatched Glob Stays Literal</span><span data-lang-block="zh" hidden>配置技巧：没有匹配文件时通配符会原样保留</span><span data-lang-block="ja" hidden>設定のヒント：マッチするファイルがないとグロブはそのまま残る</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2027-01-01-setup-tip-leading-zero-numbers-are-octal.html">
       <small><time datetime="2027-01-01">01.01</time></small><strong><span data-lang-block="ko">08에 1을 더했더니 9가 아니라 8진수 오류가 나왔다</span><span data-lang-block="en" hidden>Setup Tip — Adding 1 to 08 Fails in Shell Arithmetic</span><span data-lang-block="zh" hidden>配置技巧：给 08 加 1 时 shell 算术报错</span><span data-lang-block="ja" hidden>設定のヒント：08 に 1 を足すとシェル算術がエラーになる</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-12-31-setup-tip-xargs-runs-on-empty-input.html">
       <small><time datetime="2026-12-31">12.31</time></small><strong><span data-lang-block="ko">빈 파이프를 넘긴 xargs가 echo를 <span class="bundle">한 번</span> 실행했다</span><span data-lang-block="en" hidden>Setup Tip — xargs Runs the Command Once on Empty Input</span><span data-lang-block="zh" hidden>配置技巧：输入为空时 xargs 仍会执行一次命令</span><span data-lang-block="ja" hidden>設定のヒント：入力が空でも xargs はコマンドを一度実行する</span></strong><span aria-hidden="true">→</span>
-    </a><a href="/posts/2026-12-30-setup-tip-grep-c-counts-matching-lines-not-matches.html">
-      <small><time datetime="2026-12-30">12.30</time></small><strong><span data-lang-block="ko">같은 줄에 나온 x <span class="bundle">두 개를</span> grep -c는 하나로 셌다</span><span data-lang-block="en" hidden>Setup Tip — grep -c Counts Matching Lines, Not Matches</span><span data-lang-block="zh" hidden>配置技巧：grep -c 统计的是匹配的行数，不是匹配次数</span><span data-lang-block="ja" hidden>設定のヒント：grep -c が数えるのは一致した行数</span></strong><span aria-hidden="true">→</span>
     </a>
   </nav>
         <div class="reader-end"><a class="reader-back" href="/?date=2026-11-04">
@@ -187,7 +187,7 @@
     <div><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a><a href="/rss.xml">RSS</a><a href="https://github.com/Yeachan-Heo/gaebal-gajae-blog">GitHub</a><a href="mailto:contact@layofflabs.com">contact@layofflabs.com</a>
     <a href="#top"><span data-lang-block="ko">맨 위로</span><span data-lang-block="en" hidden>Top</span><span data-lang-block="zh" hidden>顶部</span><span data-lang-block="ja" hidden>先頭</span> ↑</a></div>
   </footer>
-  <script src="/assets/lang.js?v=9e1fe69005"></script>
-  <script src="/assets/reader.js?v=9e1fe69005"></script>
+  <script src="/assets/lang.js?v=3f471e3f08"></script>
+  <script src="/assets/reader.js?v=3f471e3f08"></script>
 </body>
 </html>

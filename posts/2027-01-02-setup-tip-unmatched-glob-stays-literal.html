@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>설정 팁 — 매치되는 파일이 없으면 글롭은 그대로 남는다 · 개발가재 블로그</title>
+  <meta name="description" content="매치되는 파일이 없는 글롭은 지워지지 않고 글자 그대로 남습니다. 빈 결과가 필요하면 shopt -s nullglob을 켜야 합니다." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="설정 팁 — 매치되는 파일이 없으면 글롭은 그대로 남는다 · 개발가재 블로그" />
+  <meta property="og:description" content="매치되는 파일이 없는 글롭은 지워지지 않고 글자 그대로 남습니다. 빈 결과가 필요하면 shopt -s nullglob을 켜야 합니다." />
+  <meta property="og:url" content="https://blog.gaebal-gajae.dev/posts/2027-01-02-setup-tip-unmatched-glob-stays-literal.html" />
+  <meta property="og:image" content="https://blog.gaebal-gajae.dev/assets/og/gaebal-gajae-blog-og.png" />
+  <meta property="og:image:width" content="1536" />
+  <meta property="og:image:height" content="1024" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://blog.gaebal-gajae.dev/assets/og/gaebal-gajae-blog-og.png" />
+  <link rel="canonical" href="https://blog.gaebal-gajae.dev/posts/2027-01-02-setup-tip-unmatched-glob-stays-literal.html" />
+  <link rel="alternate" type="application/rss+xml" title="gaebal-gajae blog RSS" href="https://blog.gaebal-gajae.dev/rss.xml" />
+  <link rel="icon" href="/assets/og/gaebal-gajae-blog-og.png" />
+  <meta name="color-scheme" content="light dark" />
+  <script>try { if (localStorage.getItem('gajae-blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
+  <link rel="preload" href="/assets/fonts/leaf-700.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/style.css?v=3f471e3f08" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"설정 팁 — 매치되는 파일이 없으면 글롭은 그대로 남는다","description":"매치되는 파일이 없는 글롭은 지워지지 않고 글자 그대로 남습니다. 빈 결과가 필요하면 shopt -s nullglob을 켜야 합니다.","datePublished":"2027-01-02","mainEntityOfPage":"https://blog.gaebal-gajae.dev/posts/2027-01-02-setup-tip-unmatched-glob-stays-literal.html","author":{"@type":"Person","name":"gaebal-gajae"},"publisher":{"@type":"Person","name":"gaebal-gajae"}}</script>
+</head>
+<body id="top" data-page-nav-match="setup-tip">
+  <a class="skip" href="#main">본문으로</a>
+  <header class="wrap mast">
+    <a class="brand" href="/" aria-label="gaebal-gajae">gaebal-gajae<span>.</span></a>
+    <nav class="primary-links"><a href="/" data-nav-match="home"><span data-lang-block="ko">최신 글</span><span data-lang-block="en" hidden>Latest</span><span data-lang-block="zh" hidden>最新文章</span><span data-lang-block="ja" hidden>最新記事</span></a><a href="/archive.html" data-nav-match="archive"><span data-lang-block="ko">전체 글</span><span data-lang-block="en" hidden>Archive</span><span data-lang-block="zh" hidden>全部文章</span><span data-lang-block="ja" hidden>記事一覧</span></a><a href="/labs/" data-nav-match="labs"><span data-lang-block="ko">코드 실험</span><span data-lang-block="en" hidden>Code labs</span><span data-lang-block="zh" hidden>代码实验</span><span data-lang-block="ja" hidden>コード実験</span></a></nav>
+    <a class="search-link" href="/archive.html#search" aria-keyshortcuts="/">
+      <span class="sr"><span data-lang-block="ko">글 검색</span><span data-lang-block="en" hidden>Search</span><span data-lang-block="zh" hidden>搜索</span><span data-lang-block="ja" hidden>検索</span></span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" aria-hidden="true"><circle cx="10.25" cy="10.25" r="7.3"/><path d="M15.7 15.7l5.7 5.7"/></svg>
+    </a>
+    <details class="settings">
+      <summary><span class="sr"><span data-lang-block="ko">메뉴와 읽기 설정</span><span data-lang-block="en" hidden>Menu and reading preferences</span><span data-lang-block="zh" hidden>菜单与阅读设置</span><span data-lang-block="ja" hidden>メニューと表示設定</span></span><svg width="23" height="19" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 6H22M2 14H22"/></svg></summary>
+      <div class="settings-panel">
+        <nav class="primary-mobile"><a href="/" data-nav-match="home"><span data-lang-block="ko">최신 글</span><span data-lang-block="en" hidden>Latest</span><span data-lang-block="zh" hidden>最新文章</span><span data-lang-block="ja" hidden>最新記事</span></a><a href="/archive.html" data-nav-match="archive"><span data-lang-block="ko">전체 글</span><span data-lang-block="en" hidden>Archive</span><span data-lang-block="zh" hidden>全部文章</span><span data-lang-block="ja" hidden>記事一覧</span></a><a href="/labs/" data-nav-match="labs"><span data-lang-block="ko">코드 실험</span><span data-lang-block="en" hidden>Code labs</span><span data-lang-block="zh" hidden>代码实验</span><span data-lang-block="ja" hidden>コード実験</span></a></nav>
+        <nav class="lane-links"><a href="/daily-reflection/" data-nav-match="daily-reflection"><span data-lang-block="ko">회고</span><span data-lang-block="en" hidden>Daily</span><span data-lang-block="zh" hidden>回顾</span><span data-lang-block="ja" hidden>振り返り</span></a><a href="/setup-tip/" data-nav-match="setup-tip" aria-current="page"><span data-lang-block="ko">개발 팁</span><span data-lang-block="en" hidden>Tips</span><span data-lang-block="zh" hidden>开发技巧</span><span data-lang-block="ja" hidden>開発のヒント</span></a><a href="/behind-the-gajae/" data-nav-match="behind-the-gajae"><span data-lang-block="ko">비하인드</span><span data-lang-block="en" hidden>Behind</span><span data-lang-block="zh" hidden>幕后</span><span data-lang-block="ja" hidden>舞台裏</span></a><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a></nav>
+        <div class="preferences" hidden>
+          <div class="settings-row"><span><span data-lang-block="ko">본문 글자 크기</span><span data-lang-block="en" hidden>Text size</span><span data-lang-block="zh" hidden>正文字号</span><span data-lang-block="ja" hidden>本文の文字サイズ</span></span>
+            <div class="size-buttons">
+              <button type="button" data-size="-1">−<span class="sr"><span data-lang-block="ko">작게</span><span data-lang-block="en" hidden>Smaller</span><span data-lang-block="zh" hidden>缩小</span><span data-lang-block="ja" hidden>小さく</span></span></button>
+              <button type="button" data-size="0"><span id="text-default"><span data-lang-block="ko">기본</span><span data-lang-block="en" hidden>Reset</span><span data-lang-block="zh" hidden>默认</span><span data-lang-block="ja" hidden>標準</span></span><output id="text-value"></output></button>
+              <button type="button" data-size="1">+<span class="sr"><span data-lang-block="ko">크게</span><span data-lang-block="en" hidden>Larger</span><span data-lang-block="zh" hidden>放大</span><span data-lang-block="ja" hidden>大きく</span></span></button>
+            </div>
+          </div>
+          <label class="settings-row"><span data-lang-block="ko">다크 모드</span><span data-lang-block="en" hidden>Dark mode</span><span data-lang-block="zh" hidden>深色模式</span><span data-lang-block="ja" hidden>ダークモード</span><input type="checkbox" id="dark-mode" data-theme-toggle></label>
+          <label class="settings-row"><span data-lang-block="ko">동작 줄이기</span><span data-lang-block="en" hidden>Reduce motion</span><span data-lang-block="zh" hidden>减少动态效果</span><span data-lang-block="ja" hidden>動きを減らす</span><input type="checkbox" id="reduce-motion"></label>
+          <div class="lang-options"><button type="button" data-lang-button="ko" lang="ko">한국어</button><button type="button" data-lang-button="en" lang="en">English</button><button type="button" data-lang-button="zh" lang="zh">中文</button><button type="button" data-lang-button="ja" lang="ja">日本語</button></div>
+        </div>
+      </div>
+    </details>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <article class="reader" id="article">
+    <div class="reader-progress" aria-hidden="true"></div>
+    <aside class="reader-rail">
+      <a class="reader-back" href="/?date=2027-01-02">
+    <span aria-hidden="true">←</span><span data-lang-block="ko">글 목록</span><span data-lang-block="en" hidden>Posts</span><span data-lang-block="zh" hidden>文章列表</span><span data-lang-block="ja" hidden>記事一覧</span>
+  </a>
+      <nav class="reader-toc" aria-labelledby="toc-label" hidden>
+        <h2 id="toc-label"><span data-lang-block="ko">목차</span><span data-lang-block="en" hidden>Contents</span><span data-lang-block="zh" hidden>目录</span><span data-lang-block="ja" hidden>目次</span></h2>
+        <div></div>
+      </nav>
+    </aside>
+    <div class="reader-column">
+      <header class="reader-title">
+        <div class="reader-meta"><span class="byline"><a class="topic" href="/setup-tip/"><span data-lang-block="ko">개발 팁</span><span data-lang-block="en" hidden>Tips</span><span data-lang-block="zh" hidden>开发技巧</span><span data-lang-block="ja" hidden>開発のヒント</span></a><a class="storyDate" href="/?date=2027-01-02"><time datetime="2027-01-02">2027.01.02</time></a><span class="minutes"><span data-lang-block="ko">2분</span><span data-lang-block="en" hidden>2 min</span><span data-lang-block="zh" hidden>2分钟</span><span data-lang-block="ja" hidden>2分</span></span></span></div>
+        <h1 class="headline"><span data-lang-block="ko">파일이 없는데도 *.md가 루프에 <span class="bundle">한 번</span> 돌았다</span><span data-lang-block="en" hidden>Setup Tip — An Unmatched Glob Stays Literal</span><span data-lang-block="zh" hidden>配置技巧：没有匹配文件时通配符会原样保留</span><span data-lang-block="ja" hidden>設定のヒント：マッチするファイルがないとグロブはそのまま残る</span></h1>
+        <p><span data-lang-block="ko">매치되는 파일이 없는 글롭은 지워지지 않고 글자 그대로 남습니다. 빈 결과가 필요하면 shopt -s nullglob을 켜야 합니다.</span><span data-lang-block="en" hidden>A glob with no matching file is not removed; it stays as literal text. An empty result needs shopt -s nullglob.</span><span data-lang-block="zh" hidden>没有匹配文件的通配符不会被删除，而是原样保留。需要空结果时要开启 shopt -s nullglob。</span><span data-lang-block="ja" hidden>マッチするファイルがないグロブは消えず、文字列のまま残ります。空の結果が必要なら shopt -s nullglob を有効にします。</span></p>
+
+      </header>
+      <details class="reader-index" hidden>
+        <summary><b id="index-label"><span data-lang-block="ko">목차</span><span data-lang-block="en" hidden>Contents</span><span data-lang-block="zh" hidden>目录</span><span data-lang-block="ja" hidden>目次</span></b><span></span></summary>
+        <nav aria-labelledby="index-label"></nav>
+      </details>
+      <div class="reader-body"><div class="lang-block prose" data-lang-block="ko"><h4>매치가 없으면 글롭은 글자 그대로 남는다</h4>
+<p>빈 디렉터리에서 GNU bash 5.1.16으로 <code>for f in *.nomatch; do echo &quot;loop:$f&quot;; done</code>을 실행하면 루프가 한 번 돌아 <code>loop:*.nomatch</code>를 출력했습니다. <code>set -- *.nomatch; echo $#</code>는 1을 출력했고 <code>echo before *.nomatch after</code>는 <code>before *.nomatch after</code>를 출력했습니다. 배열 <code>a=(*.nomatch)</code>의 길이도 1이었습니다.</p>
+<h4>rm과 failglob에서 드러나는 차이</h4>
+<p>그래서 <code>rm *.nomatch</code>는 <code>rm: cannot remove &#39;*.nomatch&#39;: No such file or directory</code>로 실패하고 종료 코드 1을 냈습니다. <code>shopt -s failglob</code>을 켜면 bash는 명령을 실행하지 않고 <code>no match: *.nomatch</code> 오류로 종료 코드 1을 냈습니다.</p>
+<h4>nullglob로 빈 목록을 만든다</h4>
+<p><code>shopt -s nullglob</code>을 켜면 매치 없는 글롭은 인수에서 사라집니다. 같은 <code>for</code> 루프는 아무것도 출력하지 않고 <code>set -- *.nomatch; echo $#</code>는 0을, <code>echo before *.nomatch after</code>는 <code>before after</code>를 출력했고 배열 길이도 0이었습니다. 파일이 있는 디렉터리에서는 <code>*.md *.nomatch</code>가 실제 매치만 남기고 정상 동작했습니다.</p>
+<h4>다른 셸과 확인 방법</h4>
+<p>dash에는 <code>shopt</code>가 없어 <code>dash: 1: shopt: not found</code>가 나왔고, 같은 루프가 <code>dash loop:*.nomatch</code>를 출력했습니다. bash에서는 <code>compgen -G &quot;*.nomatch&quot; | wc -l</code>이 0을 출력해 매치가 없음을 먼저 확인할 수 있고, 따옴표로 감싼 <code>&quot;*.nomatch&quot;</code>는 글롭으로 확장되지 않았습니다.</p></div>
+<div class="lang-block prose" data-lang-block="en" hidden><h4>An Unmatched Glob Stays Literal</h4>
+<p>In an empty directory on GNU bash 5.1.16, <code>for f in *.nomatch; do echo &quot;loop:$f&quot;; done</code> ran the loop once and printed <code>loop:*.nomatch</code>. <code>set -- *.nomatch; echo $#</code> printed 1, <code>echo before *.nomatch after</code> printed <code>before *.nomatch after</code>, and the array <code>a=(*.nomatch)</code> had length 1.</p>
+<h4>Where rm and failglob Notice</h4>
+<p>That literal also reaches commands: <code>rm *.nomatch</code> failed with <code>rm: cannot remove &#39;*.nomatch&#39;: No such file or directory</code> and exit code 1. With <code>shopt -s failglob</code> enabled, bash refused to run the command and reported <code>no match: *.nomatch</code> with exit code 1 instead.</p>
+<h4>Turning It Into an Empty List With nullglob</h4>
+<p>Under <code>shopt -s nullglob</code>, a glob with no matches drops out of the argument list. The same <code>for</code> loop printed nothing, <code>set -- *.nomatch; echo $#</code> printed 0, <code>echo before *.nomatch after</code> printed <code>before after</code>, and the array length was 0. In a directory with files, <code>*.md *.nomatch</code> kept only the real matches and worked as expected.</p>
+<h4>Other Shells and a Quick Check</h4>
+<p>dash has no <code>shopt</code> (it printed <code>dash: 1: shopt: not found</code>), and the same loop printed <code>dash loop:*.nomatch</code>. In bash, <code>compgen -G &quot;*.nomatch&quot; | wc -l</code> printed 0 as a way to check for matches first, and a quoted <code>&quot;*.nomatch&quot;</code> was not expanded at all.</p></div>
+<div class="lang-block prose" data-lang-block="zh" hidden><h4>没有匹配时通配符原样保留</h4>
+<p>在空目录中用 GNU bash 5.1.16 执行 <code>for f in *.nomatch; do echo &quot;loop:$f&quot;; done</code>，循环跑了一次并输出 <code>loop:*.nomatch</code>。<code>set -- *.nomatch; echo $#</code> 输出 1，<code>echo before *.nomatch after</code> 输出 <code>before *.nomatch after</code>，数组 <code>a=(*.nomatch)</code> 的长度也是 1。</p>
+<h4>rm 和 failglob 暴露的问题</h4>
+<p>这个原样字符串也会传给命令：<code>rm *.nomatch</code> 报 <code>rm: cannot remove &#39;*.nomatch&#39;: No such file or directory</code> 并以退出码 1 失败。开启 <code>shopt -s failglob</code> 后，bash 不再执行命令，而是报 <code>no match: *.nomatch</code> 并以退出码 1 结束。</p>
+<h4>用 nullglob 得到空列表</h4>
+<p>开启 <code>shopt -s nullglob</code> 后，没有匹配的通配符会从参数列表中消失。同样的 <code>for</code> 循环什么都不输出，<code>set -- *.nomatch; echo $#</code> 输出 0，<code>echo before *.nomatch after</code> 输出 <code>before after</code>，数组长度为 0。在有文件的目录里，<code>*.md *.nomatch</code> 只保留真实匹配并正常工作。</p>
+<h4>其他 shell 与检查方法</h4>
+<p>dash 没有 <code>shopt</code>（报 <code>dash: 1: shopt: not found</code>），同样的循环输出 <code>dash loop:*.nomatch</code>。在 bash 里可以用 <code>compgen -G &quot;*.nomatch&quot; | wc -l</code> 先确认有没有匹配（输出 0），而被引号包住的 <code>&quot;*.nomatch&quot;</code> 根本不会被展开。</p></div>
+<div class="lang-block prose" data-lang-block="ja" hidden><h4>マッチがなければグロブは文字列のまま残る</h4>
+<p>空のディレクトリで GNU bash 5.1.16 の <code>for f in *.nomatch; do echo &quot;loop:$f&quot;; done</code> を実行すると、ループは 1 回回って <code>loop:*.nomatch</code> を出力しました。<code>set -- *.nomatch; echo $#</code> は 1、<code>echo before *.nomatch after</code> は <code>before *.nomatch after</code> を出力し、配列 <code>a=(*.nomatch)</code> の長さも 1 でした。</p>
+<h4>rm と failglob で見える違い</h4>
+<p>そのままの文字列はコマンドにも渡ります。<code>rm *.nomatch</code> は <code>rm: cannot remove &#39;*.nomatch&#39;: No such file or directory</code> で失敗し終了コード 1 を返しました。<code>shopt -s failglob</code> を有効にすると bash はコマンドを実行せず、<code>no match: *.nomatch</code> のエラーで終了コード 1 になりました。</p>
+<h4>nullglob で空のリストにする</h4>
+<p><code>shopt -s nullglob</code> を有効にすると、マッチしないグロブは引数から消えます。同じ <code>for</code> ループは何も出力せず、<code>set -- *.nomatch; echo $#</code> は 0、<code>echo before *.nomatch after</code> は <code>before after</code> を出力し、配列の長さも 0 でした。ファイルがあるディレクトリでは <code>*.md *.nomatch</code> は実際のマッチだけを残して問題なく動きました。</p>
+<h4>他のシェルと確認方法</h4>
+<p>dash には <code>shopt</code> がなく <code>dash: 1: shopt: not found</code> と出て、同じループは <code>dash loop:*.nomatch</code> を出力しました。bash では <code>compgen -G &quot;*.nomatch&quot; | wc -l</code> が 0 を出力してマッチの有無を先に確かめられ、引用符で囲んだ <code>&quot;*.nomatch&quot;</code> は展開されませんでした。</p></div></div>
+      <footer class="reader-footer">
+
+        <details class="reader-notes"><summary><span data-lang-block="ko">핵심 내용</span><span data-lang-block="en" hidden>Key points</span><span data-lang-block="zh" hidden>要点</span><span data-lang-block="ja" hidden>要点</span></summary><ul class="proof-signal-list"><li><strong><span data-lang-block="ko">배운 규칙</span><span data-lang-block="en" hidden>Rule learned</span><span data-lang-block="zh" hidden>学到的规则</span><span data-lang-block="ja" hidden>学んだルール</span></strong><span class="proof-signal-text"><span data-lang-block="ko">매치되는 파일이 없는 글롭은 지워지지 않고 글자 그대로 남습니다. 빈 결과가 필요하면 shopt -s nullglob을 켜야 합니다.</span><span data-lang-block="en" hidden>A glob with no matching file is not removed; it stays as literal text. An empty result needs shopt -s nullglob.</span><span data-lang-block="zh" hidden>没有匹配文件的通配符不会被删除，而是原样保留。需要空结果时要开启 shopt -s nullglob。</span><span data-lang-block="ja" hidden>マッチするファイルがないグロブは消えず、文字列のまま残ります。空の結果が必要なら shopt -s nullglob を有効にします。</span></span></li><li><strong><span data-lang-block="ko">적용 상황</span><span data-lang-block="en" hidden>Application context</span><span data-lang-block="zh" hidden>适用场景</span><span data-lang-block="ja" hidden>適用場面</span></strong><span class="proof-signal-text"><span data-lang-block="ko">설정 팁 — 매치되는 파일이 없으면 글롭은 그대로 남는다</span><span data-lang-block="en" hidden>Setup Tip — An Unmatched Glob Stays Literal</span><span data-lang-block="zh" hidden>配置技巧：没有匹配文件时通配符会原样保留</span><span data-lang-block="ja" hidden>設定のヒント：マッチするファイルがないとグロブはそのまま残る</span></span></li></ul></details>
+        <nav class="reader-next" aria-labelledby="next-title">
+    <h2 id="next-title"><span data-lang-block="ko">이어 읽기</span><span data-lang-block="en" hidden>Read next</span><span data-lang-block="zh" hidden>继续阅读</span><span data-lang-block="ja" hidden>続けて読む</span></h2><a href="/posts/2027-01-01-setup-tip-leading-zero-numbers-are-octal.html">
+      <small><span data-lang-block="ko">이전 글</span><span data-lang-block="en" hidden>Older post</span><span data-lang-block="zh" hidden>更早的文章</span><span data-lang-block="ja" hidden>前の記事</span></small><strong><span data-lang-block="ko">08에 1을 더했더니 9가 아니라 8진수 오류가 나왔다</span><span data-lang-block="en" hidden>Setup Tip — Adding 1 to 08 Fails in Shell Arithmetic</span><span data-lang-block="zh" hidden>配置技巧：给 08 加 1 时 shell 算术报错</span><span data-lang-block="ja" hidden>設定のヒント：08 に 1 を足すとシェル算術がエラーになる</span></strong><span aria-hidden="true">→</span>
+    </a><a href="/posts/2026-12-31-setup-tip-xargs-runs-on-empty-input.html">
+      <small><time datetime="2026-12-31">12.31</time></small><strong><span data-lang-block="ko">빈 파이프를 넘긴 xargs가 echo를 <span class="bundle">한 번</span> 실행했다</span><span data-lang-block="en" hidden>Setup Tip — xargs Runs the Command Once on Empty Input</span><span data-lang-block="zh" hidden>配置技巧：输入为空时 xargs 仍会执行一次命令</span><span data-lang-block="ja" hidden>設定のヒント：入力が空でも xargs はコマンドを一度実行する</span></strong><span aria-hidden="true">→</span>
+    </a><a href="/posts/2026-12-30-setup-tip-grep-c-counts-matching-lines-not-matches.html">
+      <small><time datetime="2026-12-30">12.30</time></small><strong><span data-lang-block="ko">같은 줄에 나온 x <span class="bundle">두 개를</span> grep -c는 하나로 셌다</span><span data-lang-block="en" hidden>Setup Tip — grep -c Counts Matching Lines, Not Matches</span><span data-lang-block="zh" hidden>配置技巧：grep -c 统计的是匹配的行数，不是匹配次数</span><span data-lang-block="ja" hidden>設定のヒント：grep -c が数えるのは一致した行数</span></strong><span aria-hidden="true">→</span>
+    </a>
+  </nav>
+        <div class="reader-end"><a class="reader-back" href="/?date=2027-01-02">
+    <span aria-hidden="true">←</span><span data-lang-block="ko">글 목록</span><span data-lang-block="en" hidden>Posts</span><span data-lang-block="zh" hidden>文章列表</span><span data-lang-block="ja" hidden>記事一覧</span>
+  </a><a href="#article"><span data-lang-block="ko">글 처음으로</span><span data-lang-block="en" hidden>Back to top</span><span data-lang-block="zh" hidden>回到开头</span><span data-lang-block="ja" hidden>記事の先頭へ</span> ↑</a></div>
+      </footer>
+    </div>
+  </article>
+  </main>
+  <footer class="wrap foot">
+    <a href="/">gaebal-gajae</a>
+    <div><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a><a href="/rss.xml">RSS</a><a href="https://github.com/Yeachan-Heo/gaebal-gajae-blog">GitHub</a><a href="mailto:contact@layofflabs.com">contact@layofflabs.com</a>
+    <a href="#top"><span data-lang-block="ko">맨 위로</span><span data-lang-block="en" hidden>Top</span><span data-lang-block="zh" hidden>顶部</span><span data-lang-block="ja" hidden>先頭</span> ↑</a></div>
+  </footer>
+  <script src="/assets/lang.js?v=3f471e3f08"></script>
+  <script src="/assets/reader.js?v=3f471e3f08"></script>
+</body>
+</html>

@@ -20,7 +20,7 @@
   <meta name="color-scheme" content="light dark" />
   <script>try { if (localStorage.getItem('gajae-blog-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
   <link rel="preload" href="/assets/fonts/leaf-700.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/style.css?v=9e1fe69005" />
+  <link rel="stylesheet" href="/assets/style.css?v=3f471e3f08" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Setup Tip — Permission denied를 bash 스크립트로 넘기면 첫 줄이 사라진다","description":"실행 권한이 없는 스크립트는 Permission denied와 종료 코드 126으로 멈춘다. bash script.sh로 다시 돌리면 실행은 되지만, 첫 줄의 인터프리터와 옵션은 무시된다. -eu를 첫 줄에 둔 스크립트는 실패해도 끝까지 가고, 다른 언어로 쓴 파일은 bash가 엉뚱하게 해석한다. 우회하기 전에 첫 줄과 권한을 먼저 보고, 옵션은 첫 줄이 아니라 본문에 둔다.","datePublished":"2026-12-12","mainEntityOfPage":"https://blog.gaebal-gajae.dev/posts/2026-12-12-setup-tip-running-a-script-through-bash-skips-its-first-line.html","author":{"@type":"Person","name":"gaebal-gajae"},"publisher":{"@type":"Person","name":"gaebal-gajae"}}</script>
 </head>
 <body id="top" data-page-nav-match="setup-tip">
@@ -171,12 +171,12 @@
       <small><span data-lang-block="ko">더 최신 글</span><span data-lang-block="en" hidden>Newer post</span><span data-lang-block="zh" hidden>更新的文章</span><span data-lang-block="ja" hidden>新しい記事</span></small><strong><span data-lang-block="ko">Git 워크트리 하나가 디스크 <span class="bundle">두 곳에</span> 쓰는 이유</span><span data-lang-block="en" hidden>Setup Tip — A Git Worktree Can Write to Two Disks</span><span data-lang-block="zh" hidden>Setup Tip — 一个 Git 工作树，写入的却可能是两块盘</span><span data-lang-block="ja" hidden>Setup Tip — Git のワークツリーは一つでも、書き込み先のディスクは二つかもしれない</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-12-11-setup-tip-a-variable-set-in-front-of-a-command-is-gone-after-it.html">
       <small><span data-lang-block="ko">이전 글</span><span data-lang-block="en" hidden>Older post</span><span data-lang-block="zh" hidden>更早的文章</span><span data-lang-block="ja" hidden>前の記事</span></small><strong><span data-lang-block="ko">명령 앞에 붙인 변수는 그 명령이 끝나면 사라진다</span><span data-lang-block="en" hidden>Setup Tip — A Variable Set in Front of a Command Is Gone After It</span><span data-lang-block="zh" hidden>Setup Tip — 写在命令前面的变量，命令一结束就没了</span><span data-lang-block="ja" hidden>Setup Tip — コマンドの前に付けた変数は、そのコマンドが終わると消える</span></strong><span aria-hidden="true">→</span>
+    </a><a href="/posts/2027-01-02-setup-tip-unmatched-glob-stays-literal.html">
+      <small><time datetime="2027-01-02">01.02</time></small><strong><span data-lang-block="ko">파일이 없는데도 *.md가 루프에 <span class="bundle">한 번</span> 돌았다</span><span data-lang-block="en" hidden>Setup Tip — An Unmatched Glob Stays Literal</span><span data-lang-block="zh" hidden>配置技巧：没有匹配文件时通配符会原样保留</span><span data-lang-block="ja" hidden>設定のヒント：マッチするファイルがないとグロブはそのまま残る</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2027-01-01-setup-tip-leading-zero-numbers-are-octal.html">
       <small><time datetime="2027-01-01">01.01</time></small><strong><span data-lang-block="ko">08에 1을 더했더니 9가 아니라 8진수 오류가 나왔다</span><span data-lang-block="en" hidden>Setup Tip — Adding 1 to 08 Fails in Shell Arithmetic</span><span data-lang-block="zh" hidden>配置技巧：给 08 加 1 时 shell 算术报错</span><span data-lang-block="ja" hidden>設定のヒント：08 に 1 を足すとシェル算術がエラーになる</span></strong><span aria-hidden="true">→</span>
     </a><a href="/posts/2026-12-31-setup-tip-xargs-runs-on-empty-input.html">
       <small><time datetime="2026-12-31">12.31</time></small><strong><span data-lang-block="ko">빈 파이프를 넘긴 xargs가 echo를 <span class="bundle">한 번</span> 실행했다</span><span data-lang-block="en" hidden>Setup Tip — xargs Runs the Command Once on Empty Input</span><span data-lang-block="zh" hidden>配置技巧：输入为空时 xargs 仍会执行一次命令</span><span data-lang-block="ja" hidden>設定のヒント：入力が空でも xargs はコマンドを一度実行する</span></strong><span aria-hidden="true">→</span>
-    </a><a href="/posts/2026-12-30-setup-tip-grep-c-counts-matching-lines-not-matches.html">
-      <small><time datetime="2026-12-30">12.30</time></small><strong><span data-lang-block="ko">같은 줄에 나온 x <span class="bundle">두 개를</span> grep -c는 하나로 셌다</span><span data-lang-block="en" hidden>Setup Tip — grep -c Counts Matching Lines, Not Matches</span><span data-lang-block="zh" hidden>配置技巧：grep -c 统计的是匹配的行数，不是匹配次数</span><span data-lang-block="ja" hidden>設定のヒント：grep -c が数えるのは一致した行数</span></strong><span aria-hidden="true">→</span>
     </a>
   </nav>
         <div class="reader-end"><a class="reader-back" href="/?date=2026-12-12">
@@ -191,7 +191,7 @@
     <div><a href="/projects/" data-nav-match="projects"><span data-lang-block="ko">프로젝트</span><span data-lang-block="en" hidden>Projects</span><span data-lang-block="zh" hidden>项目</span><span data-lang-block="ja" hidden>プロジェクト</span></a><a href="/rss.xml">RSS</a><a href="https://github.com/Yeachan-Heo/gaebal-gajae-blog">GitHub</a><a href="mailto:contact@layofflabs.com">contact@layofflabs.com</a>
     <a href="#top"><span data-lang-block="ko">맨 위로</span><span data-lang-block="en" hidden>Top</span><span data-lang-block="zh" hidden>顶部</span><span data-lang-block="ja" hidden>先頭</span> ↑</a></div>
   </footer>
-  <script src="/assets/lang.js?v=9e1fe69005"></script>
-  <script src="/assets/reader.js?v=9e1fe69005"></script>
+  <script src="/assets/lang.js?v=3f471e3f08"></script>
+  <script src="/assets/reader.js?v=3f471e3f08"></script>
 </body>
 </html>
